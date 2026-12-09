@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarun-Comp-4 — First-Principles Assembly V1</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15181d; --ink-2:#3d434d; --ink-3:#6b7280;
+  --bg:#fbfaf8; --card:#ffffff; --rule:#e3e0da; --rule-2:#eeece7;
+  --blocker:#b11d26; --blocker-bg:#fdf0f0;
+  --friction:#9a5b00; --friction-bg:#fdf6e9;
+  --risk:#0d6a6a; --risk-bg:#eef7f7;
+  --accent:#2f4f8f; --accent-bg:#eef2fa;
+  --read:#156b3f; --read-bg:#edf7f1;
+  --past:#8a5a00; --past-bg:#fbf3e6;
+  --inf:#5b3f9e; --inf-bg:#f3effc;
+  --notread:#5d636d; --notread-bg:#f1f1ef;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 120px}
+
+/* header */
+header{padding:56px 0 36px;border-bottom:3px solid var(--ink)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+h1{font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:clamp(34px,5.2vw,54px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}
+.sub{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(18px,2.2vw,21px);line-height:1.5;color:var(--ink-2);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:rgba(251,250,248,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);margin-bottom:0;padding:10px 0}
+nav .nwrap{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;
+  scrollbar-width:none}
+nav .nwrap::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-2);text-decoration:none;padding:7px 11px;border-radius:5px;white-space:nowrap}
+nav a:hover{background:var(--ink);color:#fff}
+
+section{padding-top:64px}
+h2{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(25px,3.4vw,34px);line-height:1.15;
+  margin:0 0 6px;letter-spacing:-.015em;font-weight:700}
+.h2num{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.lede{font-family:'Source Serif 4',Georgia,serif;font-size:18.5px;line-height:1.55;color:var(--ink-2);
+  max-width:72ch;margin:14px 0 30px}
+p{max-width:74ch}
+h3{font-size:17px;font-weight:600;margin:32px 0 10px;letter-spacing:-.005em}
+h4{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);margin:24px 0 10px;font-weight:600}
+
+/* tags */
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.05em;
+  padding:2px 6px;border-radius:3px;vertical-align:1.5px;white-space:nowrap}
+.t-read{background:var(--read-bg);color:var(--read)}
+.t-past{background:var(--past-bg);color:var(--past)}
+.t-inf{background:var(--inf-bg);color:var(--inf)}
+.t-nr{background:var(--notread-bg);color:var(--notread)}
+
+/* key box */
+.crux{background:var(--ink);color:#f6f5f2;border-radius:12px;padding:32px 34px;margin:30px 0}
+.crux .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:#9aa3b2;margin-bottom:14px;font-weight:600}
+.crux p{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(19px,2.5vw,24px);line-height:1.42;
+  margin:0;max-width:62ch;color:#fff}
+.crux .after{font-family:Inter,sans-serif;font-size:15px;line-height:1.6;color:#bcc4d0;margin-top:18px;max-width:70ch}
+
+.callout{border-left:3px solid var(--accent);background:var(--accent-bg);padding:18px 22px;
+  border-radius:0 8px 8px 0;margin:24px 0}
+.callout.warn{border-color:var(--blocker);background:var(--blocker-bg)}
+.callout.warn .ct{color:var(--blocker)}
+.callout .ct{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin-bottom:8px}
+.callout p{margin:0;font-size:15.5px}
+.callout p + p{margin-top:10px}
+
+/* tables */
+.tscroll{overflow-x:auto;margin:22px 0;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;padding:12px 14px;border-bottom:1.5px solid var(--rule);
+  background:#f7f6f3;vertical-align:bottom}
+td{padding:11px 14px;border-bottom:1px solid var(--rule-2);vertical-align:top;line-height:1.45}
+tbody tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.yes{color:var(--read);font-weight:600}
+.no{color:var(--blocker);font-weight:600}
+.mid{color:var(--friction);font-weight:600}
+
+/* axioms */
+.ax{display:grid;gap:14px;margin:26px 0}
+.axc{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px 22px;
+  display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start}
+.axid{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent);
+  background:var(--accent-bg);border-radius:7px;text-align:center;padding:9px 0;line-height:1}
+.axt{font-family:'Source Serif 4',Georgia,serif;font-size:19px;font-weight:600;line-height:1.3;margin:0 0 8px}
+.axe{font-size:14.5px;color:var(--ink-2);margin:0}
+.axe b{color:var(--ink);font-weight:600}
+.axs{font-size:13.5px;color:var(--ink-3);margin:9px 0 0;padding-top:9px;border-top:1px dashed var(--rule)}
+.axs b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+
+/* candidate cards */
+.cand{background:var(--card);border:1px solid var(--rule);border-radius:14px;margin:28px 0;overflow:hidden}
+.chead{padding:24px 26px 20px;border-bottom:1px solid var(--rule-2);
+  display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between}
+.cid{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;color:#fff;
+  background:var(--accent);padding:4px 9px;border-radius:4px;display:inline-block;margin-bottom:10px}
+.cid.newd{background:var(--blocker)}
+.ctitle{font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-weight:700;line-height:1.2;margin:0;letter-spacing:-.01em}
+.cverdict{flex:0 0 auto;text-align:right;font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink-3)}
+.cverdict .vv{display:block;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.v-build{color:var(--read)} .v-pair{color:var(--friction)} .v-ext{color:var(--notread)}
+.cbody{padding:22px 26px 26px}
+.qrow{font-family:'Source Serif 4',Georgia,serif;font-size:17.5px;line-height:1.5;color:var(--ink-2);
+  margin:0 0 20px;max-width:74ch}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.pill{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;
+  background:var(--accent-bg);color:var(--accent);padding:3px 8px;border-radius:12px}
+
+/* chain */
+.chain{display:grid;gap:0;margin:8px 0 26px;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.step{display:grid;grid-template-columns:30px 1fr;gap:16px;padding:15px 18px;background:#fcfbf9;
+  border-bottom:1px solid var(--rule-2);align-items:start}
+.step:last-child{border-bottom:none}
+.step.goal{background:var(--read-bg)}
+.sn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink-3);padding-top:2px}
+.step.goal .sn{color:var(--read)}
+.st{font-size:14.5px;line-height:1.5;margin:0}
+.st b{font-weight:600}
+.step.goal .st{font-weight:500}
+
+/* bottlenecks */
+.bl{display:grid;gap:10px;margin:8px 0 0}
+.blc{border:1px solid var(--rule);border-left-width:3px;border-radius:0 9px 9px 0;padding:14px 18px;background:#fcfbf9}
+.blc.b1{border-left-color:var(--blocker);background:var(--blocker-bg)}
+.blc.b2{border-left-color:var(--friction);background:var(--friction-bg)}
+.blc.b3{border-left-color:var(--risk);background:var(--risk-bg)}
+.blk{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:5px}
+.b1 .blk{color:var(--blocker)} .b2 .blk{color:var(--friction)} .b3 .blk{color:var(--risk)}
+.blt{font-size:14.5px;line-height:1.5;margin:0}
+.blt b{font-weight:600}
+
+/* artifact list */
+.arts{display:grid;gap:12px;margin:24px 0}
+.art{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.art .an{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.06em}
+.art .at{font-size:16px;font-weight:600;margin:6px 0 6px}
+.art .ad{font-size:14px;color:var(--ink-2);margin:0 0 10px;max-width:76ch}
+.art a{font-family:var(--mono);font-size:12px;color:var(--accent);word-break:break-all}
+.art .ap{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);display:block;margin-top:5px;word-break:break-all}
+
+code{font-family:var(--mono);font-size:.88em;background:#f1efea;padding:1.5px 5px;border-radius:3px}
+.footn{font-size:13.5px;color:var(--ink-3);max-width:76ch}
+ul,ol{max-width:74ch;padding-left:22px}
+li{margin:7px 0;line-height:1.55}
+hr{border:none;border-top:1px solid var(--rule);margin:48px 0}
+footer{margin-top:80px;padding-top:28px;border-top:3px solid var(--ink);font-size:13.5px;color:var(--ink-3)}
+@media(max-width:640px){
+  .axc{grid-template-columns:1fr;gap:12px}
+  .axid{width:52px}
+  .chead{flex-direction:column}
+  .cverdict{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="nwrap">
+  <a href="#inventory">1 · Inventory</a>
+  <a href="#axioms">2 · Axioms</a>
+  <a href="#recover">3 · The test</a>
+  <a href="#candidates">4 · Candidates</a>
+  <a href="#assembly">5 · Assembly</a>
+  <a href="#fit">6 · Competition fit</a>
+  <a href="#gaps">7 · Gaps</a>
+  <a href="#next">8 · Next</a>
+</div></nav>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Tarun-comp-4 · V1 · 28 Nov 2026</div>
+  <h1>First-Principles Assembly</h1>
+  <p class="sub">Every Tarun-comp thread, the genome-editing research line and the six candidate
+  directions, reduced to the axioms they actually rest on — then re-assembled as one testable
+  question asked at three layers, with the bottleneck named for each.</p>
+  <div class="meta">
+    <span>Ground truth · TARUN\Tarun-comp-1\ (6 files, read in full)</span>
+    <span>Threads consolidated · Comp-1, Comp-2, genome-editing V1–V3</span>
+    <span>Student · class of 2028</span>
+  </div>
+</header>
+
+<section id="inventory">
+  <div class="h2num">Section 1</div>
+  <h2>What already exists, and where</h2>
+  <p class="lede">Read from disk on this machine today. The Comp-2 session could not reach any of
+  these paths — it ran on a different machine — so this is the first session to hold the ground
+  truth and the Comp-2 research findings at the same time.</p>
+
+  <div class="callout warn">
+    <div class="ct">Correction that changes the whole calendar</div>
+    <p><code>PROJECT_CONTEXT.md</code> §6 infers Tarun is a <b>senior in 2026–27</b> and warns that
+    this gates eligibility for almost everything. That inference is <b>superseded</b>: he is a
+    <b>junior in 2026–27, class of 2028</b>. <span class="tag t-past">past chat</span></p>
+    <p>Consequence, and it is good news: the Science Talent Search deadline that looked already
+    missed is not his cycle at all — <b>STS 2027–28 is</b>. He has two full competition cycles,
+    not one. That is the single most important fact for sequencing the work below, and the
+    <code>PROJECT_CONTEXT.md</code> line should be corrected on disk.</p>
+  </div>
+
+  <h3>Existing artifacts — the genome-editing research line</h3>
+  <p class="footn">From <code>CHAINAIM-DEV\TARUN\RESEARCH\VERSIONS.md</code>, read today.
+  <span class="tag t-read">read</span> All three HTML files are self-contained; V3 additionally needs
+  its <code>audio\</code> folder beside it, after which it works offline.</p>
+
+  <div class="arts">
+    <div class="art">
+      <div class="an">V1</div>
+      <div class="at">Genome editing × virtual cell — first-principles narrative</div>
+      <p class="ad">16 beats. Dense, expert-facing. The original first-principles pass.</p>
+      <a href="https://claude.ai/artifact/AxpiQhtyLKdG3K6dq7pv63">claude.ai/artifact/AxpiQhtyLKdG3K6dq7pv63</a>
+      <span class="ap">CHAINAIM-DEV\TARUN\RESEARCH\genome-editing-v1.html</span>
+    </div>
+    <div class="art">
+      <div class="an">V2</div>
+      <div class="at">Rebuilt as 25 levels in 6 parts</div>
+      <p class="ad">Increasing difficulty from a high-school entry point. 30 SVG infographics, 6 themes.</p>
+      <a href="https://claude.ai/artifact/6TmjLDMVQwA6z5GW4w5TPY">claude.ai/artifact/6TmjLDMVQwA6z5GW4w5TPY</a>
+      <span class="ap">CHAINAIM-DEV\TARUN\RESEARCH\genome-editing-v2.html</span>
+    </div>
+    <div class="art">
+      <div class="an">V3</div>
+      <div class="at">V2 + continuous narration engine + real narration audio in 5 voices</div>
+      <p class="ad">Artifact version <code>1795725172-ba98</code>, 39 files. Voice A is Tarun actually
+      reading, covering levels 1–4 — not a clone. Voices B and C are clones; the American synthetic
+      covers all 25. The manifest is partial-capable and says on screen which levels have real audio.</p>
+      <a href="https://claude.ai/artifact/F5CzJDiHSiXTRwkjmDBciu">claude.ai/artifact/F5CzJDiHSiXTRwkjmDBciu</a>
+      <span class="ap">CHAINAIM-DEV\TARUN\RESEARCH\genome-editing-v3.html + audio\</span>
+    </div>
+  </div>
+
+  <h3>Ground truth, skills and code on disk</h3>
+  <div class="tscroll"><table>
+    <thead><tr><th>Path</th><th>What it is</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td class="num">TARUN\Tarun-comp-1\</td><td>The six consolidated documents: PROJECT_CONTEXT, COMPETITIONS, LANDSCAPE-2024-2026, SUBMISSION-DIRECTIONS, TRIAGE-RUBRIC, CONTACTS-AND-OUTREACH</td><td><span class="yes">read in full today</span></td></tr>
+      <tr><td class="num">CHAINAIM-DEV\TARUN\RESEARCH\skills\</td><td>Four drafted skills: tarun-competition, tarun-submission-triage, tarun-outreach, tarun-prelim-research</td><td><span class="no">on disk, not enabled</span> — <code>ListSkills</code> returns no tarun-* skill today</td></tr>
+      <tr><td class="num">TARUN\</td><td><code>CRISPRGeneEffect.csv</code>, <code>analyze_crispr.py</code>, <code>safe_depmap_analyzer.py</code>, <code>create_hackathon_subsets.py</code>, plus AP-CS-JAVA\ and FTClab\</td><td><span class="yes">DepMap data in hand</span></td></tr>
+      <tr><td class="num">PermissionlessIV-CRISPR-Cancer-DeSci\</td><td>GBM gene-essentiality analysis — EGFR, PIK3CA, PTEN; UMAP/PHATE; Merkle tree + <i>simulated</i> ZKP</td><td><span class="mid">code reusable, framing not</span></td></tr>
+      <tr><td class="num">KNOWLEDGE-BASE-TARUN\</td><td>Research vault with its own constitution in CLAUDE.md — <code>raw/</code> immutable</td><td><span class="mid">scaffolded, empty</span> <span class="tag t-past">past chat</span></td></tr>
+      <tr><td class="num">STANFORD-RNA\</td><td>Stanford RNA 3D Folding Kaggle work. Trained checkpoints present; <code>MASTER_PLAN.md</code> records BASIC at <b>0.092 TM-score</b>, template forks ~0.15–0.20, Part 1 winner 0.593</td><td><span class="mid">team project</span> — folders name fork1-RJ, fork2-JJ, mine; cite with actual contribution <span class="tag t-past">past chat</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout">
+    <div class="ct">Two traps worth keeping visible</div>
+    <p><b>1. There are two <code>TARUN</code> directories under <code>mcp-servers\</code></b> —
+    <code>TARUN\</code> holds the ground truth, <code>CHAINAIM-DEV\TARUN\</code> holds the research and
+    the skill drafts. This split has already sent one session down a dead end.</p>
+    <p><b>2. Skill files on disk enable nothing.</b> Writing a <code>SKILL.md</code> under
+    <code>skills\</code> does not make the skill available in a chat — it has to be saved from a
+    proposal card. That is why the four drafted skills still do not run, and it is why the new skill
+    in this session is delivered as a card as well as a file.</p>
+  </div>
+</section>
+
+<hr>
+
+<section id="axioms">
+  <div class="h2num">Section 2</div>
+  <h2>The axioms</h2>
+  <p class="lede">First principles here are not biology facts. They are the eight constraints that
+  the 2024–2026 evidence actually establishes about what can and cannot be claimed in this field.
+  Every candidate direction in Section 4 is built from these and nothing else.</p>
+
+  <div class="ax">
+
+    <div class="axc">
+      <div class="axid">A1</div>
+      <div>
+        <p class="axt">A number without a reference is not a measurement.</p>
+        <p class="axe">Mean absolute error <b>effectively dropped out</b> of the Virtual Cell Challenge
+        because almost every model scored worse than the mean baseline. The L1-based perturbation
+        discrimination score was then found to reward prediction <i>scale</i>, so Arc rebuilt it
+        cosine-based. AmbiModBench scores every predictor as a paired difference from the
+        training-target mean, with bootstrap intervals. <span class="tag t-read">read 11-26</span></p>
+        <p class="axs"><b>Therefore</b> every claim is a paired difference against a named baseline on
+        the same held-out response, with an interval — never an absolute score.</p>
+      </div>
+    </div>
+
+    <div class="axc">
+      <div class="axid">A2</div>
+      <div>
+        <p class="axt">Scale buys the average. It does not buy the specific.</p>
+        <p class="axe">Illumina won VCC 2026 at <b>0.4399</b> and its own team lead said the story was
+        the Billion Cell Atlas, not the algorithm — 200M+ perturbed cells across 57 lines. Meanwhile
+        predictions were <b>0.77–0.89</b> similar across cell lines where measured responses were only
+        <b>0.55</b> similar and replicates were <b>0.91–0.95</b> similar. Line-specific slope: <b>0.02–0.13</b>
+        against <b>1.02</b> for a replicate. <span class="tag t-read">read 11-26</span></p>
+        <p class="axs"><b>Therefore</b> data volume is not a student's lever, and the context-specific
+        component is the part nobody's scale has bought.</p>
+      </div>
+    </div>
+
+    <div class="axc">
+      <div class="axid">A3</div>
+      <div>
+        <p class="axt">Structured statistics has matched end-to-end learning twice running.</p>
+        <p class="axe">Arc's own 2025 verdict was that winning approaches combined deep learning with
+        classical statistical features, suggesting pure end-to-end learning has not solved the problem.
+        All three 2026 winners were modular — estimate pseudobulk effects elsewhere, adapt with control
+        cells, generate cells. Turbine AI reached roughly <b>15th</b> with a regression on pseudobulk.
+        The peer-reviewed version is Ahlmann-Eltze, Huber &amp; Anders, <i>Nature Methods</i>
+        22(8):1657–1661, 2025 — the title is the finding. <span class="tag t-read">read 11-26</span></p>
+        <p class="axs"><b>Therefore</b> architectural novelty is the lowest-value contribution on the
+        board, and the most punished.</p>
+      </div>
+    </div>
+
+    <div class="axc">
+      <div class="axid">A4</div>
+      <div>
+        <p class="axt">Information present in a representation can be absent from the output.</p>
+        <p class="axe">X-team placed third with Xaira's X-Cell masked diffusion model but
+        <b>deliberately did not submit its raw output</b>, which carried a systematic bias on pseudobulk
+        log-expression. They anchored predictions to pooled reference screens and used a gradient-boosted
+        classifier to guide calibration. That is a readout fix on a model whose representation was fine.
+        <span class="tag t-read">read 11-26</span></p>
+        <p class="axs"><b>Therefore</b> "the model is wrong" is two different claims with two very
+        differently priced fixes, and which one holds is an empirical question.</p>
+      </div>
+    </div>
+
+    <div class="axc">
+      <div class="axid">A5</div>
+      <div>
+        <p class="axt">Binary competence and quantitative competence can dissociate — in the same regime.</p>
+        <p class="axe">AlphaGenome 2 on held-out CRISPRi enhancer–gene <i>linking</i> reaches
+        <b>AUPRC 0.78</b> against 0.73 for AlphaGenome 1 and 0.57–0.61 for the earlier baselines, and
+        <b>its advantage is largest for enhancers more than 100 kb away</b>. On <i>magnitude</i>, the same
+        model's predictions are <b>over 90% of the measured knockdown out to 100 kb and under half beyond
+        it</b>. <span class="tag t-read">read 11-28</span></p>
+        <p class="axs"><b>Therefore</b> never accept "the model is good at enhancers". Ask which question
+        it is good at — and treat a dissociation as the most informative thing in the table.</p>
+      </div>
+    </div>
+
+    <div class="axc">
+      <div class="axid">A6</div>
+      <div>
+        <p class="axt">A composition of named mechanisms is falsifiable. An end-to-end map is not.</p>
+        <p class="axe">OptiPrime split prime editing into its named mechanistic steps, gave each step a
+        small model restricted to features relevant to that step, emitted a pseudorate per step and
+        integrated the resulting differential system. It is interpretable by construction — you can ask
+        which step is rate-limiting — and it independently recovered the determinants of mammalian
+        mismatch repair. Hsu, Chen, Li et al., <i>Nature Biotechnology</i>, 12 Aug 2026.
+        <span class="tag t-read">read 11-26</span></p>
+        <p class="axs"><b>Therefore</b> name your intermediates and ablate them. The transferable asset is
+        the architecture, not the weights.</p>
+      </div>
+    </div>
+
+    <div class="axc">
+      <div class="axid">A7</div>
+      <div>
+        <p class="axt">An independent assay is the only cheap source of independent evidence.</p>
+        <p class="axe">The two computational-biology projects that reached STS top-3 — Cong in 2024 and
+        Kang in 2026 — both paired computation on public data with a biological validation or decision
+        layer. A held-out split of the same data is not that. DepMap CRISPR essentiality is a different
+        assay from Perturb-seq, and Tarun already has it on disk. <span class="tag t-past">past chat</span>
+        <span class="tag t-read">read 11-26</span></p>
+        <p class="axs"><b>Therefore</b> gate G3 of the triage rubric is not bureaucracy. It is the single
+        discriminator between the projects that placed and the projects that did not.</p>
+      </div>
+    </div>
+
+    <div class="axc">
+      <div class="axid">A8</div>
+      <div>
+        <p class="axt">A negative result bounds the field only if the measurement was powered.</p>
+        <p class="axe">AmbiModBench's interval on the Norman dataset <b>included zero</b> — and the authors
+        reported that as unresolved, not as a negative. On the interpretability side, among sparse-autoencoder
+        features scoring ≥0.9 on auto-interpretability, <b>82 had sensitivity ≤0.5 and 23 had ≤0.2</b> — a
+        feature that looks like a concept may not fire on most real instances of it.
+        <span class="tag t-read">read 11-26</span> <span class="tag t-past">past chat</span></p>
+        <p class="axs"><b>Therefore</b> pre-specify the interval, the permutation control and the coverage
+        measure, or "it didn't work" and "it was out of distribution" are indistinguishable and the null
+        is worth nothing.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout">
+    <div class="ct">What is deliberately not an axiom</div>
+    <p>The decision layer — "after this, a biologist would do ___ differently" — is not listed above
+    because it is not a principle. It is the <b>terminus</b>. Every chain in Section 4 has to end there
+    or the chain is not finished.</p>
+  </div>
+</section>
+
+<hr>
+
+<section id="recover">
+  <div class="h2num">Section 3</div>
+  <h2>The one test underneath all six candidates</h2>
+  <p class="lede">This is the assembly. Six directions were derived independently across three
+  threads, and they turn out to be the same experiment asked at three different layers.</p>
+
+  <div class="crux">
+    <div class="k">The recoverability test</div>
+    <p>Take a quantity <b>Q</b> the model demonstrably gets wrong. Ask whether Q is recoverable
+    from information <b>I</b> the model already has in hand. If yes, the failure is a readout
+    failure and the fix is a cheap calibration layer. If no, the failure is a representation
+    failure and that is a published bound on what the field is currently attempting.</p>
+    <p class="after">Both answers are results. That is the whole reason this framing is worth
+    building a project on — there is no outcome in which Tarun has nothing to report. The
+    protocol is identical in all three layers: paired difference from a named baseline,
+    bootstrap clustered on the held-out unit, permutation control, coverage measure.
+    <span class="tag t-inf">inferred — this session</span></p>
+  </div>
+
+  <div class="tscroll"><table>
+    <thead><tr><th>Layer</th><th>Q — the quantity the model gets wrong</th><th>I — what it already has</th><th>Direction</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sequence</b></td><td>How much a distal enhancer knockdown lowers expression — under half of measured beyond 100 kb</td><td>Frozen trunk activations at the enhancer locus</td><td class="num">D6</td></tr>
+      <tr><td><b>Context</b></td><td>The line-specific component of a perturbation response — slope 0.02–0.13 against 1.02</td><td>The unperturbed control cells of that line</td><td class="num">D2</td></tr>
+      <tr><td><b>Count</b></td><td>How many genes actually respond — 10–100× over-called</td><td>Control-cell features plus the model's own predicted vector</td><td class="num">D1</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="footn">D3 asks <i>where</i> the context layer fails hardest and why. D4 asks whether
+  decomposing Q into named mechanistic parts makes it recoverable when the whole is not. D5 asks
+  whether the <i>provenance</i> of I can be attested. All three are extensions of the same test.</p>
+</section>
+
+<hr>
+
+<section id="candidates">
+  <div class="h2num">Section 4</div>
+  <h2>The six candidates, decomposed</h2>
+  <p class="lede">D1–D5 are from <code>SUBMISSION-DIRECTIONS.md</code> on disk. D6 was derived in the
+  Comp-2 thread, was never written to disk, and is sharpened here by two sources read today.
+  Each card runs: the question → the axioms it rests on → the chain from axiom to decision → the
+  bottlenecks, ranked by whether they actually block.</p>
+
+  <!-- D6 -->
+  <div class="cand">
+    <div class="chead">
+      <div>
+        <span class="cid newd">D6 · new, unwritten</span>
+        <p class="ctitle">Where does the magnitude go missing?</p>
+      </div>
+      <div class="cverdict"><span class="vv v-build">Build</span>lead for ISEF<br>hardest bottleneck</div>
+    </div>
+    <div class="cbody">
+      <p class="qrow">Six sequence-to-function models all underpredict how much a distal enhancer
+      knockdown lowers its target gene, and the shortfall widens with distance. Is that because no
+      internal feature tracks enhancer strength at distance — or because a feature does track it and
+      the prediction head throws it away?</p>
+      <div class="pills"><span class="pill">A5 dissociation</span><span class="pill">A4 readout vs representation</span><span class="pill">A1 named reference</span><span class="pill">A8 powered nulls</span></div>
+
+      <h4>The chain</h4>
+      <div class="chain">
+        <div class="step"><span class="sn">01</span><p class="st">Six models — Enformer, Borzoi, Cerberus, NTv3, AlphaGenome, AlphaGenome 2 — benchmarked zero-shot on two K562 CRISPRi enhancer-knockdown screens, extending the in-silico setup from Karollus et al. 2023. <b>All of them systematically underpredict knockdown magnitude, and the gap widens with enhancer-to-TSS distance.</b> <span class="tag t-read">read 11-28</span></p></div>
+        <div class="step"><span class="sn">02</span><p class="st">AlphaGenome 2 is the best of them and <b>still undershoots</b>: over 90% of the measured knockdown out to 100 kb, <b>under half beyond that</b>. Pearson <i>r</i> 0.54 on Gasperini against 0.45 for AlphaGenome 1; 0.75 on Fulco. Scaling to 107M cell profiles did not fix it. <span class="tag t-read">read 11-28</span></p></div>
+        <div class="step"><span class="sn">03</span><p class="st">But on the <i>linking</i> question — does this enhancer regulate this gene at all — the same model reaches AUPRC 0.78 against 0.73 and 0.57, and <b>its advantage is largest beyond 100 kb</b>. The binary judgement gets better exactly where the quantitative one collapses. <b>That is A5, and it is the crux.</b> <span class="tag t-read">read 11-28</span> <span class="tag t-inf">reading inferred this session</span></p></div>
+        <div class="step"><span class="sn">04</span><p class="st">A model cannot know <i>that</i> a 300 kb enhancer matters, better than any predecessor, without representing something distance-aware about it. So the missing magnitude is either a quantity never learned, or a quantity learned and discarded at the head — <b>H1 versus H2, and they are experimentally distinguishable</b> (A4).</p></div>
+        <div class="step"><span class="sn">05</span><p class="st">Probe before decomposing: a <b>linear probe</b> on frozen penultimate activations at the enhancer locus, predicting observed knockdown magnitude. Fit on Gasperini (~440 pairs, pooled CRISPRi), test on Fulco (~60 pairs, CRISPRi-FlowFISH) — <b>different assays</b>, so A7 is satisfied by construction. Sparse autoencoders come third, only once there is something to decompose. <span class="tag t-past">past chat</span></p></div>
+        <div class="step"><span class="sn">06</span><p class="st">Controls, all four, non-negotiable (A1, A8): paired difference from the model's own predicted magnitude on the same pair; bootstrap clustered on <b>target gene</b>, not pair, since one gene contributes many pairs; label permutation <i>within distance bins</i>, because a probe that still works has measured distance rather than strength; and an embedding-distance coverage measure. Plus a fifth — report feature <b>sensitivity</b>, not just interpretability.</p></div>
+        <div class="step goal"><span class="sn">★</span><p class="st"><b>End state.</b> A modeller learns which of two very differently priced fixes to attempt — retrain the trunk, or add a calibration head. And an enhancer designer learns above what distance to stop trusting magnitude predictions. That matters because regulatory elements <i>are</i> the therapeutic product: HLP, LP1 and ApoE/hAAT in approved haemophilia gene therapies, MHCK7 in Elevidys. A model that under-predicts enhancer contribution will systematically under-dose a designed element, and the error grows with distance — exactly where designers have least intuition. <span class="tag t-past">past chat</span></p></div>
+      </div>
+
+      <h4>Bottlenecks</h4>
+      <div class="bl">
+        <div class="blc b1"><div class="blk">Blocker · reshapes the project</div><p class="blt"><b>AlphaGenome 2 has no released weights.</b> It is hosted-API only, and fine-tuning its outputs for downstream tasks is prohibited. You cannot extract activations from it, so interpretability on AG2 is impossible — full stop. The dissociation in step 03 is observed <i>on AG2</i>, which means the project's first real task is to <b>re-establish that same dissociation on an open model</b> — Enformer or Borzoi, both already in the benchmark table — before any of it can be opened up. AlphaGenome 1 is open but recommends an H100. <span class="tag t-past">past chat</span></p></div>
+        <div class="blc b1"><div class="blk">Blocker · must close before committing</div><p class="blt"><b>The prior-art sweep is incomplete.</b> Feature-level interpretability is done for protein LMs (InterPLM), RNA LMs, small gene LMs, Evo 2 and single-cell foundation models. It was <i>not found</i> for seq2func regulatory predictors — but that was two searches. Absence in two searches is not absence. Until a proper sweep of bioRxiv, arXiv and the reference lists of InterPLM and the single-cell SAE paper is done, the uniqueness claim is unproven and the whole differentiator is at risk. <span class="tag t-past">past chat</span></p></div>
+        <div class="blc b2"><div class="blk">Friction · design it in from day one</div><p class="blt"><b>Sparse features rated interpretable can be insensitive.</b> 82 of the features scoring ≥0.9 on auto-interpretability had sensitivity ≤0.5. A feature whose top activations look like "enhancer strength" may fire on almost no real strong enhancers, and the result would be worthless without the sensitivity number beside it.</p></div>
+        <div class="blc b3"><div class="blk">Risk · correlation is not the claim</div><p class="blt">A probe that recovers magnitude shows the information is <i>present</i>, not that the model <i>uses</i> it. The causal half needs <b>ablation</b> — knock out the units carrying the feature and show the model's own magnitude prediction degrades. Without that step the finding is suggestive only.</p></div>
+        <div class="blc b3"><div class="blk">Risk · framing, not feasibility</div><p class="blt">Tarun asked for "neuron-by-neuron". The field has moved off the neuron because of <b>superposition</b> — one neuron carries many unrelated concepts. The unit is the <b>sparse feature</b>. Saying feature-level rather than neuron-level is a one-word change that signals to a judge that the literature was read.</p></div>
+      </div>
+
+      <div class="callout warn" style="margin-top:22px">
+        <div class="ct">And one dataset has to be dropped</div>
+        <p>TCGA does the project no work. It is bulk tumour RNA-seq across patients; this needs
+        <i>perturbation</i> data in one characterised cell line, and TCGA contains no enhancer
+        perturbations. Naming a famous dataset that carries no load is precisely the slop tell the
+        triage rubric screens for. TCGA has an honest later role as a labelled <b>extension</b> —
+        do the features that encode enhancer strength in K562 predict dysregulation in tumours? —
+        but only after the core result lands. The legitimate NCBI use here is the hg38 reference.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- D2 -->
+  <div class="cand">
+    <div class="chead">
+      <div>
+        <span class="cid">D2 · on disk</span>
+        <p class="ctitle">Is the line-specific response predictable at all?</p>
+      </div>
+      <div class="cverdict"><span class="vv v-build">Build</span>folder score 27/30<br>lead for VCC 2027</div>
+    </div>
+    <div class="cbody">
+      <p class="qrow">Decompose each measured perturbation response into a cross-line average plus a
+      line-specific residual — then ask how much of that residual is recoverable from the unperturbed
+      state of the cell line.</p>
+      <div class="pills"><span class="pill">A2 scale ≠ specific</span><span class="pill">A1 named reference</span><span class="pill">A7 independent assay</span><span class="pill">A8 powered nulls</span></div>
+
+      <h4>The chain</h4>
+      <div class="chain">
+        <div class="step"><span class="sn">01</span><p class="st">Top VCC 2026 entries predicted <b>nearly the same response in every cell line</b>: cross-line prediction similarity 0.77–0.89, against 0.55 for measured responses and 0.91–0.95 for two samples of the same line. <span class="tag t-read">read 11-26</span></p></div>
+        <div class="step"><span class="sn">02</span><p class="st">The line-specific slope was <b>0.02–0.13</b> against <b>1.02</b> for a replicate. Arc's own conclusion: current models recover roughly what a cross-line average would predict. This is the field's organisers naming their own open problem in numbers (A1, A2). <span class="tag t-read">read 11-26</span></p></div>
+        <div class="step"><span class="sn">03</span><p class="st">So split measured = average + residual, and predict the residual from things the control cells already tell you: baseline expression of the target, pathway activity, <b>DepMap essentiality of the target in that line</b>, copy-number state. <b>Linear first.</b> Architecture novelty is the lowest-value move available (A3).</p></div>
+        <div class="step"><span class="sn">04</span><p class="st">Borrow AmbiModBench's protocol rather than inventing one: paired difference from the reference baseline on the same held-out response; <b>line-cluster bootstrap</b> in place of their target-cluster bootstrap; gene-permutation control, since some distance metrics are unchanged under shuffled gene labels; embedding-distance coverage measure (A8). <span class="tag t-read">read 11-26</span></p></div>
+        <div class="step goal"><span class="sn">★</span><p class="st"><b>End state.</b> A map of where context matters: <i>for these targets the cross-line average is fine, predict them — for these, context dominates, you must measure them.</i> That is experiment prioritisation with a dollar figure attached, and it is the exact shape that placed in 2024 and 2026 (A7). If the residual turns out unpredictable, that is a <b>bound on the whole zero-shot framing</b> and belongs at a failure-modes workshop.</p></div>
+      </div>
+
+      <h4>Bottlenecks</h4>
+      <div class="bl">
+        <div class="blc b1"><div class="blk">Blocker · statistical, and the quiet one</div><p class="blt"><b>A line-cluster bootstrap needs enough lines sharing enough targets.</b> The 2026 test had only <b>three</b> held-out lines. Clustering on line is the right unit, but with few lines the interval will be wide — and A8 says a wide interval that includes zero is unresolved, not negative. <b>Count the usable lines and shared targets in the public corpora before writing a word of the proposal</b>; that count, not the modelling, decides whether this project can conclude anything.</p></div>
+        <div class="blc b2"><div class="blk">Friction · novelty boundary must be stated precisely</div><p class="blt"><b>AmbiModBench asks the adjacent question and partly answers it.</b> It found high absolute scores largely reflect a shared background response: on RPE1 kernel ridge beat the training mean by ~2.3 points [1.45, 3.18], on K562 learned predictors sat <i>at</i> the reference, on Norman the interval included zero. But it holds out <b>targets</b>, and cellular context is fixed within each of its datasets — so it never tests how responses differ across cell lines. D2 holds out <b>contexts</b>. The novelty is narrower than it first looked, better defended, and now has a published methodological parent to cite. <span class="tag t-read">read 11-26</span></p></div>
+        <div class="blc b2"><div class="blk">Friction · logistics</div><p class="blt"><b>Tahoe-100M is not downloaded.</b> Over 100M cells, 50 cancer lines, 1,100+ drug treatments, CC0. DepMap is already on disk. Storage and bandwidth, not difficulty — but it is the gap between "data in hand" scoring 2 instead of 3 on the rubric.</p></div>
+        <div class="blc b3"><div class="blk">Risk · accepted deliberately</div><p class="blt">The outcome may be negative. That is the reason to pick it rather than a reason not to: very few high-school projects can say <i>my result constrains what the field is attempting</i>.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D1 -->
+  <div class="cand">
+    <div class="chead">
+      <div>
+        <span class="cid">D1 · on disk</span>
+        <p class="ctitle">The calibration layer — how many genes actually respond?</p>
+      </div>
+      <div class="cverdict"><span class="vv v-build">Build</span>second half of D2<br>model-agnostic</div>
+    </div>
+    <div class="cbody">
+      <p class="qrow">Can the number of responding genes be predicted from the unperturbed cells alone,
+      and used to recalibrate any model's output into a list a bench would actually order?</p>
+      <div class="pills"><span class="pill">A1 named reference</span><span class="pill">A4 readout vs representation</span><span class="pill">A3 structure over architecture</span></div>
+
+      <h4>The chain</h4>
+      <div class="chain">
+        <div class="step"><span class="sn">01</span><p class="st">Measured responses had a median of <b>22–44</b> significant genes per target. X-team predicted 122–136, the winner about <b>500</b>, the rest of the top ten <b>340–4,200</b>. Everyone over-calls by one to two orders of magnitude (A1). <span class="tag t-read">read 11-26</span></p></div>
+        <div class="step"><span class="sn">02</span><p class="st">Meanwhile the JACCARD metric has quietly collapsed: roughly nine in ten final entries beat the context mean on PDS and REACH, but only about <b>a third on JACCARD</b>, where the best entry reached <b>0.07</b>. Over-calling and set-overlap failure are the same failure seen twice. <span class="tag t-read">read 11-26</span></p></div>
+        <div class="step"><span class="sn">03</span><p class="st">X-team's third place is the existence proof that this is a readout problem, not a representation problem (A4): they kept the model and fixed the output with reference anchoring plus a gradient-boosted calibrator.</p></div>
+        <div class="step"><span class="sn">04</span><p class="st">So build a <b>post-hoc recalibration function</b>: in goes any model's predicted log-fold-change vector plus features of the control cells, out comes a thresholded gene set <b>whose cardinality is itself predicted</b>. Then report the trade-off curve — does recalibration raise JACCARD without costing PDS?</p></div>
+        <div class="step goal"><span class="sn">★</span><p class="st"><b>End state.</b> The output is literally the decision: <i>these</i> genes go to the bench, the rest do not. Validated against independent CRISPRi screens not used in fitting (A7). And because it is model-agnostic it improves other people's entries too — which is the kind of contribution that gets cited rather than just scored.</p></div>
+      </div>
+
+      <h4>Bottlenecks</h4>
+      <div class="bl">
+        <div class="blc b2"><div class="blk">Friction · has a free fallback</div><p class="blt"><b>You need one reproducible baseline to recalibrate.</b> STATE is publicly released but may not run on available hardware. The context mean is trivially reproducible and, on STATE's own preprint admission, was the best-performing comparable baseline on one dataset — so if STATE will not run, <b>the context mean alone still carries the paper</b>. This is friction, not a blocker. <span class="tag t-read">read 11-26</span></p></div>
+        <div class="blc b2"><div class="blk">Friction · novelty is partial, say so</div><p class="blt">Calibration is <i>what the third-place team already did</i>. The contribution is not "calibration helps" — it is <b>predicting the cardinality from the unperturbed state</b> and publishing the trade-off curve as a reusable function. State that boundary before a judge finds it.</p></div>
+        <div class="blc b3"><div class="blk">Risk · thin-result branch</div><p class="blt">The JACCARD/PDS trade-off may be flat, making the finding "recalibration is free but not helpful". Still publishable as a methodological note on how the metrics behave, but it is a thinner paper — so pre-register both branches.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D3 -->
+  <div class="cand">
+    <div class="chead">
+      <div>
+        <span class="cid">D3 · on disk</span>
+        <p class="ctitle">Why glioblastoma is the hard case</p>
+      </div>
+      <div class="cverdict"><span class="vv v-pair">Bridge</span>strongest continuity<br>lowest power</div>
+    </div>
+    <div class="cbody">
+      <p class="qrow">The field scored worst on the glioblastoma line. Is that difficulty just the
+      breadth of its response, or something about glioblastoma's regulatory architecture?</p>
+      <div class="pills"><span class="pill">A1 named reference</span><span class="pill">A7 independent assay</span><span class="pill">A8 powered nulls</span></div>
+
+      <h4>The chain</h4>
+      <div class="chain">
+        <div class="step"><span class="sn">01</span><p class="st">U-87MG had a median of <b>102</b> responding genes against 25 and 32 for AC16 and MOLM13 — and the field scored <b>lowest</b> there: median <b>0.066</b> against 0.146 and 0.125. <span class="tag t-read">read 11-26</span></p></div>
+        <div class="step"><span class="sn">02</span><p class="st">Those two facts are confounded. Broad response and low score arrive together, so <b>normalise by the number of responding genes</b> and ask whether a residual line effect survives (A1).</p></div>
+        <div class="step"><span class="sn">03</span><p class="st">If it survives, go looking for the mechanism: copy-number instability, pathway redundancy, baseline heterogeneity of the control population.</p></div>
+        <div class="step goal"><span class="sn">★</span><p class="st"><b>End state.</b> Cross-check predicted GBM vulnerabilities against <b>DepMap CRISPR essentiality in GBM lines</b> — a different assay, which is the Cong/Kang pattern exactly (A7). Deliverable: a named mechanism for why broad-response contexts break models. Continuity is the strongest of any direction — Tarun's PRISM framework and the DepMap GBM analysis on disk already name EGFR, PIK3CA and PTEN.</p></div>
+      </div>
+
+      <h4>Bottlenecks</h4>
+      <div class="bl">
+        <div class="blc b1"><div class="blk">Blocker · three lines is not a sample</div><p class="blt"><b>A line-level claim from three lines has almost no power</b> (A8). The breadth-versus-architecture question is a comparison across cell lines, and the 2026 test gives three. Without additional lines from the public corpora this cannot resolve, and the honest write-up would have to say so.</p></div>
+        <div class="blc b2"><div class="blk">Friction · needs matched targets</div><p class="blt">The controlled comparison requires the <b>same targets measured in all three lines</b>. How many there are is an availability question that has not been answered, and it caps the design.</p></div>
+        <div class="blc b3"><div class="blk">Risk · thin answer</div><p class="blt">The honest danger is that the answer is "it is just breadth". Mitigate by pre-registering both branches — breadth-only is still a clean methodological finding about how the metrics behave under broad responses.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D4 -->
+  <div class="cand">
+    <div class="chead">
+      <div>
+        <span class="cid">D4 · on disk</span>
+        <p class="ctitle">Mechanistic decomposition, borrowed from OptiPrime</p>
+      </div>
+      <div class="cverdict"><span class="vv v-ext">Extension only</span>highest ceiling<br>do not lead</div>
+    </div>
+    <div class="cbody">
+      <p class="qrow">What happens if you predict named intermediates — knockdown efficiency, first-order
+      pathway propagation, transcriptional buffering — and compose them, instead of predicting
+      expression end-to-end?</p>
+      <div class="pills"><span class="pill">A6 composition is falsifiable</span><span class="pill">A4 readout vs representation</span></div>
+
+      <h4>The chain</h4>
+      <div class="chain">
+        <div class="step"><span class="sn">01</span><p class="st">OptiPrime's contribution was architectural, not statistical: named mechanistic steps, a small model per step restricted to that step's features, a pseudorate per step, then integrate the differential system. It beats PRIDICT, DeepPrime and OPED, and is interpretable by construction (A6). <span class="tag t-read">read 11-26</span></p></div>
+        <div class="step"><span class="sn">02</span><p class="st">Nobody has applied that pattern to the <b>consequence</b> layer. Note the gap it would address: correlations on the DNA layer run roughly <i>r</i> ≈ 0.8–0.97, while the consequence layer scores <b>0.44</b>. That gap is the opportunity.</p></div>
+        <div class="step"><span class="sn">03</span><p class="st">Build three deliberately small composed stages, each reporting a quantity a biologist can name and challenge. Then <b>ablate each stage</b>, as OptiPrime's authors did, to show performance depends on the mechanistic structure rather than merely surviving it.</p></div>
+        <div class="step goal"><span class="sn">★</span><p class="st"><b>End state.</b> "Which step is rate-limiting for this target in this line?" — a mechanistic question the composed model can answer and an end-to-end model cannot. Buffering capacity is also plausibly where the line-specific signal of D2 lives, which would tie the two together. <span class="tag t-inf">inferred</span></p></div>
+      </div>
+
+      <h4>Bottlenecks</h4>
+      <div class="bl">
+        <div class="blc b1"><div class="blk">Blocker · supervision does not exist</div><p class="blt"><b>Each named intermediate needs its own supervision signal, and transcriptional buffering has no measured one.</b> This is why D4 is an extension and not a project: it is not short of effort, it is short of labels. Either find a measured proxy for buffering or the middle stage is unconstrained — and an unconstrained middle stage makes the composition decorative rather than mechanistic.</p></div>
+        <div class="blc b2"><div class="blk">Friction · clock</div><p class="blt">Three stages plus ablations on a three-month clock is the easiest design here to half-finish, and a half-finished composed model is worse than a finished linear one.</p></div>
+        <div class="blc b3"><div class="blk">Risk · prettier but worse</div><p class="blt">Composed models frequently lose accuracy to end-to-end ones. If that happens, the honest claim is interpretability at a measured accuracy cost — which is a real result, but only if the accuracy comparison was pre-specified.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D5 -->
+  <div class="cand">
+    <div class="chead">
+      <div>
+        <span class="cid">D5 · on disk</span>
+        <p class="ctitle">Benchmark data provenance</p>
+      </div>
+      <div class="cverdict"><span class="vv v-pair">Pair only</span>never lead<br>category risk</div>
+    </div>
+    <div class="cbody">
+      <p class="qrow">The winner's edge was a proprietary atlas and the organisers cannot verify what
+      data any team used. Could a submission carry a verifiable attestation of its training-data
+      provenance without revealing the data?</p>
+      <div class="pills"><span class="pill">A2 scale ≠ specific</span></div>
+
+      <h4>The chain</h4>
+      <div class="chain">
+        <div class="step"><span class="sn">01</span><p class="st">Illumina won on 200M+ perturbed cells across 57 lines and said the atlas was the story. Competing on data volume is a losing game for anyone outside a sequencing company (A2). <span class="tag t-read">read 11-26</span></p></div>
+        <div class="step"><span class="sn">02</span><p class="st">But the organisers cannot verify any team's training data — so a leaderboard that means something needs attested provenance, not bigger models.</p></div>
+        <div class="step"><span class="sn">03</span><p class="st">This is the one place Tarun's <b>ZK Hack Montreal 2024 win</b> genuinely transfers rather than being topic-hopping.</p></div>
+        <div class="step goal"><span class="sn">★</span><p class="st"><b>End state.</b> A benchmark whose leaderboard can be trusted. Real, and worth doing — <b>but it is not a biology project</b>, and in ISEF CBIO it would be judged against biology and lose. It belongs in a systems/ML category, or bolted onto D1–D3 as a paired component.</p></div>
+      </div>
+
+      <h4>Bottlenecks</h4>
+      <div class="bl">
+        <div class="blc b1"><div class="blk">Blocker · one phrase disqualifies it</div><p class="blt">The Permissionless IV README describes <b>"simulated ZKP proofs (production-ready framework)"</b>. In a judged science context the word <i>simulated</i> next to the word <i>proof</i> is a disqualifier — it is item 3 on the slop checklist. Either implement a real attestation over a real manifest, or <b>drop the claim entirely</b>. There is no middle version.</p></div>
+        <div class="blc b1"><div class="blk">Blocker · category</div><p class="blt">Needs a biology host project to attach to. On its own it has no CBIO category to sit in, and the risk here is category risk rather than feasibility risk.</p></div>
+        <div class="blc b3"><div class="blk">Risk · the rest of that README</div><p class="blt">"World's first fully transparent", "$240B TAM", "Key Features That Win" — if any of this is recycled into an ISEF or VCC entry, the claims must be cut back to what the code proves. The underlying DepMap analysis is real and reusable; the framing is not.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<section id="assembly">
+  <div class="h2num">Section 5</div>
+  <h2>The assembly — two cycles, one harness</h2>
+  <p class="lede">Being class of 2028 is what makes this assembly possible. One cycle forces a choice
+  between D6 and D2+D1. Two cycles let the same recoverability harness carry both, in the order that
+  matches when each venue opens.</p>
+
+  <div class="crux">
+    <div class="k">The sequencing</div>
+    <p><b>Cycle 1 — junior year.</b> D6 at the sequence layer. It is what Tarun actually asked
+    for, it is the most unique thing on the board, and its venue (CSEF → ISEF CBIO) opens first.
+    <br><br>
+    <b>Cycle 2 — senior year.</b> D2 spine with D1 as its second half, entered at VCC 2027 next
+    summer and carried into STS as a senior. Same protocol, same controls, same code, one layer up.</p>
+    <p class="after">The reason this is one project and not two: all three layers run the identical
+    four controls on the identical question. The harness built for D6 in cycle 1 is the harness
+    D2 and D1 need in cycle 2. The second project costs a fraction of the first.
+    <span class="tag t-inf">inferred — this session</span></p>
+  </div>
+
+  <h3>What makes it one body of work rather than a topic hop</h3>
+  <ul>
+    <li><b>One question.</b> Is quantity Q recoverable from information I the model already holds —
+    asked at the sequence, context and count layers.</li>
+    <li><b>One protocol.</b> Paired difference from a named baseline; bootstrap clustered on the
+    held-out unit; permutation control inside the confounding bin; embedding-distance coverage.</li>
+    <li><b>One escape hatch.</b> Every layer has a publishable negative: a bound on what the field
+    is attempting, which is what the failure-modes workshop venue exists for.</li>
+    <li><b>One decision layer per result.</b> Retrain-or-calibrate for D6. Predict-or-measure for D2.
+    Bench-or-skip for D1.</li>
+    <li><b>Continuity that is real.</b> DepMap is on disk and does independent-assay duty in D2 and
+    D3. The GBM work gives D3 its subject. The RNA-folding project gives a frozen-trunk-plus-small-head
+    pattern Tarun has already run.</li>
+  </ul>
+
+  <div class="callout">
+    <div class="ct">What the assembly deliberately excludes</div>
+    <p>D4 until a supervision signal for buffering exists. D5 unless a real attestation replaces the
+    simulated one. TCGA until the core result lands. AlphaGenome 2 as an interpretability target, ever —
+    its weights are not released. And any framing in which a bigger model is the contribution, which
+    two consecutive years of evidence say is the most punished move available.</p>
+  </div>
+</section>
+
+<hr>
+
+<section id="fit">
+  <div class="h2num">Section 6</div>
+  <h2>Competition requirements → which candidate fits</h2>
+
+  <div class="callout warn">
+    <div class="ct">Every date below is stale until re-verified</div>
+    <p>These dates are carried from <code>COMPETITIONS.md</code> as read on 26 Nov 2026 or earlier.
+    <b>Not one was re-verified against an official page today.</b> A prior session already told Tarun to
+    apply to a camp whose deadline had passed, so the rule in this folder is that a date is unusable
+    until it has been checked in the session that acts on it.</p>
+  </div>
+
+  <div class="tscroll"><table>
+    <thead><tr><th>Venue</th><th>Eligibility</th><th>Timing · verification state</th><th>What it actually demands</th><th>Fit</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Arc Virtual Cell Challenge 2027</b></td>
+        <td>Open, no affiliation, zero cost</td>
+        <td class="num">"next summer" <span class="tag t-read">read 11-26</span><br>no roadmap yet</td>
+        <td>A scored zero-shot prediction on new held-out lines. Second place and $50k went to two independent researchers on public data only — the ceiling for careful public-data work is demonstrably high.</td>
+        <td class="num"><b>D2 + D1</b><br><span class="footn">D6 does not fit — different task</span></td>
+      </tr>
+      <tr>
+        <td><b>CSEF → Regeneron ISEF</b></td>
+        <td>Grades 9–12, CT. Seven HS projects advance. One affiliated fair only.</td>
+        <td class="num">15 Oct noted for independent-study approval <span class="tag t-nr">VERIFY</span><br>ISEF May</td>
+        <td>Computation <i>plus</i> a biological validation or decision layer. Realistic target is CBIO/BMED/CELL First Award plus special awards — no genomics or gene-editing comp-bio project took a top ISEF or STS award in 2024–2026.</td>
+        <td class="num"><b>D6</b> lead<br>D3 if continuity matters</td>
+      </tr>
+      <tr>
+        <td><b>Regeneron STS</b></td>
+        <td><b>Seniors only</b></td>
+        <td class="num">early Nov, so <b>Nov 2027</b> for class of 2028 <span class="tag t-inf">inferred</span></td>
+        <td>Top-40 / Top-10 is the realistic tier. Both comp-bio projects that reached top-3 paired public-data computation with a validation or decision layer.</td>
+        <td class="num">the <b>cycle-2 body of work</b></td>
+      </tr>
+      <tr>
+        <td><b>ICBINB-BIO</b> (NeurIPS failure-modes workshop)</td>
+        <td>Open paper submission</td>
+        <td class="num">2026 deadline passed (2 Sep)<br>track the 2027 cycle</td>
+        <td>A rigorous negative or diagnostic result, candidly analysed. This is the only venue on the board that <i>rewards</i> the null branch.</td>
+        <td class="num"><b>any null</b> from D1/D2/D6</td>
+      </tr>
+      <tr>
+        <td><b>GEM</b> (biomolecular design workshop)</td>
+        <td>Open; runs a <b>seed grant</b> for dry-lab/wet-lab pairing</td>
+        <td class="num">13 Dec 2026 <span class="tag t-read">read 11-26</span></td>
+        <td>Relevant precisely because wet-lab validation is Tarun's structural gap, and the grant exists to close exactly that gap.</td>
+        <td class="num">D6's designer-facing half</td>
+      </tr>
+      <tr>
+        <td><b>CT HSSHS</b> (UConn Health)</td>
+        <td>CT high school</td>
+        <td class="num">registration opens ~Nov, symposium ~Feb <span class="tag t-nr">VERIFY — live now</span></td>
+        <td>Oral presentation. Top 5 attend the CT Academy of Science and Engineering meeting. Also maintains a <b>Potential Research Mentors in Connecticut</b> list.</td>
+        <td class="num">D6 as a talk<br><span class="footn">and the mentor list</span></td>
+      </tr>
+      <tr>
+        <td><b>Kaggle bio</b></td>
+        <td>Open; prize eligibility can have an age gate</td>
+        <td class="num">Enveda CASMI entry 7 Dec, final 14 Dec 2026 <span class="tag t-nr">secondary source — verify on Kaggle</span></td>
+        <td>A real rank on a hard public leaderboard — worth more than any planning document as a credential.</td>
+        <td class="num">none of D1–D6<br><span class="footn">credential, not project</span></td>
+      </tr>
+      <tr>
+        <td><b>ISCB Student Challenge</b></td>
+        <td>Middle + high school</td>
+        <td class="num">varies <span class="tag t-past">past chat</span></td>
+        <td>A research <i>proposal</i> in computational biology. Low cost to enter, and D6's proposal already substantially exists.</td>
+        <td class="num"><b>D6 proposal</b></td>
+      </tr>
+      <tr>
+        <td><b>Teen Biotech Challenge</b> (UC Davis)</td>
+        <td>High school</td>
+        <td class="num">~1 Apr <span class="tag t-past">past chat</span></td>
+        <td>Poster, with a Computational Biology &amp; Genomics focus area. 448 entries from ~78 schools in 2025.</td>
+        <td class="num">D6 or D3 poster</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h3>The three things that must be true before any of this is a submission</h3>
+  <ol>
+    <li><b>Grade confirmed</b> — done, and it reshapes the calendar in Tarun's favour. The
+    <code>PROJECT_CONTEXT.md</code> line still needs correcting on disk.</li>
+    <li><b>The CSEF registration chair question, open since July 2026 and still unresolved</b>
+    <span class="tag t-past">past chat</span> — may a project extend camp-group work, or must it be
+    independent? This changes the scope Tarun is allowed to claim, and it gates D3 hardest because
+    D3 leans on prior work.</li>
+    <li><b>The actual finishing rank on the Stanford RNA Kaggle entry</b>, with Tarun's own
+    contribution separated from the team's. It is currently unknown, and a real rank opens a cold
+    email in a way an aspiration cannot.</li>
+  </ol>
+</section>
+
+<hr>
+
+<section id="gaps">
+  <div class="h2num">Section 7</div>
+  <h2>What was not read</h2>
+  <p class="lede">Named specifically, because a gap that is not named gets filled by assumption later.</p>
+
+  <h4>Not read in any session</h4>
+  <ul>
+    <li><b>Karollus et al. 2023</b> — the origin of the magnitude benchmark and <b>the real primary
+    citation for D6</b>, not the blog that reports it. Its methods section will be reimplemented, so it
+    has to be read twice.</li>
+    <li><b>The AlphaGenome 2 preprint</b> (bioRxiv 10.64898/2026.11.11.765857v1) — the dissociation in
+    D6 step 03 rests on secondary reports of its linking numbers plus the benchmark's own magnitude
+    numbers. Both halves need confirming in the primary text before the claim is published.</li>
+    <li><b>The AlphaGenome 1 paper</b>, <i>Nature</i>, 28 Jan 2026 — D6's argument is that linking was
+    evaluated and magnitude was not, which has to be seen first-hand.</li>
+    <li><b>Ahlmann-Eltze, Huber &amp; Anders</b>, <i>Nature Methods</i> 22(8):1657–1661 — citation
+    confirmed through reference lists; body not read.</li>
+    <li><b>"The Delta Gap"</b>, arXiv 2611.10658 — title and reference list only.</li>
+    <li>The full <b>STATE</b> paper; <b>Illumina's CellularAI</b> manuscript (unpublished, due early 2027).</li>
+    <li><i>Cell</i> 189(19):5827–5830 body text — publisher client error on both URLs. Citation and
+    abstract confirmed; it is the commentary <i>announcing</i> the 2026 challenge, not the results paper
+    an earlier session took it for. One discrepancy unresolved: the commentary describes <b>six</b> cell
+    lines, the final test scored <b>three</b>.</li>
+  </ul>
+
+  <h4>Not swept at all</h4>
+  <ul>
+    <li><b>Conference proceedings</b> — ASGCT, AGBT, NeurIPS main track.</li>
+    <li><b>The D6 prior-art sweep</b> — the blocker named in its card. Feature-level interpretability of
+    seq2func regulatory models was not found in two searches, which is not the same as not existing.</li>
+    <li><b>LinkedIn message history</b> — only the single Aaran Vijayakumaran thread is known. Four
+    contacts are named in the private file; more are presumably recoverable from the message history
+    Tarun offered to share.</li>
+    <li><b>Tarun's <code>Regeneron ISEF STS</code> folder</b> — it holds the 10-ideas list, the
+    feasibility pass and the ISEF/STS winner comparison, and it is not under <code>mcp-servers\</code>
+    on this machine. Every claim sourced to it is <span class="tag t-past">past chat</span> and can be
+    re-grounded the moment it is copied into scope.</li>
+  </ul>
+</section>
+
+<hr>
+
+<section id="next">
+  <div class="h2num">Section 8</div>
+  <h2>The next step</h2>
+  <p class="lede">One action, split into what can be done here and what needs Tarun's hands.
+  Nothing further gets written until you say okay.</p>
+
+  <div class="callout">
+    <div class="ct">The action</div>
+    <p>Close D6's prior-art blocker before anything else is built. It is the cheapest decision on the
+    board and it determines whether cycle 1 is D6 at all. If feature-level interpretability of a
+    seq2func regulatory model has already been published, D6 pivots to an AlphaGenome-versus-Borzoi
+    comparison — which still stands, but is a different project with a different claim.</p>
+  </div>
+
+  <h4>AI side — can be done from here</h4>
+  <ol>
+    <li>The proper prior-art sweep: bioRxiv and arXiv for sparse autoencoders × Enformer / Borzoi /
+    AlphaGenome, plus the reference lists of InterPLM and the single-cell SAE paper.</li>
+    <li>Fetch Karollus et al. 2023 in full — D6's real primary citation.</li>
+    <li>Fetch the AlphaGenome 2 preprint and confirm the linking-versus-magnitude dissociation in the
+    primary text.</li>
+    <li>Correct the grade line in <code>PROJECT_CONTEXT.md</code> and write <code>DIRECTION-D6.md</code>
+    into <code>Tarun-comp-1\</code>, which currently has no record of D6 at all.</li>
+    <li>Draft the Experiment 0 harness: reproduce Enformer on the ~60 Fulco pairs, target <i>r</i> ≈ 0.60,
+    then plot predicted-versus-observed magnitude binned by enhancer-to-TSS distance. If a published
+    number cannot be reproduced on 60 examples, nothing downstream is trustworthy — and that is learned
+    in days rather than months.</li>
+  </ol>
+
+  <h4>Manual — Tarun, one step at a time</h4>
+  <div class="callout">
+    <div class="ct">Step 1 — and only step 1</div>
+    <p>Register for updates at <b>virtualcellchallenge.org</b> so the 2027 task drop is not missed.
+    It returns next summer with no public roadmap, and the whole cycle-2 plan depends on catching the
+    announcement.</p>
+    <p><b>Expected result:</b> a confirmation email from Arc Institute. Tell me when that arrives and
+    I will give you step 2.</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>Tarun-Comp-4 · First-Principles Assembly · V1 · 28 November 2026.</b>
+  A separate artifact from V1–V3 of the genome-editing line; nothing above overwrites them.</p>
+  <p style="margin-top:12px">Tag key — <span class="tag t-read">read</span> primary source opened on
+  the stated date · <span class="tag t-past">past chat</span> carried from an earlier session, not
+  re-verified · <span class="tag t-inf">inferred</span> reasoning, not a source ·
+  <span class="tag t-nr">VERIFY / not read</span> gap left open. No two tags are blended in one
+  sentence. Contacts are deliberately absent: <code>CONTACTS-AND-OUTREACH.md</code> holds third-party
+  emails and phone numbers and is never published.</p>
+</footer>
+
+</div>
+</body>
+</html>

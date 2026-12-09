@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Plan — Four-Lens Critique and 8-Week Scope — V1</title><style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--ink:#e6edf3;--dim:#9aa7b4;--line:#2a3340;
+--accent:#4cc9f0;--accent2:#f72585;--ok:#34d399;--warn:#fbbf24;
+--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+html[data-theme="paper"]{--bg:#f6f4ef;--panel:#fffefb;--panel2:#efece4;--ink:#1a1a18;--dim:#5d5c55;
+--line:#ddd8cc;--accent:#0f6b8c;--accent2:#a3123f;--ok:#0f7a4f;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.68;-webkit-font-smoothing:antialiased}
+.bar{position:sticky;top:0;z-index:9;background:color-mix(in oklab,var(--bg) 88%,transparent);
+backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:840px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:12px}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-right:auto}
+.brand b{color:var(--accent)}
+select{font-family:var(--sans);font-size:12.5px;color:var(--ink);background:var(--panel2);
+border:1px solid var(--line);border-radius:7px;padding:6px 11px;cursor:pointer}
+main{max-width:840px;margin:0 auto;padding:40px 24px 120px}
+h1{font-family:var(--serif);font-size:clamp(25px,4vw,38px);line-height:1.18;font-weight:600;margin:0 0 26px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:clamp(19px,2.7vw,25px);font-weight:600;margin:48px 0 14px;
+padding-top:22px;border-top:1px solid var(--line);line-height:1.28}
+h3{font-family:var(--mono);font-size:14px;color:var(--accent);margin:26px 0 8px;font-weight:600}
+p{margin:0 0 15px;font-size:15.8px}
+blockquote{border-left:3px solid var(--accent2);background:var(--panel);margin:22px 0;
+padding:14px 20px;border-radius:0 9px 9px 0}
+blockquote p{margin:0;font-family:var(--serif);font-size:17px;font-style:italic}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.8px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--dim);border-bottom:1px solid var(--accent);white-space:nowrap}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:1.5px 5px;border-radius:4px}
+ul,ol{padding-left:22px;margin:0 0 16px}li{margin-bottom:7px;font-size:15.5px}
+hr{border:none;border-top:1px solid var(--line);margin:38px 0}
+strong{color:var(--ink);font-weight:650}
+em{color:var(--dim)}
+a{color:var(--accent)}
+@media(max-width:620px){main{padding:26px 16px 90px}table{font-size:12.6px}}
+
+h2{border-top:2px solid var(--accent);padding-top:26px}
+h3{font-family:var(--sans);font-size:16.5px;color:var(--accent);margin:30px 0 10px}
+blockquote p{font-size:16.5px}
+table td:first-child{font-weight:600}
+</style></head>
+<body>
+<div class="bar"><div class="bar-in">
+<span class="brand">CSEF 2027 · Critique &amp; scope · <b>V1</b></span>
+<select id="theme"><option value="slate">Slate</option><option value="paper">Paper</option></select>
+</div></div>
+<main><h1>Research Plan — Four-Lens Critique and 8-Week Scope (V1)</h1>
+<p>Written 2026-12-01 · Owner: Sathya (operator) / Tarun Sathya (student)
+Critiques <code>03-research-plan-v3-FORM-BLOCKS.md</code> · Set version: <strong>V1</strong></p>
+<h2>Read this first — what is verified and what is not</h2>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[read]</code></td>
+<td>Opened this session: the DESIGN files, both resumes, <code>Regeneron Context.txt</code>, <code>VERSIONS.md</code></td>
+</tr>
+<tr>
+<td><code>[domain]</code></td>
+<td><strong>My own knowledge of this field, NOT verified against the primary source this session.</strong> Every one is a hypothesis about their data that needs one verification step</td>
+</tr>
+<tr>
+<td><code>[inferred]</code></td>
+<td>Reasoning on top of something verified</td>
+</tr>
+</tbody>
+</table>
+<p><strong>I have not opened:</strong> the Fulco supplementary table, ENCODE ENCSR455UGU, the Enformer or Borzoi
+output specifications, or the HCR-FlowFISH paper. The critique below is therefore a set of <em>questions
+to go check</em>, not findings. That is deliberate — Week 1 of the plan exists to settle them.</p>
+<hr />
+<h2>Lens 1 · The genomics expert</h2>
+<h3>1.1 Both screens are probably the same cell type, and that changes the claim</h3>
+<p><code>[domain]</code> Fulco CRISPRi-FlowFISH is <strong>K562</strong>. HCR-FlowFISH as deposited on ENCODE is <code>[domain]</code>
+largely <strong>K562</strong> as well. If so, the registered plan's phrase "a different laboratory, assay and
+analysis model" is accurate — and the thing a judge will hear, "it generalises", is not.</p>
+<p>This is <strong>cross-assay transfer, not cross-cell-type transfer.</strong> Say so explicitly in the plan. Two
+consequences, one bad and one good:</p>
+<ul>
+<li>Weakens the generality claim. A correction that transfers across assays in one cell type may not
+  transfer to a cell type with different regulatory wiring.</li>
+<li><strong>Helps feasibility.</strong> Same cell type means the comparison is not confounded by cell-type-specific
+  enhancer activity. For an 8-week project this is the right trade.</li>
+</ul>
+<p><strong>Fix:</strong> one sentence in Block 3 naming the cell type of both screens and scoping the claim to
+cross-assay. <strong>Verify in Week 1.</strong></p>
+<blockquote>
+<p><strong>Punchline.</strong> Transfer across two assays in one cell type is a real result; calling it generality
+is the overclaim that loses the room.</p>
+</blockquote>
+<h3>1.2 The biggest scientific confound is not named anywhere</h3>
+<p><code>[domain]</code> CRISPRi silences an enhancer by depositing repressive chromatin over roughly a kilobase
+with KRAB-dCas9. The model's perturbation is an <em>in-silico ablation</em> — replacing or shuffling the
+sequence. <strong>These are not the same perturbation.</strong></p>
+<p>So the predicted-to-measured discrepancy conflates two different things:</p>
+<ol>
+<li>The model is miscalibrated (what the project claims to correct)</li>
+<li>The perturbation does not match (an artifact of comparing two different interventions)</li>
+</ol>
+<p>A distance-dependent correction would absorb both, and the project could not tell them apart.</p>
+<p><strong>Fix:</strong> state the confound in Block 3 and add one cheap discriminating analysis — if the shortfall
+is perturbation mismatch, it should depend on the <em>size of the element</em>, not only on distance.
+Including element width as a covariate separates them. That is two extra lines of code.</p>
+<blockquote>
+<p><strong>Punchline.</strong> The project measures the gap between two different experiments and calls it model
+error; naming that out loud is what makes it science rather than curve-fitting.</p>
+</blockquote>
+<h3>1.3 Distance is a proxy for contact, and the proxy is known to be imperfect</h3>
+<p><code>[domain]</code> Enhancer-promoter communication is constrained by TAD boundaries and CTCF insulation. Two
+elements at identical linear distance can have very different contact frequency. The irony: the
+<strong>Activity-by-Contact model is Fulco's own paper</strong> — reference 1 of this bibliography — and it exists
+precisely because distance alone is insufficient.</p>
+<p>A distance-only correction is therefore <em>deliberately</em> simpler than the state of the art in the
+project's own first citation. That is defensible for an 8-week project, but only if stated as a
+choice rather than discovered as a limitation.</p>
+<p><strong>Fix:</strong> keep distance-only as the primary. Frame it as "the simplest correction that could work,
+chosen so the result is interpretable". Keep the activity-and-contact variant as the stretch goal it
+already is.</p>
+<h3>1.4 Which transcription start site?</h3>
+<p><code>[domain]</code> GENCODE annotates many TSSs per gene. Distance from element midpoint to "the" TSS is
+undefined until a rule is chosen: canonical transcript, most 5-prime, or the TSS of the highest-expressed
+isoform in K562. Different rules move distances by kilobases, which directly perturbs the very
+variable the correction is built on.</p>
+<p><strong>Fix:</strong> fix one rule — canonical transcript per GENCODE — document it in the manifest, and show the
+bias curve is stable under one alternative. Cheap, and it is exactly the kind of robustness a judge
+rewards.</p>
+<h3>1.5 The far-distance bin, which matters most, will have the fewest points</h3>
+<p><code>[read]</code> 3,744 candidate pairs. <code>[domain]</code> Only a minority are significant regulatory hits — plausibly
+low hundreds. <code>[inferred]</code> Split those across ten distance deciles and the far deciles, the ones
+carrying the entire argument, may hold tens of points.</p>
+<p><strong>Fix:</strong> use <strong>quartiles or quintiles, not deciles</strong>, and report the N in every bin on the figure.
+Pre-commit to the binning before looking at results.</p>
+<hr />
+<h2>Lens 2 · The deep learning engineer</h2>
+<h3>2.1 The feasibility claim does not survive contact with the models</h3>
+<p><code>[read]</code> The plan states "no GPU needed for the API" and <code>[read]</code> the project case says compute is
+LOW. Both are true <strong>only for the AlphaGenome API route.</strong></p>
+<p><code>[domain]</code> Enformer takes ~196 kb of sequence and emits 896 bins across thousands of tracks; Borzoi
+is larger still. Running thousands of ablation pairs — each needing reference <em>and</em> ablated passes,
+so 2× the forward passes — on CPU is slow enough to be a project risk in itself.</p>
+<p><strong>This contradicts making Borzoi/Enformer primary.</strong> The plan chose open weights as primary to dodge
+the AlphaGenome terms problem, and in doing so took on the compute problem instead.</p>
+<p><strong>Fix, and it is the single highest-leverage change in this document:</strong> check for <strong>precomputed
+predictions</strong> first. <code>[domain]</code> Published enhancer-ablation or variant-effect scores for these very
+screens may already exist — the 2026 Zenodo benchmark almost certainly shipped its own model outputs,
+since that is what a benchmark <em>is</em>. If so, inference drops out of the project entirely and 8 weeks
+becomes comfortable.</p>
+<blockquote>
+<p><strong>Punchline.</strong> The benchmark that defined the problem probably published the predictions too, and
+downloading them turns the project's biggest engineering risk into a morning's work.</p>
+</blockquote>
+<h3>2.2 Output-head selection is the hidden single point of failure</h3>
+<p><code>[domain]</code> Enformer predicts thousands of tracks: CAGE, DNase, ChIP, across hundreds of cell types.
+Comparing against K562 RNA requires picking the right track or aggregate. Pick wrong and every
+downstream number is meaningless while looking perfectly well-formed.</p>
+<p><code>[read]</code> The plan gives this one clause: "Model version, output head and run date are recorded for
+every prediction." Recording the head is not the same as choosing it correctly.</p>
+<p><strong>Fix:</strong> make head selection an explicit Week 2 gate with a pass criterion — reproduce a published
+predicted-versus-measured correlation for this screen to within a reasonable margin. <strong>If that gate
+fails, stop and fix the head. Do not proceed to the correction.</strong></p>
+<h3>2.3 Ablation method is an unstated choice with several defensible answers</h3>
+<p><code>[domain]</code> "Scoring reference against sequence with the element ablated" could mean replacing with
+N's, random shuffle, dinucleotide-preserving shuffle, or substituting flanking sequence. Results
+differ, and dinucleotide-preserving shuffle is <code>[domain]</code> the usual choice because it holds base
+composition fixed.</p>
+<p><strong>Fix:</strong> fix one method, name it in the plan, record it in the manifest, and show one alternative in
+an appendix.</p>
+<h3>2.4 Two models is scope creep wearing a scientific hat</h3>
+<p><code>[read]</code> The plan runs Borzoi/Enformer as primary <em>and</em> AlphaGenome as second, to earn the title's
+model-independence claim. That doubles the two hardest steps — inference and head selection — for a
+secondary claim.</p>
+<p><strong>Fix:</strong> <strong>cut the second model from the 8-week core.</strong> Keep it as the stated stretch goal. The title
+survives: independent validation refers to the independent <em>screen</em>, which is the real test.</p>
+<hr />
+<h2>Lens 3 · The ZK Hack / IGV Genomics relation</h2>
+<p>This is the lens where I will disagree with my own earlier enthusiasm.</p>
+<h3>3.1 What genuinely transfers</h3>
+<p><code>[read]</code> ZK Hack Montreal 2024, Risc-Zero top project, "IGV Genomics": a zero-knowledge proof system
+verifying a nucleotide substring is present inside a larger sequence.</p>
+<p>Three things carry over, and they are not small:</p>
+<ul>
+<li><strong>The habit of committing to data before claiming results about it.</strong> Hash first, compute second.</li>
+<li><strong>Predicate thinking</strong> — being fluent in the question "what exact sentence am I proving?" That is
+  the discipline the provenance layer needs.</li>
+<li><strong>Credibility.</strong> It explains why a high-schooler is shipping signed manifests at all.</li>
+</ul>
+<h3>3.2 What does not transfer, and I was too quick about this earlier</h3>
+<p><strong>A ZK proof is the wrong tool for this project's provenance layer.</strong> Nothing here is secret. Every
+dataset is public. A SNARK proving "I ran isotonic regression on this table" is <code>[domain]</code> zkML — an
+open research area, not an 8-week add-on, and the circuit cost of proving floating-point statistics
+is severe.</p>
+<p>I previously wrote that provenance is "the component that cannot fail." That is right about a signed
+hash manifest. It would have been wrong about ZK.</p>
+<p><strong>Fix:</strong> the deliverable is <strong>SHA-256 hashes of every input plus a signature over the manifest.</strong> A
+day of work, fully verifiable, no cryptographic research. Call it provenance, not zero-knowledge.</p>
+<blockquote>
+<p><strong>Punchline.</strong> The project needs a notary, not a magician — and conflating the two is how a strong
+credential turns into an overclaim.</p>
+</blockquote>
+<h3>3.3 The genuinely novel ZK angle — and it belongs in V2, not now</h3>
+<p>There is one place where ZK is the <em>right</em> answer rather than a flourish:</p>
+<blockquote>
+<p>If the held-out screen were <strong>private</strong> — a collaborator's unpublished data — a proof could
+establish that the frozen correction achieved a stated error reduction on it <strong>without the data
+ever leaving that collaborator's hands.</strong></p>
+</blockquote>
+<p><code>[inferred]</code> That is a real idea. It is "benchmark on data you are not allowed to see", and it is
+directly continuous with what he already built: he proved a claim about a nucleotide sequence without
+revealing the sequence; this proves a claim about a screen without revealing the screen.</p>
+<p>Keep it as <strong>stated future work.</strong> It gives the project a second act for ISEF/STS next cycle, and
+naming it now costs nothing while protecting this cycle from scope creep.</p>
+<h3>3.4 One through-line worth using in the write-up</h3>
+<p><code>[read]</code> His authorised-source list names IGV; his ZK project was called <strong>IGV Genomics</strong>. The arc
+reads cleanly: <em>verified claims about raw sequence → verified claims about regulatory annotation.</em>
+Same instinct, bigger object.</p>
+<hr />
+<h2>Lens 4 · The data scientist</h2>
+<h3>4.1 The core statistic is unstable, and this is the most serious critique here</h3>
+<p><code>[read]</code> The plan's central quantity is <strong>the ratio of predicted to measured knockdown magnitude</strong>,
+regressed on log distance.</p>
+<p><code>[domain]</code> Ratios blow up when the denominator approaches zero, and in a CRISPRi screen a large
+fraction of candidate pairs have measured effects near zero. The far-distance bins — again, the ones
+the argument depends on — are exactly where measured effects are smallest and the ratio is wildest.
+Isotonic regression on that will chase outliers.</p>
+<p><strong>Fix, and this is the change I would make first:</strong> stop using the per-pair ratio. Instead, <strong>within
+each distance bin, regress measured on predicted and take the slope.</strong> Then model slope against
+distance. Slopes are stable where ratios are not, they use every point including near-zero ones, and
+the resulting statement is the one the project actually wants: <em>the slope of measured on predicted
+declines with distance, and the correction restores it toward 1.</em></p>
+<blockquote>
+<p><strong>Punchline.</strong> Same hypothesis, same figure, but built on a statistic that does not explode when
+the biology is quiet.</p>
+</blockquote>
+<h3>4.2 Measurement error is available and unused</h3>
+<p><code>[domain]</code> Fulco reports standard errors per pair. The plan treats every pair as equally
+informative. Weighting the fit by inverse variance is <code>[domain]</code> standard practice, costs one
+argument in the fitting call, and defends directly against 4.1.</p>
+<h3>4.3 The bootstrap is specified wrongly</h3>
+<p><code>[read]</code> "Pairs are bootstrapped to give confidence intervals on every metric."</p>
+<p><code>[domain]</code> Pairs sharing a gene or a locus are correlated — same chromatin neighbourhood, same
+measurement batch. Resampling individual pairs treats correlated observations as independent and
+<strong>understates the uncertainty</strong>, which is the failure mode that makes a null result look positive.</p>
+<p><code>[read]</code> Fulco covers <strong>five genomic regions</strong>. Clustered resampling at the locus level is correct,
+and with five clusters the honest conclusion is that locus-level intervals will be wide.</p>
+<p><strong>Fix:</strong> report <strong>both</strong> — pair-level and locus-clustered — and lead with the clustered one. A
+reviewer who finds you quietly used the narrower interval is finished with you; one who sees both
+reported concludes you know what you are doing.</p>
+<h3>4.4 No pre-registered primary endpoint</h3>
+<p><code>[read]</code> The plan reports slope, mean absolute calibration error, and Spearman, overall and per
+decile, before and after. <code>[inferred]</code> That is roughly sixty numbers. With sixty numbers, something
+will look significant.</p>
+<p><strong>Fix:</strong> <strong>pre-register one primary endpoint.</strong> Recommended: <em>mean absolute calibration error on the
+held-out screen, in the top two distance bins, after correction versus after global rescale.</em>
+Everything else is secondary and labelled so.</p>
+<h3>4.5 Name the number that counts as success, before running</h3>
+<p><code>[read]</code> The naive baseline is a single global rescaling — and <code>[inferred]</code> global rescale is a
+strong baseline, because the bias has a large distance-independent component.</p>
+<p><strong>Fix:</strong> write down now, in the plan, the minimum improvement over global rescale that counts as
+supporting H2. Without that, any improvement gets called success after the fact.</p>
+<hr />
+<h2>The refined scope — what to cut</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>In the registered plan</th>
+<th>8-week decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fitting screen (Fulco)</td>
+<td>Yes</td>
+<td><strong>Keep</strong> — core</td>
+</tr>
+<tr>
+<td>Held-out screen (HCR-FlowFISH)</td>
+<td>Yes</td>
+<td><strong>Keep</strong> — this <em>is</em> the project</td>
+</tr>
+<tr>
+<td>Borzoi/Enformer predictions</td>
+<td>Primary, run locally</td>
+<td><strong>Keep, but use precomputed scores if they exist</strong></td>
+</tr>
+<tr>
+<td>AlphaGenome second model</td>
+<td>Yes</td>
+<td><strong>CUT to stretch</strong> — doubles the hardest step for a secondary claim</td>
+</tr>
+<tr>
+<td>Per-pair ratio statistic</td>
+<td>Yes</td>
+<td><strong>REPLACE</strong> with per-bin slope (4.1)</td>
+</tr>
+<tr>
+<td>Isotonic regression</td>
+<td>Yes</td>
+<td><strong>Keep</strong>, inverse-variance weighted</td>
+</tr>
+<tr>
+<td>Monotone spline cross-check</td>
+<td>Yes</td>
+<td><strong>Keep</strong> — cheap</td>
+</tr>
+<tr>
+<td>Distance-only correction</td>
+<td>Primary</td>
+<td><strong>Keep</strong> as primary, framed as a choice</td>
+</tr>
+<tr>
+<td>Activity + contact variant</td>
+<td>Extended variant</td>
+<td><strong>CUT to stretch</strong></td>
+</tr>
+<tr>
+<td>Ten distance deciles</td>
+<td>Yes</td>
+<td><strong>REPLACE</strong> with quartiles, N shown per bin (1.5)</td>
+</tr>
+<tr>
+<td>Three controls</td>
+<td>Yes</td>
+<td><strong>Keep all three</strong> — they are the cheapest credibility in the project</td>
+</tr>
+<tr>
+<td>Bootstrap</td>
+<td>Pair-level</td>
+<td><strong>Keep, add locus-clustered and lead with it</strong> (4.3)</td>
+</tr>
+<tr>
+<td>Decision layer (variant re-ranking)</td>
+<td>Yes, non-optional</td>
+<td><strong>Keep but shrink</strong> — a fixed list of ~20 variants, not a pipeline</td>
+</tr>
+<tr>
+<td>Signed provenance manifest</td>
+<td>Yes</td>
+<td><strong>Keep</strong> — SHA-256 + signature, explicitly not ZK (3.2)</td>
+</tr>
+<tr>
+<td>ZK on private held-out data</td>
+<td>Not present</td>
+<td><strong>Add as stated future work</strong> (3.3)</td>
+</tr>
+<tr>
+<td>Element width covariate</td>
+<td>Not present</td>
+<td><strong>ADD</strong> — separates miscalibration from perturbation mismatch (1.2)</td>
+</tr>
+<tr>
+<td>Cell-type scoping sentence</td>
+<td>Not present</td>
+<td><strong>ADD</strong> — cross-assay, not cross-cell-type (1.1)</td>
+</tr>
+<tr>
+<td>Pre-registered primary endpoint</td>
+<td>Not present</td>
+<td><strong>ADD</strong> (4.4)</td>
+</tr>
+<tr>
+<td>Success threshold vs global rescale</td>
+<td>Not present</td>
+<td><strong>ADD</strong> (4.5)</td>
+</tr>
+</tbody>
+</table>
+<p>Four cuts, five additions. The additions are all sentences or two-line code changes; the cuts remove
+the two genuinely expensive components.</p>
+<hr />
+<h2>8-week plan, with gates</h2>
+<p>Two months, two questions. <strong>Month 1 answers H1. Month 2 answers H2 and H3.</strong></p>
+<h3>Month 1 — "Can we see the bias ourselves, and freeze a correction?"</h3>
+<p><strong>Week 1 · Data in hand</strong>
+Download the Fulco supplementary table. Confirm columns, units and sign convention. Pull GENCODE,
+fix the canonical-TSS rule, compute element-midpoint-to-TSS distance and element width.
+<em>Deliverable:</em> one table — pair id, distance, width, measured effect, standard error, significance.
+<em>Gate:</em> row count and significant-hit count match the paper. <strong>Also settle 1.1: what cell type is
+each screen?</strong></p>
+<p><strong>Week 2 · Predictions, and the project's riskiest gate</strong>
+Search for precomputed predictions, starting with the Zenodo benchmark's own deposits. If found,
+download and align. If not, run Enformer on a 200-pair subset to test the pipeline before committing.
+Choose and justify the output head and the ablation method.
+<em>Deliverable:</em> predicted effect per pair, with model version, head and ablation recorded.
+<em>Gate:</em> <strong>reproduce a published predicted-versus-measured correlation for this screen. If this fails,
+stop and fix the head. Everything downstream is meaningless until it passes.</strong></p>
+<p><strong>Week 3 · The bias curve</strong>
+Per distance quartile, regress measured on predicted; take the slope. Plot slope against distance
+with N and confidence intervals per bin. Add element width as a covariate and check whether the
+distance trend survives.
+<em>Deliverable:</em> <strong>the one figure the whole project rests on.</strong>
+<em>Gate:</em> a monotone trend is visible, or H1 is declared unresolved and recorded as such.</p>
+<p><strong>Week 4 · Fit and freeze</strong>
+Isotonic regression of slope on log distance, inverse-variance weighted, monotone spline as
+cross-check. Serialise the fitted function. Hash every input, write manifest v1, sign it.
+<em>Deliverable:</em> a frozen correction artefact and a signed manifest.
+<em>Gate:</em> <strong>the correction file is hashed and committed before any held-out data is downloaded.</strong> This
+is the integrity move of the entire project — do it in this order and the transfer test means
+something.</p>
+<blockquote>
+<p><strong>Month 1 milestone.</strong> H1 answered. Correction frozen and hashed. One figure that explains the
+problem to anyone.</p>
+</blockquote>
+<h3>Month 2 — "Does it transfer, and does it survive the controls?"</h3>
+<p><strong>Week 5 · Held-out data</strong>
+Download ENCSR455UGU. Parse into the Week 1 schema. Confirm the effect measure is comparable and
+document every difference.
+<em>Deliverable:</em> held-out table in identical schema.
+<em>Gate:</em> schema parity, and a written list of the assay differences between the two screens.</p>
+<p><strong>Week 6 · The transfer test</strong>
+Apply the frozen correction. No refitting, no peeking, no tuning. Compute the pre-registered primary
+endpoint plus secondaries.
+<em>Deliverable:</em> the before-and-after table and the headline figure.
+<em>Gate:</em> <strong>H2 answered either way.</strong> A clean negative is a result; record it as one.</p>
+<p><strong>Week 7 · Controls and uncertainty</strong>
+Label-shuffle, within-screen split, global rescale baseline. Locus-clustered and pair-level
+bootstraps. Check the result against the Week 4 success threshold.
+<em>Deliverable:</em> a controls table with intervals.
+<em>Gate:</em> label-shuffle removes the gain. <strong>If it does not, the gain is an artifact — report that.</strong></p>
+<p><strong>Week 8 · Decision layer and write-up</strong>
+Re-rank the fixed ~20-variant list before and after; show which move and whether promoted variants
+have independent support. Final manifest, figures, abstract, research report.
+<em>Deliverable:</em> the CSEF research report, the board, and a reproducible repository.</p>
+<blockquote>
+<p><strong>Month 2 milestone.</strong> H2 and H3 answered with controls and honest intervals, every number traceable
+to a hashed input.</p>
+</blockquote>
+<h3>If a week slips</h3>
+<p>Cut in this order, and nothing earlier: the decision layer shrinks to ten variants; then the monotone
+spline cross-check goes; then the width covariate. <strong>Never cut the three controls or the clustered
+bootstrap</strong> — those are what make the result believable, and they are also the cheapest things on the list.</p>
+<hr />
+<h2>What this does not change</h2>
+<p>The registered title, the three hypotheses and the fit-and-transfer design all survive intact. <code>[read]</code>
+Nothing here requires re-registering: these are refinements to method and scope, and the February
+research report is where the detail belongs.</p>
+<p><strong>Do not change the registration tonight on account of this document.</strong> <code>[read]</code> Registration closes
+1 Dec 2026, 11:59 pm, and the plan as written is submittable.</p>
+<hr />
+<h2>Needs verifying before Week 2 — the <code>[domain]</code> list</h2>
+<p>Every one of these is a claim I made from field knowledge and did <strong>not</strong> check against a source
+this session:</p>
+<ol>
+<li>Both screens are K562</li>
+<li>CRISPRi effect magnitude and in-silico ablation are not the same perturbation</li>
+<li>Fulco reports per-pair standard errors</li>
+<li>Significant hits number in the low hundreds, not thousands</li>
+<li>Enformer/Borzoi CPU inference is slow enough to be a project risk</li>
+<li>Precomputed predictions exist, probably in the Zenodo benchmark deposit</li>
+<li>Enformer output-head selection is non-obvious for K562 RNA</li>
+<li>Dinucleotide-preserving shuffle is the conventional ablation</li>
+<li>zkML on floating-point statistics is impractical at this scale</li>
+<li>Pairs within a locus are correlated enough to require clustered resampling</li>
+</ol>
+<p>Items <strong>1, 3, 4 and 6</strong> are Week 1 work and change the plan most if wrong. <strong>Item 6 is the one to
+check first</strong> — it decides whether this is an 8-week project or a 16-week one.</p>
+<hr />
+<p><em>V1. Written 2026-12-01. Critiques <code>03-research-plan-v3-FORM-BLOCKS.md</code>.
+Companions: <code>09-project-case-V1.md</code>, <code>10-visual-narrative-V1.html</code>.</em></p></main>
+<script>document.getElementById('theme').onchange=function(e){
+document.documentElement.setAttribute('data-theme',e.target.value);};</script>
+</body></html>

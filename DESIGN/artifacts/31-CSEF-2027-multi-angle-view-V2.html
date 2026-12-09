@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSEF 2027 — Multi-Angle View — V2</title><style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--ink:#e6edf3;--dim:#9aa7b4;--line:#2a3340;
+--accent:#4cc9f0;--accent2:#f72585;--ok:#34d399;--warn:#fbbf24;
+--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+html[data-theme="paper"]{--bg:#f6f4ef;--panel:#fffefb;--panel2:#efece4;--ink:#1a1a18;--dim:#5d5c55;
+--line:#ddd8cc;--accent:#0f6b8c;--accent2:#a3123f;--ok:#0f7a4f;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.68;-webkit-font-smoothing:antialiased}
+.bar{position:sticky;top:0;z-index:9;background:color-mix(in oklab,var(--bg) 88%,transparent);
+backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:840px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:12px}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-right:auto}
+.brand b{color:var(--accent)}
+select{font-family:var(--sans);font-size:12.5px;color:var(--ink);background:var(--panel2);
+border:1px solid var(--line);border-radius:7px;padding:6px 11px;cursor:pointer}
+main{max-width:840px;margin:0 auto;padding:40px 24px 120px}
+h1{font-family:var(--serif);font-size:clamp(25px,4vw,38px);line-height:1.18;font-weight:600;margin:0 0 26px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:clamp(19px,2.7vw,25px);font-weight:600;margin:48px 0 14px;
+padding-top:22px;border-top:1px solid var(--line);line-height:1.28}
+h3{font-family:var(--mono);font-size:14px;color:var(--accent);margin:26px 0 8px;font-weight:600}
+p{margin:0 0 15px;font-size:15.8px}
+blockquote{border-left:3px solid var(--accent2);background:var(--panel);margin:22px 0;
+padding:14px 20px;border-radius:0 9px 9px 0}
+blockquote p{margin:0;font-family:var(--serif);font-size:17px;font-style:italic}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.8px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--dim);border-bottom:1px solid var(--accent);white-space:nowrap}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:1.5px 5px;border-radius:4px}
+ul,ol{padding-left:22px;margin:0 0 16px}li{margin-bottom:7px;font-size:15.5px}
+hr{border:none;border-top:1px solid var(--line);margin:38px 0}
+strong{color:var(--ink);font-weight:650}
+em{color:var(--dim)}
+a{color:var(--accent)}
+@media(max-width:620px){main{padding:26px 16px 90px}table{font-size:12.6px}}
+
+h1{font-size:clamp(23px,3.4vw,34px);margin-top:54px}
+h1:first-of-type{margin-top:0}
+h2{border-top:2px solid var(--accent);padding-top:26px}
+h3{font-family:var(--sans);font-size:16.5px;color:var(--accent);margin:30px 0 10px}
+blockquote p{font-size:16.5px}
+table td:first-child{font-weight:600}
+</style></head>
+<body>
+<div class="bar"><div class="bar-in">
+<span class="brand">CSEF 2027 · Multi-angle view · <b>V2</b> · contains all of V1</span>
+<select id="theme"><option value="slate">Slate</option><option value="paper">Paper</option></select>
+</div></div>
+<main><h1>CSEF 2027 — Multi-Angle View (V2)</h1>
+<p>Written 2026-12-01 · Owner: Sathya (operator) / Tarun Sathya (student)
+<strong>Contains all of V1.</strong> Supersedes the standalone critique document.</p>
+<h2>The versioned set</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>What it is</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V1</strong></td>
+<td><strong>The research plan</strong> — the submission artifact. Four form blocks, the locked title, six references. Labelled "v3" in the previous chat; <strong>V1 is its name from here on</strong></td>
+<td><code>03-research-plan-v3-FORM-BLOCKS.md</code> · artifact <code>3a12PLfn1QHK9WFjEaqyco</code></td>
+</tr>
+<tr>
+<td><strong>V2</strong></td>
+<td><strong>This document.</strong> All of V1, plus the four-lens critique, the IGV Genomics angle, the consortium angle, the dataset availability register, and the 8-week scope</td>
+<td><code>12-multi-angle-view-V2.md</code></td>
+</tr>
+<tr>
+<td>Companion</td>
+<td>Project case — why it matters, credential mapping, punchlines</td>
+<td><code>09-project-case-V1.md</code></td>
+</tr>
+<tr>
+<td>Companion</td>
+<td>Visual narrative — 16 beats, infographics, narration</td>
+<td><code>10-visual-narrative-V1.html</code></td>
+</tr>
+</tbody>
+</table>
+<p>Trust tags: <code>[read]</code> opened this session · <code>[domain]</code> my field knowledge, <strong>not</strong> verified against the
+source · <code>[inferred]</code> reasoning on something verified · <code>[NOT READ]</code> gap left open.</p>
+<hr />
+<h1>Part 1 — V1, the research plan, verbatim</h1>
+<h2>Title (176 characters of 180; 20 words of 30 — both measured)</h2>
+<blockquote>
+<p>Trustworthy Genomic AI: Deterministic Correction of Distance-Dependent Error in AI Prediction of
+Disease-Causing Regulatory Variants, with Independent Validation and Provenance</p>
+</blockquote>
+<h2>Block 1 · Problem or question being addressed — 239 words measured</h2>
+<p>Most disease-associated genetic variation lies outside genes, in regulatory elements called enhancers
+that can sit hundreds of kilobases from the gene they control. Deciding which noncoding variant in a
+patient's genome matters therefore requires predicting how much an enhancer contributes to a gene's
+expression, not merely whether it does.</p>
+<p>Deep learning models now predict this from DNA sequence alone. AlphaGenome reads one megabase of
+sequence and predicts functional genomic measurements at single-base resolution, outperforming prior
+models on most variant-effect benchmarks (reference 3).</p>
+<p>These models share a documented failure. Karollus and colleagues tested Enformer against
+observational studies and perturbation assays and found that it captures promoter determinants but
+misses the causal effects of enhancers, particularly at medium and long distances (reference 2). Later
+work reproduced the same distance decay independently (reference 5). Public benchmarking of six
+sequence-to-function models against CRISPR interference screens found that all six underpredict
+knockdown magnitude, and that the shortfall widens as enhancer-to-gene distance grows (reference 6).</p>
+<p>So the models rank enhancers approximately correctly while systematically shrinking the size of their
+effects.</p>
+<p>Measuring this bias is established. Correcting it is not: the benchmarks quantify the gap and stop
+there. My question is whether the bias can be corrected by a rule that transfers — fitted on one
+laboratory's screen, then applied unchanged to a screen produced by a different laboratory using a
+different assay — and whether every number produced can be made reproducible and independently
+checkable.</p>
+<h2>Block 2 · Hypothesis — 162 words measured</h2>
+<p>H1. The shortfall is structured, not noise. The ratio of predicted to measured knockdown magnitude
+varies systematically with enhancer-to-transcription-start-site distance, and that relationship can be
+estimated as a monotone function from a single screen. This fails if no reliable distance dependence
+survives accounting for measurement error.</p>
+<p>H2. The correction transfers. A distance-aware correction fitted on one screen and applied unchanged
+to a screen from a different laboratory using a different assay will reduce magnitude error, moving
+the slope of measured on predicted effects toward 1 and lowering mean absolute calibration error. This
+fails if the correction improves only the screen it was fitted on. The project lives or dies here, and
+the outcome is uncertain: a correction can learn one assay's artifacts rather than a property of the
+model.</p>
+<p>H3. Correcting magnitudes does not cost ranking. Spearman correlation between predicted and measured
+effects will not degrade materially after correction. This fails if it does, which would make the
+correction a bad trade.</p>
+<h2>Block 3 · Method or procedure — 398 words measured</h2>
+<p>No chemicals, drugs, biological materials, human participants or animals are involved, so
+concentrations and dosages are not applicable. All work is computational, using published measurements
+and public sequence data, performed on a personal computer and free hosted services.</p>
+<p>Design. A fit-and-transfer test. The correction is estimated on one screen and applied, without
+refitting, to a second screen never examined during fitting.</p>
+<p>Datasets. Fitting set: the Fulco et al. CRISPR interference screen with flow-sorted RNA fluorescence
+in situ hybridisation, covering 3,744 candidate element–gene pairs across 28 genes in five genomic
+regions in K562 cells (reference 1). Held-out set: the HCR-FlowFISH screen, over 325,000
+perturbations, released on the ENCODE portal under accession ENCSR455UGU (reference 4). A different
+laboratory, assay and analysis model, so transfer is tested rather than re-split.</p>
+<p>Prediction. For each element–gene pair I compute the distance from element midpoint to annotated
+transcription start site using GENCODE annotations, then generate predicted effects by scoring
+reference sequence against sequence with the element ablated. The primary model is Borzoi or Enformer,
+whose weights are openly released; AlphaGenome, accessed through its free non-commercial research API,
+is the second model, testing whether the correction holds across architectures. Model version, output
+head and run date are recorded for every prediction.</p>
+<p>Bias characterisation. For the fitting set I compute the predicted-to-measured ratio per pair and
+regress it on log distance, fitting a monotone function by isotonic regression with a monotone spline
+as cross-check, so that sparse distance bins cannot produce non-monotone artifacts.</p>
+<p>Correction. Inverting the fitted function gives a multiplicative correction depending only on
+distance. One extended variant additionally uses chromatin activity and contact frequency, to test
+whether distance alone suffices.</p>
+<p>Transfer and scoring. The frozen correction is applied to the held-out screen. Before and after
+correction I report the slope of measured on predicted effect, mean absolute calibration error, and
+Spearman rank correlation, overall and within distance deciles.</p>
+<p>Controls. A label-shuffle control destroys the distance relationship and should remove any gain. A
+within-screen random-split fit gives the optimistic upper bound. A single global rescaling is the naive
+baseline that the distance-aware correction must beat.</p>
+<p>Uncertainty. Pairs are bootstrapped to give confidence intervals on every metric; a gain whose
+interval includes zero is reported as unresolved.</p>
+<p>Provenance. Each run emits a signed manifest listing data URLs, file hashes, model version and code
+commit, so that a third party can reproduce and verify every reported number.</p>
+<h2>Block 4 · Bibliography — 135 words measured</h2>
+<ol>
+<li>Fulco CP, Nasser J, Jones TR, et al. Activity-by-contact model of enhancer–promoter regulation from
+   thousands of CRISPR perturbations. <em>Nature Genetics</em>. 2019;51(12):1664–1669.
+   doi:10.1038/s41588-019-0538-0</li>
+<li>Karollus A, et al. Current sequence-based models capture gene expression determinants in promoters
+   but mostly ignore distal enhancers. <em>Genome Biology</em>. 2023. doi:10.1186/s13059-023-02899-9</li>
+<li>Advancing regulatory variant effect prediction with AlphaGenome. <em>Nature</em>. 2025.
+   doi:10.1038/s41586-025-10014-0</li>
+<li>HCR-FlowFISH characterisation of CRISPR-perturbed cis-regulatory elements. <em>Nature Genetics</em>. 2021.
+   doi:10.1038/s41588-021-00900-4. Data: ENCODE accession ENCSR455UGU</li>
+<li>Interpreting cis-regulatory interactions from large-scale deep neural networks. PubMed Central
+   PMC12065635</li>
+<li>Benchmarking sequence-to-function models on distal enhancer effects with CRISPR interference
+   screens. <em>Zenodo</em>. 2026. Record 24198935</li>
+</ol>
+<p><strong>Measured total: 934 words of 1000. Headroom 66.</strong> The previous chat's figure of ~962 was an
+estimate; 934 is counted. Completing the four missing author lists adds roughly 60–80 words, which
+would land between 994 and 1014 — <strong>so completing them without trimming risks breaching the ceiling.</strong></p>
+<hr />
+<h1>Part 2 — What changed since V1 was written</h1>
+<p>Five findings from this session, all verified, in order of how much they move the project.</p>
+<h3>2.1 The benchmark's authors are identified — the handoff's top open question is closed</h3>
+<p>Zenodo 24198935 is <em>Benchmarking seq2func models on distal enhancer effects with CRISPRi screens</em>,
+DOI 10.5281/zenodo.24198935, published 25 June 2026, now at version v6. Authors: <strong>Alan Murphy and
+Peter K. Koo, Cold Spring Harbor Laboratory.</strong> Licence CC BY 4.0. <code>[read]</code></p>
+<p>The benchmark is <strong>zero-shot</strong> across <strong>six</strong> models — Enformer, Borzoi, Cerberus, NTv3, AlphaGenome
+and AlphaGenome 2 — on <strong>two K562 CRISPRi enhancer-knockdown screens.</strong> <code>[read]</code></p>
+<p>Why this matters: the competitive risk is now a named group with a known output, not an unknown.</p>
+<h3>2.2 Both screens are K562 — this is now verified, not assumed</h3>
+<p><code>[read]</code> The benchmark description says two <strong>K562</strong> screens. The transfer test in V1 is therefore
+<strong>cross-assay and cross-laboratory, not cross-cell-type.</strong> V1's Block 3 wording is accurate; the
+inference a judge would draw from it is not. Fix with one sentence.</p>
+<h3>2.3 No precomputed predictions exist in the benchmark deposit — the bad news</h3>
+<p><code>[read]</code> The Zenodo record contains <strong>no prediction tables, no model output, no data files.</strong> The v6
+deposit is a 2.0 MB PDF, a 44.1 kB Markdown index, and six PNG figures, 75.4 MB across all versions.
+Analysis code is named <code>seq2func_crispri_eval</code> but <strong>no code archive is among the files.</strong></p>
+<p>This was the single question that decided 8 weeks versus 16. <strong>It resolved the wrong way.</strong> See Part 6
+for what to do about it.</p>
+<h3>2.4 The distance decay is confirmed more broadly than V1 claims</h3>
+<p><code>[read]</code> A review of genomic deep learning for noncoding variant effects reports that eQTL evaluations
+stratified by distance to TSS show <strong>Basenji2, Enformer, Borzoi and AlphaGenome</strong> all perform much
+better for gene-proximal variants than distal ones, and that these models struggle with distal effects
+<strong>even for variants inside their receptive fields</strong> (arXiv 2411.11158).</p>
+<p><code>[read]</code> An independent 2026 evaluation on ancestry-stratified blood eQTLs found the strongest
+correlations in the proximal 0–3 kb bin, with Borzoi reaching Spearman ρ of only 0.100, 0.052 and
+0.085 across three ancestry groups (PMC13320881).</p>
+<p><strong>Both strengthen V1's premise and both are better citations than reference 5.</strong> The second also shows
+how low these correlations are in absolute terms — useful for setting expectations honestly.</p>
+<h3>2.5 ENCODE-rE2G changes what counts as novel</h3>
+<p><code>[read]</code> The Engreitz lab's ENCODE-rE2G — <em>An encyclopedia of human enhancer–gene regulatory
+interactions</em>, Nature 2026, doi:10.1038/s41586-026-10781-4 — trained supervised models on
+<strong>re-analysed and harmonized</strong> K562 CRISPR data, and built a pipeline to benchmark ENCODE-rE2G
+<strong>and hundreds of alternative models</strong> against CRISPR pairs, fine-mapped eQTLs and fine-mapped GWAS
+variants. Distance is ENCODE-rE2G's <strong>top contributing feature.</strong></p>
+<p><code>[read]</code> They tested generalization on additional CRISPR datasets from <strong>K562, WTC11, HCT116, GM12878
+and Jurkat — 4,405 tested pairs.</strong></p>
+<p>Two consequences, one threatening and one helpful:</p>
+<ul>
+<li><strong>Threat.</strong> "Nobody has examined distance here" would be false. V1 does not claim that, but a careless
+  presentation would imply it.</li>
+<li><strong>Help.</strong> Those five cell types are the route to a genuine <strong>cross-cell-type</strong> transfer test, which is
+  strictly stronger than what V1 proposes.</li>
+</ul>
+<p><strong>The positioning sentence V1 needs:</strong> ENCODE-rE2G benchmarks <strong>classification</strong> — is this pair
+regulatory? This project addresses <strong>magnitude calibration</strong> — how large is the effect, and does a
+correction transfer? Different question, different metric, genuinely open.</p>
+<hr />
+<h1>Part 3 — The four-lens critique</h1>
+<h2>Lens 1 · Genomics expert</h2>
+<p><strong>1.1 Cell type.</strong> Both screens are K562 <code>[read]</code>. Scope the claim to cross-assay. Weakens generality,
+helps feasibility: the comparison is not confounded by cell-type-specific regulatory wiring.
+<strong>Now upgradeable</strong> via the five-cell-type CRISPR sets in 2.5.</p>
+<p><strong>1.2 The unnamed confound — the most serious scientific gap.</strong> <code>[domain]</code> CRISPRi silences an enhancer
+by depositing repressive chromatin across roughly a kilobase. The model's perturbation is an in-silico
+ablation. <strong>These are different interventions.</strong> The predicted-to-measured discrepancy therefore mixes
+(a) model miscalibration with (b) perturbation mismatch, and a distance-dependent correction absorbs
+both indistinguishably.
+<em>Fix:</em> name it, and add <strong>element width</strong> as a covariate — mismatch should scale with width,
+miscalibration should not. Two lines of code.</p>
+<p><strong>1.3 Distance is a proxy for contact.</strong> <code>[domain]</code> TAD boundaries and CTCF insulation mean equal
+linear distances can have very different contact. The Activity-by-Contact model is reference 1 of
+V1's own bibliography and exists for exactly this reason.
+<em>Fix:</em> keep distance-only as primary, framed as the simplest correction that could work. Not a
+limitation discovered late.</p>
+<p><strong>1.4 Which TSS?</strong> <code>[domain]</code> GENCODE annotates many TSSs per gene; the choice moves distances by
+kilobases.
+<em>Fix:</em> canonical transcript, documented in the manifest, with one alternative shown for robustness.</p>
+<p><strong>1.5 Power in the far bins — sharpened, and worse than feared.</strong> <code>[read]</code> A reproducible third-party
+run of the Engreitz CRISPR benchmark reports <strong>3,852 valid tested pairs with only 101 down-regulation
+calls across 54 genes</strong> (average precision 0.602 ABC versus 0.414 distance).
+<code>[inferred]</code> Roughly a hundred strong-signal pairs, spread across distance bins, with the far bins
+thinnest. <strong>This is now the project's hardest constraint — ahead of Python and ahead of compute.</strong>
+<em>Fix:</em> pool the cross-cell-type pairs to raise N; <strong>quartiles at most</strong>, never deciles; print N in
+every bin; lead with locus-clustered intervals.</p>
+<blockquote>
+<p><strong>Punchline.</strong> The project's binding limit is not compute or coding, it is about a hundred data
+points — and knowing that in week one is worth more than any optimisation.</p>
+</blockquote>
+<h2>Lens 2 · Deep learning engineer</h2>
+<p><strong>2.1 The feasibility claim does not survive the models.</strong> <code>[read]</code> V1 says "performed on a personal
+computer and free hosted services". <code>[domain]</code> Enformer takes ~196 kb of input and emits 896 bins
+across thousands of tracks; Borzoi is larger. Each pair needs reference <strong>and</strong> ablated passes, so 2×
+forward passes per pair. On CPU this is a project risk in itself.
+V1 made open weights primary to dodge the AlphaGenome terms problem and thereby <strong>took on the compute
+problem instead.</strong></p>
+<p><strong>2.2 Output-head selection is the hidden single point of failure.</strong> <code>[domain]</code> Thousands of tracks;
+comparing against K562 RNA needs the right CAGE or RNA head. Wrong head gives well-formed, meaningless
+numbers. V1 records the head but does not specify choosing it.
+<em>Fix:</em> Week 2 gate with a pass criterion — reproduce a published predicted-versus-measured correlation.
+<strong>Fail means stop and fix the head.</strong></p>
+<p><strong>2.3 Ablation method unstated.</strong> <code>[domain]</code> N-masking, shuffle, dinucleotide-preserving shuffle and
+flank substitution all give different answers; dinucleotide-preserving shuffle is the conventional
+choice.
+<em>Fix:</em> fix one, name it, record it.</p>
+<p><strong>2.4 Two models is scope creep.</strong> <code>[read]</code> V1 runs Borzoi/Enformer plus AlphaGenome. That doubles
+inference and head selection for a secondary claim.
+<em>Fix:</em> <strong>cut to one model.</strong> The title survives — "independent validation" refers to the independent
+<em>screen</em>.</p>
+<p><strong>2.5 The AlphaGenome route is more tractable than V1 treats it.</strong> <code>[read]</code> AlphaGenome ships a defined
+scorer interface — the full set of <strong>19 recommended variant scorers</strong> was run on 348,126 background
+variants in the paper — and the authors provide tools for making track and variant-effect predictions
+from sequence. <code>[read]</code> It matches or exceeds external models in 25 of 26 variant-effect evaluations.
+<code>[inferred]</code> For a student with introductory Python and no GPU, <strong>an API with a documented scorer list
+is a far gentler path than local Borzoi inference.</strong> The blocker is terms of use, not capability —
+and the terms are still <code>[NOT READ]</code>.</p>
+<h2>Lens 3 · The IGV Genomics angle</h2>
+<p><strong>3.1 What IGV Genomics actually was.</strong> <code>[read]</code> ZK Hack Montreal 2024, Risc-Zero bounty, top project,
+$200: a zero-knowledge proof system verifying that a substring of nucleotides is present within a
+larger nucleotide sequence.</p>
+<p><strong>3.2 IGV is not IGVF, and the distinction matters.</strong> <strong>IGV</strong> is the Integrative Genomics Viewer, the
+browser on Tarun's authorised-source list and the namesake of his hackathon project. <strong>IGVF</strong> is the
+Impact of Genomic Variation on Function Consortium <code>[read]</code>. The letter overlap is <strong>coincidental.</strong>
+Leaning on it would invite one question Tarun could not answer. There is a legitimate but mundane
+link: IGVF data can be viewed in IGV.</p>
+<p><strong>3.3 What transfers from the hackathon — three real things.</strong>
+- Committing to data before claiming results about it. Hash first, compute second.
+- <strong>Predicate thinking</strong>: fluency in "what exact sentence am I proving?" — the discipline provenance needs.
+- Credibility: it explains why a high-schooler ships signed manifests at all.</p>
+<p><strong>3.4 What does not transfer — a correction to my own earlier claim.</strong> I called provenance "the
+component that cannot fail." That is right for a signed hash manifest and <strong>wrong for ZK.</strong> Nothing
+here is secret, every dataset is public, and <code>[domain]</code> a SNARK over floating-point statistics is zkML:
+an open research area, not an eight-week add-on.
+<em>Deliverable:</em> <strong>SHA-256 over every input plus a signature over the manifest.</strong> A day of work. Call it
+provenance, not zero-knowledge.</p>
+<p><strong>3.5 The one place ZK is the right answer — and it belongs in the next cycle.</strong></p>
+<blockquote>
+<p>If the held-out screen were <strong>private</strong> — a collaborator's unpublished data — a proof could establish
+that the frozen correction achieved a stated error reduction on it <strong>without the data ever leaving
+their hands.</strong></p>
+</blockquote>
+<p><code>[inferred]</code> Directly continuous with IGV Genomics: he proved a claim about a sequence without
+revealing the sequence; this proves a claim about a screen without revealing the screen. Keep as
+<strong>stated future work.</strong> It gives ISEF/STS next cycle a second act and costs nothing now.</p>
+<blockquote>
+<p><strong>Punchline.</strong> The project needs a notary, not a magician — and the hackathon taught him how to be
+a notary.</p>
+</blockquote>
+<h2>Lens 4 · Data scientist</h2>
+<p><strong>4.1 The core statistic is unstable — the first thing I would change.</strong> <code>[read]</code> V1's central quantity
+is the <strong>per-pair ratio</strong> of predicted to measured magnitude. <code>[domain]</code> Ratios explode as the
+denominator approaches zero, and in a CRISPRi screen most tested pairs have near-zero measured effect —
+concentrated in the far-distance bins the argument depends on. Isotonic regression there chases outliers.
+<em>Fix:</em> <strong>within each distance bin, regress measured on predicted and take the slope; then model slope
+against distance.</strong> Stable where ratios are not, uses every point, and states the claim the project
+actually wants.</p>
+<p><strong>4.2 Measurement error is available and unused.</strong> <code>[domain]</code> Fulco reports per-pair standard errors.
+<em>Fix:</em> inverse-variance weighting. One argument in the fitting call.</p>
+<p><strong>4.3 The bootstrap is specified wrongly.</strong> <code>[domain]</code> Pairs sharing a gene or locus are correlated;
+resampling pairs independently <strong>understates uncertainty</strong> — the failure mode that makes a null look
+positive. <code>[read]</code> Fulco spans five genomic regions.
+<em>Fix:</em> report pair-level <strong>and</strong> locus-clustered, and <strong>lead with clustered.</strong> With five clusters the
+honest conclusion is that intervals are wide.</p>
+<p><strong>4.4 No pre-registered primary endpoint.</strong> <code>[read]</code> V1 reports three metrics, overall and per decile,
+before and after — <code>[inferred]</code> roughly sixty numbers, among which something will look significant.
+<em>Fix:</em> pre-register one. Recommended: <strong>mean absolute calibration error on the held-out screen, top two
+distance bins, corrected versus global rescale.</strong></p>
+<p><strong>4.5 Name the success threshold before running.</strong> <code>[inferred]</code> Global rescale is a strong baseline
+because much of the bias is distance-independent.
+<em>Fix:</em> write the minimum improvement that counts as supporting H2 <strong>into the plan, now.</strong></p>
+<hr />
+<h1>Part 4 — The consortium angle, and how it reduces risk</h1>
+<h2>What IGVF is</h2>
+<p><code>[read]</code> The Impact of Genomic Variation on Function Consortium, launched by NHGRI in 2021, combining
+single-cell mapping, genomic perturbations and predictive modeling. Its data portal
+(<code>data.igvf.org</code>) is the repository for research data from raw sequence through analysed effects,
+including software and predictive models. The IGVF Catalog knowledge graph integrates <strong>657 IGVF
+datasets</strong> spanning MPRA, STARR-seq and Perturb-seq screens, coding-variant assays, and predictive
+models (scE2G, SEMVAR, cV2F, TLAND, BlueSTARR), unified with <strong>GENCODE annotations, FAVOR and dbSNP
+variants, TopLD linkage disequilibrium, GWAS, QTLs and protein interactions</strong> (bioRxiv 2026.11.20.768224).</p>
+<h2>Who in it is relevant</h2>
+<table>
+<thead>
+<tr>
+<th>Person</th>
+<th>IGVF role</th>
+<th>Why they matter here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jesse Engreitz</strong>, Stanford</td>
+<td>IGVF member lab; deposits prediction sets</td>
+<td><strong>The lab behind reference 1.</strong> ABC, ENCODE-rE2G, scE2G, CRISPRi tiling and FlowFISH, the E2G browser. Tarun's data is his data</td>
+</tr>
+<tr>
+<td><strong>Anshul Kundaje</strong>, Stanford</td>
+<td>Co-lead, <strong>Standards and Pipelines</strong>; Predictive Modeling award <strong>HG012069</strong></td>
+<td>Already on Tarun's target list. <em>Note:</em> his document calls Kundaje "steering committee co-chair" — the sources name Standards and Pipelines. <strong>Fix before any email</strong></td>
+</tr>
+<tr>
+<td><strong>Peter K. Koo</strong> + Alan Murphy, CSHL</td>
+<td>Not IGVF — authors of the Zenodo benchmark</td>
+<td>The competitive risk, <strong>and</strong> the people who hold the prediction tables</td>
+</tr>
+</tbody>
+</table>
+<h2>How the consortium reduces risk — item by item</h2>
+<table>
+<thead>
+<tr>
+<th>Risk in V1</th>
+<th>Before</th>
+<th>After</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parsing the raw Fulco supplementary</td>
+<td>Medium</td>
+<td><strong>Low</strong></td>
+<td>ENCODE-rE2G publishes re-analysed, harmonized CRISPR data</td>
+</tr>
+<tr>
+<td>Claim limited to one cell type</td>
+<td>High</td>
+<td><strong>Low</strong></td>
+<td>Five-cell-type CRISPR sets, 4,405 pairs, already published</td>
+</tr>
+<tr>
+<td>ENCODE/Zenodo off the authorised-source list</td>
+<td>Medium</td>
+<td><strong>Low</strong></td>
+<td><code>data.igvf.org</code> is an NHGRI primary repository</td>
+</tr>
+<tr>
+<td>Decision layer needs variant annotation plumbing</td>
+<td>Medium</td>
+<td><strong>Low</strong></td>
+<td>Catalog ships GWAS, dbSNP, FAVOR, TopLD already joined</td>
+</tr>
+<tr>
+<td>Thin N in far distance bins</td>
+<td>High</td>
+<td><strong>Medium</strong></td>
+<td>Pooling cross-cell-type pairs raises N</td>
+</tr>
+<tr>
+<td>No mentor in the exact subfield</td>
+<td>High</td>
+<td><strong>Low</strong></td>
+<td>Engreitz and Kundaje, both IGVF, both Stanford</td>
+</tr>
+<tr>
+<td>Unknown competitor</td>
+<td>High</td>
+<td><strong>Low</strong></td>
+<td>Named: Murphy and Koo, CSHL, output is figures-only</td>
+</tr>
+<tr>
+<td><strong>No precomputed S2F predictions</strong></td>
+<td>Unknown</td>
+<td><strong>High — unchanged</strong></td>
+<td>Not in the Zenodo deposit; not in IGVF's tool list</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Eight risks. Six fall, one improves, one gets worse by becoming known.</strong> That is a good night's work,
+and the one that got worse is the one now at the top of the plan.</p>
+<blockquote>
+<p><strong>Punchline.</strong> The consortium does not do the project for him, but it removes most of the ways the
+project could quietly fail on logistics rather than on science.</p>
+</blockquote>
+<hr />
+<h1>Part 5 — Dataset register: what is open, what is not</h1>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Dataset / resource</th>
+<th>What it gives</th>
+<th>Open?</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Fulco CRISPRi-FlowFISH</strong> (Nat Genet 2019)</td>
+<td>3,744 pairs, 28 genes, 5 loci, K562 — the fitting set</td>
+<td><strong>Open</strong> — journal supplementary</td>
+<td><code>[read]</code> cited; <strong>file not opened</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>HCR-FlowFISH, ENCODE ENCSR455UGU</strong></td>
+<td>&gt;325,000 perturbations, K562 — the held-out set</td>
+<td><strong>Open</strong> — ENCODE portal</td>
+<td><code>[read]</code> accession cited; <strong>not opened</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>ENCODE-rE2G harmonized CRISPR data</strong></td>
+<td>Re-analysed, combined K562 CRISPR set</td>
+<td><strong>Open</strong> — Nature 2026</td>
+<td><code>[read]</code> from the paper</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Cross-cell-type CRISPR sets</strong></td>
+<td>K562, WTC11, HCT116, GM12878, Jurkat — 4,405 pairs</td>
+<td><strong>Open</strong> — published</td>
+<td><code>[read]</code> from the paper</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>IGVF Data Portal + Catalog</strong></td>
+<td>657 datasets; GENCODE, dbSNP, FAVOR, TopLD, GWAS, QTLs joined</td>
+<td><strong>Open</strong> — NHGRI</td>
+<td><code>[read]</code> from abstracts; <strong>portal not browsed</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>IGVF prediction sets</strong> (e.g. IGVFDS2032HBUP)</td>
+<td>Element–gene links, bedpe, scE2G v1.2, with DOIs</td>
+<td><strong>Open</strong></td>
+<td><code>[read]</code> one example. <strong>E2G family — NOT sequence-to-function</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>GENCODE</strong></td>
+<td>TSS annotations</td>
+<td><strong>Open</strong></td>
+<td><code>[domain]</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>GWAS Catalog / ClinVar</strong></td>
+<td>Disease-associated noncoding variants — decision layer</td>
+<td><strong>Open</strong></td>
+<td><code>[domain]</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Enformer weights</strong></td>
+<td>Model</td>
+<td><strong>Open</strong></td>
+<td><code>[domain]</code> — needs GPU</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Borzoi weights</strong></td>
+<td>Model</td>
+<td><strong>Open</strong></td>
+<td><code>[domain]</code> — needs GPU, larger than Enformer</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>AlphaGenome API</strong></td>
+<td>Predictions, 19 recommended variant scorers</td>
+<td><strong>Free, non-commercial; key required</strong></td>
+<td><code>[read]</code> scorers and tooling. <strong>Terms of Use <code>[NOT READ]</code></strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Zenodo 24198935</strong> — the benchmark</td>
+<td>PDF + 6 PNGs + index. 75.4 MB all versions</td>
+<td><strong>Open</strong> — CC BY 4.0</td>
+<td><code>[read]</code> fetched. <strong>No prediction tables, no data files, no code archive</strong></td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Murphy &amp; Koo prediction tables</strong></td>
+<td>The exact S2F predictions on these two screens</td>
+<td><strong>NOT PUBLISHED</strong></td>
+<td><code>[read]</code> absent from the deposit</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong><code>seq2func_crispri_eval</code> code</strong></td>
+<td>Their analysis pipeline</td>
+<td><strong>Named, not deposited</strong></td>
+<td><code>[read]</code> no archive among files</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>AlphaGenome Atlas precomputed scores</strong></td>
+<td>Possible precomputed variant effects</td>
+<td><strong>Unknown</strong></td>
+<td><code>[NOT READ]</code> — worth one check</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>IGVF prediction sets, full inventory</strong></td>
+<td>Whether any S2F outputs are deposited</td>
+<td><strong>Unknown</strong></td>
+<td><code>data.igvf.org/multireport/?type=PredictionSet</code> returned a client error; <strong>could not be read</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Honest conflict to record:</strong> the IGVF computational-tools page, when fetched, reported <strong>no
+Predictions category and no Enformer, Borzoi, AlphaGenome or ChromBPNet</strong>, while an earlier search
+snippet of the <em>same</em> page showed a Predictions category listing scE2G and ABC. One of the two readings
+is incomplete — most likely the page renders dynamically. <strong>Treat the S2F inventory as unresolved,
+not as absent.</strong></p>
+<h2>Scoping consequence — items 13 to 16 decide the timeline</h2>
+<p>Four routes, in order of preference:</p>
+<ol>
+<li><strong>Ask Murphy and Koo for the prediction tables.</strong> The work is CC BY 4.0, the authors are named, the
+   code has a name. A polite, specific request from a student is normal practice and costs one email.
+   <strong>If they share: 8 weeks is live.</strong></li>
+<li><strong>AlphaGenome API with its 19 documented scorers.</strong> Gentlest technical path, no GPU. Gated on
+   reading the Terms of Use. <strong>If clear: 8–10 weeks.</strong></li>
+<li><strong>Check items 15 and 16</strong> — the Atlas and the IGVF prediction-set inventory. One hour of work each.</li>
+<li><strong>Run Enformer locally on a reduced subset.</strong> Scope down to the ~101 strong-signal pairs rather than
+   all 3,744, which makes local inference tractable. <strong>12–16 weeks, and the fallback, not the plan.</strong></li>
+</ol>
+<blockquote>
+<p><strong>Punchline.</strong> Every dataset this project needs is open except the one that would have saved the most
+time, and the cheapest way to get it is to send an email.</p>
+</blockquote>
+<hr />
+<h1>Part 6 — The revised 8-week scope</h1>
+<h2>What gets cut, changed, added</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>In V1</th>
+<th>V2 decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fitting + held-out screens</td>
+<td>Yes</td>
+<td><strong>Keep</strong> — this is the project</td>
+</tr>
+<tr>
+<td>Harmonized ENCODE-rE2G data</td>
+<td>No</td>
+<td><strong>ADD</strong> as the preferred source over raw supplementary</td>
+</tr>
+<tr>
+<td>Cross-cell-type pairs</td>
+<td>No</td>
+<td><strong>ADD</strong> — upgrades transfer and raises N</td>
+</tr>
+<tr>
+<td>AlphaGenome as <em>second</em> model</td>
+<td>Yes</td>
+<td><strong>CUT as second; consider as the only model</strong> (Lens 2.5)</td>
+</tr>
+<tr>
+<td>Activity + contact variant</td>
+<td>Yes</td>
+<td><strong>CUT to stretch</strong></td>
+</tr>
+<tr>
+<td>Per-pair ratio</td>
+<td>Yes</td>
+<td><strong>REPLACE</strong> with per-bin slope</td>
+</tr>
+<tr>
+<td>Deciles</td>
+<td>Yes</td>
+<td><strong>REPLACE</strong> with quartiles, N shown</td>
+</tr>
+<tr>
+<td>Three controls</td>
+<td>Yes</td>
+<td><strong>Keep all three</strong></td>
+</tr>
+<tr>
+<td>Bootstrap</td>
+<td>Pair-level</td>
+<td><strong>Keep + locus-clustered, lead with clustered</strong></td>
+</tr>
+<tr>
+<td>Decision layer</td>
+<td>Non-optional</td>
+<td><strong>Keep, shrink</strong> to ~20 fixed variants via the Catalog</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>Signed manifest</td>
+<td><strong>Keep — SHA-256 + signature, explicitly not ZK</strong></td>
+</tr>
+<tr>
+<td>ZK on private held-out data</td>
+<td>No</td>
+<td><strong>ADD as stated future work</strong></td>
+</tr>
+<tr>
+<td>Element width covariate</td>
+<td>No</td>
+<td><strong>ADD</strong></td>
+</tr>
+<tr>
+<td>Cell-type scoping sentence</td>
+<td>No</td>
+<td><strong>ADD</strong></td>
+</tr>
+<tr>
+<td>Classification-vs-calibration sentence</td>
+<td>No</td>
+<td><strong>ADD</strong> — this is the novelty statement</td>
+</tr>
+<tr>
+<td>Pre-registered primary endpoint</td>
+<td>No</td>
+<td><strong>ADD</strong></td>
+</tr>
+<tr>
+<td>Success threshold vs global rescale</td>
+<td>No</td>
+<td><strong>ADD</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Week 0 — before the eight weeks start</h2>
+<p>Not research. Two emails and two checks, all of which change the plan if they land.
+1. Email Murphy and Koo requesting the prediction tables
+2. Read the AlphaGenome Terms of Use
+3. Check the AlphaGenome Atlas for precomputed scores
+4. Browse <code>data.igvf.org</code> prediction sets for any S2F outputs</p>
+<h2>Month 1 — "Can we see the bias ourselves, and freeze a correction?" (H1)</h2>
+<p><strong>Week 1 · Data in hand.</strong> Pull the harmonized CRISPR data in preference to the raw supplementary.
+Fix the canonical-TSS rule. Compute distance and element width.
+<em>Deliverable:</em> one table — pair id, distance, width, measured effect, standard error, significance.
+<em>Gate:</em> row and significant-hit counts match the published figures. <strong>Confirm the ~101 number.</strong></p>
+<p><strong>Week 2 · Predictions, and the riskiest gate in the project.</strong> Whichever route Week 0 opened. Choose
+and justify the output head and the ablation method.
+<em>Deliverable:</em> predicted effect per pair, with model version, head and ablation recorded.
+<em>Gate:</em> <strong>reproduce a published predicted-versus-measured correlation. If it fails, stop and fix the
+head.</strong> Everything downstream is meaningless until it passes.</p>
+<p><strong>Week 3 · The bias curve.</strong> Per distance quartile, regress measured on predicted, take the slope.
+Plot slope against distance with N and intervals per bin. Add element width as a covariate and check
+the distance trend survives.
+<em>Deliverable:</em> <strong>the one figure the project rests on.</strong>
+<em>Gate:</em> monotone trend visible, or H1 declared unresolved and recorded as such.</p>
+<p><strong>Week 4 · Fit and freeze.</strong> Isotonic regression of slope on log distance, inverse-variance weighted,
+monotone spline cross-check. Serialise the function. Hash every input, write and sign manifest v1.
+<em>Gate:</em> <strong>the correction is hashed and committed before any held-out data is downloaded.</strong> Do it in
+this order and the transfer test means something.</p>
+<blockquote>
+<p><strong>Month 1 milestone.</strong> H1 answered. Correction frozen and hashed. One figure that explains the
+problem to anyone.</p>
+</blockquote>
+<h2>Month 2 — "Does it transfer, and does it survive the controls?" (H2, H3)</h2>
+<p><strong>Week 5 · Held-out data.</strong> Parse the held-out screen into the Week 1 schema. If the cross-cell-type
+sets are usable, add them as a second, stronger held-out tier.
+<em>Gate:</em> schema parity, plus a written list of assay differences between screens.</p>
+<p><strong>Week 6 · The transfer test.</strong> Apply the frozen correction. No refitting, no tuning. Compute the
+pre-registered primary endpoint.
+<em>Gate:</em> <strong>H2 answered either way.</strong> A clean negative is a result.</p>
+<p><strong>Week 7 · Controls and uncertainty.</strong> Label-shuffle, within-screen split, global rescale. Clustered
+and pair-level bootstraps. Compare against the Week 4 threshold.
+<em>Gate:</em> label-shuffle removes the gain. <strong>If not, the gain is an artifact — report that.</strong></p>
+<p><strong>Week 8 · Decision layer and write-up.</strong> Re-rank ~20 variants before and after via the Catalog. Final
+manifest, figures, abstract, research report.</p>
+<blockquote>
+<p><strong>Month 2 milestone.</strong> H2 and H3 answered with controls and honest intervals, every number traceable
+to a hashed input.</p>
+</blockquote>
+<h2>If a week slips</h2>
+<p>Cut in this order and no earlier: decision layer to ten variants; then the spline cross-check; then the
+width covariate. <strong>Never cut the three controls or the clustered bootstrap</strong> — they are what make the
+result believable, and they are the cheapest things on the list.</p>
+<hr />
+<h1>Part 7 — Not read, and assumptions</h1>
+<p><strong>Fetched and read this session:</strong> Zenodo 24198935 record; IGVF computational-tools page; search results
+for IGVF, ENCODE-rE2G, Kundaje, and S2F distance stratification; all 11 DESIGN files; both resumes;
+<code>Regeneron Context.txt</code>; <code>VERSIONS.md</code>; <code>AUDIO-MANIFEST-SPEC.md</code>.</p>
+<p><strong>Not read:</strong>
+- <code>data.igvf.org/multireport/?type=PredictionSet</code> — <strong>client error, nothing retrieved</strong>
+- <code>catalog.igvf.org</code> — not browsed directly
+- AlphaGenome Terms of Use
+- AlphaGenome Atlas precomputed-score inventory
+- The Fulco supplementary table and ENCSR455UGU column structures
+- The ENCODE-rE2G paper in full — read through abstract, figures and search snippets only
+- The 15 credential certificates (scanned images, no text layer)
+- Author lists for references 2–6; the Gasperini citation; the ISEF 2027 rules-book window</p>
+<p><strong><code>[domain]</code> claims still unverified:</strong> CRISPRi-versus-ablation perturbation mismatch; Fulco reporting
+per-pair standard errors; Enformer/Borzoi CPU inference cost; output-head ambiguity; dinucleotide-shuffle
+convention; zkML impracticality at this scale; locus-level correlation requiring clustered resampling;
+TAD/CTCF constraints on the distance proxy.</p>
+<p><strong>Open conflict:</strong> the IGVF computational-tools page read two different ways on whether a Predictions
+category exists.</p>
+<hr />
+<h1>Part 8 — Next actions</h1>
+<p><strong>AI can do, on your word:</strong>
+- Draft the email to Murphy and Koo requesting the prediction tables
+- Fetch and read the AlphaGenome Terms of Use
+- Retry the IGVF prediction-set inventory by another route
+- Draft the four sentences V1 needs: cell-type scoping, classification-versus-calibration, primary
+  endpoint, success threshold
+- Draft the research-plan questionnaire, still the only missing piece of tonight's submission
+- Draft outreach to Engreitz, with the Kundaje role corrected</p>
+<p><strong>Manual — you, one at a time. Step 1 only:</strong> call Newington High School and confirm whether it
+registered with CSEF before 31 October 2026, and under exactly what name. Expected result: a yes or
+no plus the registered name.</p>
+<p><strong>Do not change the registration tonight on account of this document.</strong> V1 as written is submittable,
+and everything here is method and scope refinement that belongs in the February research report.</p>
+<hr />
+<p><em>V2. Written 2026-12-01. Contains all of V1. Supersedes the standalone critique.
+Companions: <code>09-project-case-V1.md</code>, <code>10-visual-narrative-V1.html</code>.</em></p></main>
+<script>document.getElementById('theme').onchange=function(e){
+document.documentElement.setAttribute('data-theme',e.target.value);};</script>
+</body></html>

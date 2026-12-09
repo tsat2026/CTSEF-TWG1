@@ -1,0 +1,52 @@
+# run: python -I scripts/ds.py   cwd=CTSEFProject   2026-12-09T02:47:34Z   python 3.13.18 pandas 3.0.5 numpy 2.5.3 scipy 1.18.1 sklearn 1.9.1
+==========================================================================================
+training_K562   rows=10356
+  Dataset values: ['Gasperini2019', 'Nasser2021', 'Schraivogel2020']
+  CellType values: ['K562']
+
+        Dataset  pairs  regulated  reg_gt70kb  reg_gt100kb  reg_med_kb  reg_max_kb
+  Gasperini2019   5299        360          89           68        29.7      1031.5
+     Nasser2021   3751         88          19           12        21.3      1962.1
+Schraivogel2020   1306         23           2            2        20.4       454.2
+
+  --- References (verbatim, unique) ---
+    Gasperini et al., 2019
+    Nasser et al., 2021 from Fulco et al., 2016
+    Nasser et al., 2021 from Fulco et al., 2019
+    Nasser et al., 2021 from Huang et al., 2018
+    Nasser et al., 2021 from Klann et al., 2017
+    Nasser et al., 2021 from Qi et al., 2018
+    Nasser et al., 2021 from Thakore et al., 2015
+    Nasser et al., 2021 from Ulirsch et al., 2016
+    Nasser et al., 2021 from Wakabayashi et al., 2016
+    Nasser et al., 2021 from Xie et al., 2017
+    Nasser et al., 2021 from Xu et al., 2015
+    Schraivogel et al., 2020
+
+==========================================================================================
+heldout_5_cell_types   rows=4378
+  Dataset values: ['HCT116', 'K562_DC_TAP', 'Klann', 'Morris', 'Nasser2021', 'Reilly', 'WTC11_DC_TAP', 'Xie']
+  CellType values: ['GM12878', 'HCT116', 'Jurkat', 'K562', 'WTC11']
+
+     Dataset  pairs  regulated  reg_gt70kb  reg_gt100kb  reg_med_kb  reg_max_kb
+         Xie    441         42          15           14        37.3       972.5
+      Morris    184         35          16           13        55.4       940.4
+      HCT116    396         34          26           23       141.5      1974.5
+  Nasser2021    143         23           5            4        30.8       525.4
+       Klann     33         21          10           10        69.6       938.8
+WTC11_DC_TAP   1921         15           2            2        11.4       301.9
+ K562_DC_TAP   1252         12           6            6        82.2       982.7
+      Reilly      8          8           1            1        22.6       231.3
+
+  --- References (verbatim, unique) ---
+    Guckelberger et al., 2024
+    Klann et al., 2021
+    Morris et al., 2023
+    Nasser et al., 2021
+    Nasser et al., 2021 from
+    Nasser et al., 2021 from Mumbach et al., 2017
+    Nasser et al., 2021 from Tewhey et al., 2016
+    Ray et al., 2025
+    Reilly et al., 2021
+    Xie et al., 2019
+

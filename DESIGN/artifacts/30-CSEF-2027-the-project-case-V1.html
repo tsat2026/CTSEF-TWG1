@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSEF 2027 — The Project Case — V1</title><style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--ink:#e6edf3;--dim:#9aa7b4;--line:#2a3340;
+--accent:#4cc9f0;--accent2:#f72585;--ok:#34d399;--warn:#fbbf24;
+--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+html[data-theme="paper"]{--bg:#f6f4ef;--panel:#fffefb;--panel2:#efece4;--ink:#1a1a18;--dim:#5d5c55;
+--line:#ddd8cc;--accent:#0f6b8c;--accent2:#a3123f;--ok:#0f7a4f;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.68;-webkit-font-smoothing:antialiased}
+.bar{position:sticky;top:0;z-index:9;background:color-mix(in oklab,var(--bg) 88%,transparent);
+backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:840px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:12px}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-right:auto}
+.brand b{color:var(--accent)}
+select{font-family:var(--sans);font-size:12.5px;color:var(--ink);background:var(--panel2);
+border:1px solid var(--line);border-radius:7px;padding:6px 11px;cursor:pointer}
+main{max-width:840px;margin:0 auto;padding:40px 24px 120px}
+h1{font-family:var(--serif);font-size:clamp(25px,4vw,38px);line-height:1.18;font-weight:600;margin:0 0 26px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:clamp(19px,2.7vw,25px);font-weight:600;margin:48px 0 14px;
+padding-top:22px;border-top:1px solid var(--line);line-height:1.28}
+h3{font-family:var(--mono);font-size:14px;color:var(--accent);margin:26px 0 8px;font-weight:600}
+p{margin:0 0 15px;font-size:15.8px}
+blockquote{border-left:3px solid var(--accent2);background:var(--panel);margin:22px 0;
+padding:14px 20px;border-radius:0 9px 9px 0}
+blockquote p{margin:0;font-family:var(--serif);font-size:17px;font-style:italic}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:13.8px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--dim);border-bottom:1px solid var(--accent);white-space:nowrap}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:1.5px 5px;border-radius:4px}
+ul,ol{padding-left:22px;margin:0 0 16px}li{margin-bottom:7px;font-size:15.5px}
+hr{border:none;border-top:1px solid var(--line);margin:38px 0}
+strong{color:var(--ink);font-weight:650}
+em{color:var(--dim)}
+a{color:var(--accent)}
+@media(max-width:620px){main{padding:26px 16px 90px}table{font-size:12.6px}}
+</style></head>
+<body>
+<div class="bar"><div class="bar-in">
+<span class="brand">CSEF 2027 · Project case · <b>V1</b></span>
+<select id="theme"><option value="slate">Slate</option><option value="paper">Paper</option></select>
+</div></div>
+<main><h1>CSEF 2027 — The Project Case (V1)</h1>
+<p><strong>Trustworthy Genomic AI: Deterministic Correction of Distance-Dependent Error in AI Prediction of Disease-Causing Regulatory Variants, with Independent Validation and Provenance</strong></p>
+<p>Written 2026-11-30 · Owner: Sathya (operator) / Tarun Sathya (student)
+Companion: <code>10-visual-narrative-V1.html</code> · Set version: <strong>V1</strong></p>
+<p>Trust tags, same convention as the rest of <code>DESIGN\</code>:
+<code>[read]</code> opened this session · <code>[past chat]</code> carried forward, unverified · <code>[inferred]</code> reasoning on a verified fact · <code>[NOT READ]</code> gap left open.</p>
+<hr />
+<h2>Correction box — four facts now resolved to the resume</h2>
+<p>The handoff and the memory notes disagreed with the primary documents. Per instruction, <strong>the resume wins.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Earlier version</th>
+<th>Corrected, from the resume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proteogenomics institution</td>
+<td>IIT Madras Online <code>[past chat]</code></td>
+<td><strong>IIT Bombay</strong>, NPTEL platform <code>[read]</code></td>
+</tr>
+<tr>
+<td>Math-of-ML institution</td>
+<td>IIT Madras Online <code>[past chat]</code></td>
+<td><strong>Indian Institute of Science</strong>, NPTEL <code>[read]</code></td>
+</tr>
+<tr>
+<td>Class standing</td>
+<td>top 10% <code>[past chat]</code></td>
+<td><strong>top 2%</strong> <code>[read]</code></td>
+</tr>
+<tr>
+<td>Volunteer hours</td>
+<td>—</td>
+<td><strong>120 hrs</strong> Midstate Medical Center <code>[read]</code>, though an earlier cut of the resume says 55 <code>[read]</code> — one conflict left open</td>
+</tr>
+</tbody>
+</table>
+<p>Two more items that need fixing in the source documents, not here: both resumes describe Tarun as a <strong>sophomore</strong> when he is in grade 11, and the pharmacogenetics line reads <strong>"CYP2DG"</strong>, which <code>[inferred]</code> is a typo for <strong>CYP2D6</strong>.</p>
+<hr />
+<h2>1. The crux</h2>
+<p>Deep-learning models read raw DNA and predict how much a distant regulatory switch contributes to a gene's activity. They get the <strong>order</strong> roughly right and the <strong>size</strong> systematically wrong, and the error grows the further the switch sits from the gene. The error has been measured for three years and never corrected. This project fits the correction on one laboratory's data, then applies it <strong>unchanged</strong> to a different laboratory's data to find out whether the fix is a real property of the model or just an artifact of one experiment.</p>
+<blockquote>
+<p><strong>Punchline.</strong> Everyone has been reporting the thermometer is wrong. This project recalibrates it, then checks the recalibration on a thermometer it has never seen.</p>
+</blockquote>
+<hr />
+<h2>2. Why it matters</h2>
+<p>Most disease-associated genetic variation does not sit inside genes. It sits in enhancers, regulatory switches that can act from hundreds of thousands of base pairs away <code>[read]</code> (research plan Block 1).</p>
+<p>That turns a clinical question into a quantitative one. Asking <em>whether</em> an enhancer touches a gene is not enough. To decide which noncoding variant in a patient's genome is worth acting on, you need to know <strong>how much</strong> that enhancer contributes. Ranking alone cannot tell you whether a variant crosses a threshold worth a clinician's attention.</p>
+<p>Now layer the known bias on top. If predicted effect sizes shrink with distance, then the variants that get most under-weighted are precisely the <strong>far-away</strong> ones. The failure is not random noise, it is a systematic bias against a specific and clinically interesting class of variant.</p>
+<blockquote>
+<p><strong>What this forecloses.</strong> A ranked list that looks sensible while quietly demoting an entire category of causal variant. Ranking metrics alone would never reveal it, because the ranking is approximately fine. Only calibration shows it.</p>
+<p><strong>Punchline.</strong> A model can be right about which switches matter and still be wrong about every switch that matters most.</p>
+</blockquote>
+<hr />
+<h2>3. The prior-art ladder — three generations</h2>
+<p>This is the part that must not drift. <strong>Measuring this bias is published prior art.</strong> Claiming first measurement would be false and a judge in this field would know it immediately.</p>
+<table>
+<thead>
+<tr>
+<th>Generation</th>
+<th>What was established</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2019</td>
+<td>CRISPR interference at scale makes enhancer-to-gene effects measurable: 3,744 element–gene pairs</td>
+<td>Fulco et al., <em>Nature Genetics</em> 51(12):1664–1669 <code>[read]</code> as cited</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>Enformer captures promoter determinants but largely misses distal enhancer causal effects, worsening with distance</td>
+<td>Karollus et al., <em>Genome Biology</em>, doi:10.1186/s13059-023-02899-9 <code>[read]</code> as cited</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>Six sequence-to-function model generations benchmarked; <strong>all six</strong> underpredict knockdown magnitude, shortfall widens with distance</td>
+<td>Zenodo 24198935, v2 mid-Nov 2026 <code>[read]</code> as cited · author group <code>[NOT READ]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Every one of those stops at quantifying the gap.</p>
+<blockquote>
+<p><strong>Punchline.</strong> Three generations of papers agree on the diagnosis and none of them wrote a prescription.</p>
+</blockquote>
+<hr />
+<h2>4. The gap, stated precisely</h2>
+<p>The benchmarks report that models shrink effect magnitudes. None publishes a correction, and none tests whether a correction would <strong>transfer</strong> between laboratories and assays. That second half is the real contribution, because a correction that only works on the screen it was fitted to is worthless — it has learned one experiment's quirks, not a property of the model.</p>
+<blockquote>
+<p><strong>What this forecloses.</strong> The most common way to be honestly wrong here: fitting a fix, reporting the improvement on the same data, and calling it a method.</p>
+<p><strong>Punchline.</strong> A correction that only works where it was fitted is not a correction, it is a memory.</p>
+</blockquote>
+<hr />
+<h2>5. The question, as three falsifiable hypotheses</h2>
+<p>Verbatim structure from the registered plan <code>[read]</code> (<code>03-research-plan-v3-FORM-BLOCKS.md</code>, Block 2):</p>
+<ul>
+<li><strong>H1 — the shortfall is structured, not noise.</strong> The predicted-to-measured ratio varies systematically with enhancer-to-TSS distance and can be estimated as a monotone function from one screen. <em>Fails if</em> no reliable distance dependence survives measurement error.</li>
+<li><strong>H2 — the correction transfers.</strong> Fitted on one screen, applied unchanged to a different laboratory's different assay, it reduces magnitude error: slope moves toward 1, mean absolute calibration error drops. <em>Fails if</em> it only improves the screen it was fitted on. <strong>The project lives or dies here, and the outcome is genuinely uncertain.</strong></li>
+<li><strong>H3 — correcting magnitude does not cost ranking.</strong> Spearman correlation does not materially degrade. <em>Fails if</em> it does, which makes the correction a bad trade.</li>
+</ul>
+<p>Each one has a stated failure condition. That is what separates a hypothesis from a hope, and it is the single thing CSEF judges probe hardest.</p>
+<blockquote>
+<p><strong>Punchline.</strong> Three hypotheses, three ways to be proven wrong, written down before any data was touched.</p>
+</blockquote>
+<hr />
+<h2>6. Where the data is</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Dataset</th>
+<th>Scale</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fitting set</strong></td>
+<td>Fulco et al. CRISPRi-FlowFISH, K562</td>
+<td>3,744 element–gene pairs, 28 genes, 5 loci</td>
+<td>Journal supplementary table</td>
+</tr>
+<tr>
+<td><strong>Held-out set</strong></td>
+<td>HCR-FlowFISH</td>
+<td>&gt;325,000 perturbations</td>
+<td>ENCODE accession <strong>ENCSR455UGU</strong></td>
+</tr>
+<tr>
+<td>TSS coordinates</td>
+<td>GENCODE annotations</td>
+<td>—</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Decision layer</td>
+<td>GWAS Catalog / ClinVar, or AlphaGenome Atlas precomputed scores</td>
+<td>—</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Primary model</td>
+<td><strong>Borzoi or Enformer</strong></td>
+<td>open weights</td>
+<td>Direct download</td>
+</tr>
+<tr>
+<td>Second model</td>
+<td><strong>AlphaGenome</strong></td>
+<td>free non-commercial research API</td>
+<td>API key</td>
+</tr>
+<tr>
+<td>Benchmarks</td>
+<td>Zenodo 21383205 and 24198935</td>
+<td>—</td>
+<td>Persistent DOI</td>
+</tr>
+</tbody>
+</table>
+<p>All of it open. <code>[read]</code> No controlled-access data anywhere, so <strong>no dbGaP application, no data use agreement, no approval delay</strong> — which for a project on a four-month fair calendar is a structural advantage, not a detail.</p>
+<p><strong>The held-out set is the design, not a convenience.</strong> HCR-FlowFISH is a different laboratory, a different assay and a different analysis model from Fulco. That is why H2 is a real test rather than a re-split of one dataset.</p>
+<p><strong>One open tension, and it is Tarun's call.</strong> <code>[read]</code> His own project context authorises TCGA/GDC, GEO, cBioPortal, NCBI/GenBank and IGV. <strong>ENCODE and Zenodo are not on that list.</strong> Both are open and credible and both satisfy CSEF's "credible science source" requirement, so this is a self-imposed constraint rather than a fair rule.</p>
+<blockquote>
+<p><strong>Punchline.</strong> Every number in this project comes from a public URL anyone can re-download, which is also why the whole thing costs nothing.</p>
+</blockquote>
+<hr />
+<h2>7. The approach</h2>
+<p>A <strong>fit-and-transfer</strong> design, in six moves:</p>
+<ol>
+<li><strong>Predict.</strong> For each element–gene pair, compute element-midpoint-to-TSS distance from GENCODE, then score reference sequence against sequence with the element ablated. Record model version, output head and run date for every prediction.</li>
+<li><strong>Characterise the bias.</strong> On the fitting set only, compute predicted-to-measured ratio per pair and regress it on log distance.</li>
+<li><strong>Fit the correction.</strong> <strong>Isotonic regression</strong>, cross-checked with a monotone spline so that sparse distance bins cannot manufacture a non-monotone artifact. Inverting the fitted function gives a multiplicative correction that depends only on distance. One extended variant adds chromatin activity and contact frequency, to test whether distance alone is sufficient.</li>
+<li><strong>Freeze, then transfer.</strong> Apply the frozen correction to the held-out screen. No refitting. Report slope of measured on predicted, mean absolute calibration error, and Spearman — overall and <strong>within distance deciles</strong>, because a fix that works only in the middle of the range would otherwise hide inside an average.</li>
+<li><strong>Controls.</strong> Label-shuffle destroys the distance relationship and must remove the gain. Within-screen random split gives the optimistic ceiling. A single global rescale is the naive baseline the distance-aware correction has to beat.</li>
+<li><strong>Uncertainty.</strong> Bootstrap every metric. A gain whose confidence interval includes zero is <strong>reported as unresolved</strong>, not as a win.</li>
+</ol>
+<blockquote>
+<p><strong>What this forecloses.</strong> Three specific cheats: a gain that is really a fluke of binning (move 3), a gain that is really overfitting (move 4), and a gain that is really just rescaling everything by a constant (move 5).</p>
+<p><strong>Punchline.</strong> Freeze the correction before it ever sees the second dataset, and the second dataset becomes an experiment instead of a victory lap.</p>
+</blockquote>
+<hr />
+<h2>8. The decision layer — why the title can say "disease-causing"</h2>
+<p><code>[read]</code> Non-optional, because the registered title claims it. Re-rank disease-associated noncoding variants before and after correction, show which variants change position, and show that promoted variants have independent support.</p>
+<p>This is what converts a calibration exercise into a clinical claim. Without it, the project proves a statistical point. With it, the project demonstrates that the statistical point <strong>changes a decision someone would act on.</strong></p>
+<blockquote>
+<p><strong>Punchline.</strong> A better-calibrated number is interesting; a different answer at the top of the list is the result.</p>
+</blockquote>
+<hr />
+<h2>9. The provenance layer — and the credential nobody connected</h2>
+<p>Every run emits a signed manifest: data URLs, file hashes, model version, code commit. A third party can reproduce and verify every reported number.</p>
+<p>In the registered plan this reads as good practice. <strong>It is actually the part Tarun is most qualified to build</strong>, and the connection was sitting unnoticed in his resume:</p>
+<blockquote>
+<p><code>[read]</code> <strong>ZK Hack Montreal 2024 — Top Project Award, Risc-Zero bounty, $200 cash prize.</strong> Project "IGV Genomics": a zero-knowledge proof system that cryptographically verifies a substring of nucleotides is present within a larger nucleotide sequence.</p>
+</blockquote>
+<p>He has already designed and won a prize for cryptographic verification of claims about genomic sequence. That is this layer, one year earlier, in a harder setting.</p>
+<p><code>[inferred]</code> <strong>Recommendation: promote provenance from hygiene to a stated second contribution of the project.</strong> The field has a reproducibility problem and nobody entering a high-school fair is shipping signed manifests. It is also the most defensible component, because it does not depend on H2 succeeding — the manifests are verifiable whether or not the correction transfers.</p>
+<p><code>[inferred]</code> Adjacency worth naming honestly: Sathya's own <strong>ZK-PRET</strong> proof engine (ChainAim capability, repo <code>zk-pret-test-v3.x</code>) is conceptually the same move — proving a predicate about data without exposing the data. It is <strong>not</strong> the same codebase and nothing here maps to ChainAim code. The prelim-research Stage 2 "map to our code" step is <strong>N/A for this domain</strong>, stated explicitly, exactly as <code>VERSIONS.md</code> records for the genome-editing run.</p>
+<blockquote>
+<p><strong>Punchline.</strong> The one component that cannot fail is the one he has already won an award for.</p>
+</blockquote>
+<hr />
+<h2>10. Complexity versus doability</h2>
+<p>This is the question the project has to survive: hard enough to be worth a judge's attention, small enough to actually finish.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Rating</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conceptual difficulty</td>
+<td><strong>HIGH</strong></td>
+<td>Calibration vs ranking, monotone regression, cross-assay transfer. Most entrants never distinguish calibration from correlation.</td>
+</tr>
+<tr>
+<td>Compute cost</td>
+<td><strong>LOW</strong></td>
+<td><code>[read]</code> $0, up to ~$50 for Colab Pro. No GPU needed for the API route.</td>
+</tr>
+<tr>
+<td>Data access friction</td>
+<td><strong>LOW</strong></td>
+<td>All open. No dbGaP, no DUA, no delay.</td>
+</tr>
+<tr>
+<td>Dataset size</td>
+<td><strong>LOW</strong></td>
+<td>3,744 pairs fits in memory. <code>[read]</code> AlphaGenome's free tier suits "thousands of predictions rather than millions"; this needs thousands.</td>
+</tr>
+<tr>
+<td>Implementation difficulty</td>
+<td><strong>MEDIUM-HIGH</strong></td>
+<td>← <strong>the binding constraint.</strong> See below.</td>
+</tr>
+<tr>
+<td>Novelty risk</td>
+<td><strong>MEDIUM</strong></td>
+<td><code>[read]</code> Zenodo v2 appeared mid-Nov 2026. If that group is building the correction, the window is narrow. <code>[NOT READ]</code> who they are.</td>
+</tr>
+<tr>
+<td>Problem definition clarity</td>
+<td><strong>HIGH</strong></td>
+<td>Prior art is unusually crisp; the gap is a sentence long.</td>
+</tr>
+<tr>
+<td>Judge legibility</td>
+<td><strong>HIGH</strong></td>
+<td>One chart carries it: slope moving toward 1, held-out, with error bars.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The honest binding constraint is Python, not science.</strong> <code>[read]</code> His own words in the project context: comfort with Python is <em>"introductory and I am still a developing programmer."</em> The resume lists Python as <em>"developing for bioinformatics"</em> while Java is the advanced language (AP CS A).</p>
+<p><code>[inferred]</code> Why this is survivable, specifically:</p>
+<ul>
+<li>The statistical core is <strong>library calls, not implementations</strong>. Isotonic regression is <code>sklearn.isotonic.IsotonicRegression</code> — fit, predict, done. Bootstrap is a loop with <code>numpy.random.choice</code>. Spearman is one <code>scipy.stats</code> call.</li>
+<li><strong>No model is trained.</strong> Borzoi/Enformer weights are downloaded; AlphaGenome is an HTTP API. There is no architecture to design and no training loop to debug.</li>
+<li>The real work is <strong>data wrangling</strong> — joining a supplementary table to an ENCODE matrix on genomic coordinates. That is tedious and learnable, and it is where the hours will actually go.</li>
+<li><code>[inferred]</code> Whole pipeline is on the order of <strong>300 lines of pandas, scikit-learn and scipy.</strong> That is a realistic winter for someone finishing AP CS A, provided the coordinate joins are the thing he practises first.</li>
+</ul>
+<blockquote>
+<p><strong>Punchline.</strong> The hard part of this project is thinking, and the thinking is already done; what is left is careful bookkeeping on public files.</p>
+</blockquote>
+<hr />
+<h2>11. Why Tarun can do this</h2>
+<p>Requirement-by-requirement, from documents read this session. Nothing here is inferred credit.</p>
+<table>
+<thead>
+<tr>
+<th>What the project demands</th>
+<th>What he already has</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Know what a CRISPRi screen physically <strong>is</strong></td>
+<td>2 years research shadowing, <strong>Center for DNA Guided Medicine</strong>, Hartford — CLIA-certified high-complexity lab. Nucleic acid extraction, PCR/qPCR/RT-PCR, gel electrophoresis, parallel genotyping, SNP assays, liquid robotics, BD Max</td>
+<td><code>[read]</code> resume</td>
+</tr>
+<tr>
+<td>Variant-to-function biology</td>
+<td><strong>Introduction to Proteogenomics</strong>, IIT Bombay (NPTEL), 3rd-year BTech level, <strong>top 2%</strong>: GWAS and genotype-phenotype correlation, RNA-seq, epigenomics (ChIP-seq, methylation), pathway enrichment, GSEA</td>
+<td><code>[read]</code> resume</td>
+</tr>
+<tr>
+<td>Isotonic regression, calibration error, bootstrap CIs</td>
+<td><strong>Mathematical Foundations for ML</strong>, Indian Institute of Science (NPTEL): eigenvalues, PCA, SVD, least squares, Bayes, covariance matrices, CLT, gradients, gradient descent, Taylor approximation, linear and logistic regression. Plus <strong>AP Calculus BC</strong></td>
+<td><code>[read]</code> resume</td>
+</tr>
+<tr>
+<td>Why a noncoding variant matters clinically</td>
+<td>Pharmacogenetics case studies in psychiatry and cardiology — <strong>CYP2C19</strong> and CYP2D6 variants altering drug metabolism and dosing</td>
+<td><code>[read]</code> resume</td>
+</tr>
+<tr>
+<td>The provenance layer</td>
+<td><strong>ZK Hack Montreal 2024 top project</strong>, Risc-Zero: ZK verification of nucleotide substring presence</td>
+<td><code>[read]</code> resume</td>
+</tr>
+<tr>
+<td>GEO handling + statistical testing</td>
+<td>miRcore Computational Biology camp</td>
+<td><code>[read]</code> <code>Regeneron Context.txt</code></td>
+</tr>
+<tr>
+<td>Variant calling from sequencing data</td>
+<td>miRcore Biotechnology Sequencing camp</td>
+<td><code>[read]</code> <code>Regeneron Context.txt</code></td>
+</tr>
+<tr>
+<td>CRISPR-Cas mechanism</td>
+<td>Lawrence Hall of Science, Biotech Engineering &amp; Innovations in Genetics</td>
+<td><code>[read]</code> <code>Regeneron Context.txt</code></td>
+</tr>
+<tr>
+<td>Code structure and discipline</td>
+<td><strong>AP Computer Science A</strong> (Java, advanced): class design, selection and iteration algorithms, arrays, recursion</td>
+<td><code>[read]</code> resume</td>
+</tr>
+<tr>
+<td>Sustained science judgment</td>
+<td><strong>Physical Sciences Honors Award</strong>, Newington High School · <strong>Robert Rosen Memorial Science Award</strong>, Academy of Biomedical Sciences 2023, Martin Kellogg Middle School · 4 years in the Academy of Biomedical Sciences since grade 7</td>
+<td><code>[read]</code> resume. <strong>Certificates are scanned images with no text layer, so exact wording and dates are <code>[NOT READ]</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The non-obvious strength.</strong> Most entrants in this space are pure-computational: they treat a CRISPRi screen as a CSV. Tarun has run PCR, genotyping and SNP assays with his own hands in a CLIA lab. When a judge asks <em>why</em> HCR-FlowFISH and CRISPRi-FlowFISH disagree in ways a global rescale cannot fix, the answer is about assay mechanics — and that is the question this project's entire H2 rests on.</p>
+<p><strong>The aligned mentor, already on his own list.</strong> <code>[read]</code> His target professors include <strong>Dr. Anshul Kundaje, Stanford</strong>, named in his own document as steering committee co-chair of the <strong>Impact of Genomic Variation on Function (IGVF)</strong> consortium. <code>[inferred]</code> IGVF sits directly under sequence-to-function variant-effect prediction, which is this project's exact subject. The outreach is a field match, not a cold ask.</p>
+<p><strong>Stated honestly: the gap.</strong> Python fluency. Everything in section 10 exists to make that gap crossable rather than to pretend it is absent.</p>
+<blockquote>
+<p><strong>Punchline.</strong> He has held the pipette that generated this kind of data, topped a third-year university course on the biology, learned the mathematics, and already won a prize for cryptographically proving claims about DNA — the project asks him to connect four things he has, not to acquire a fifth.</p>
+</blockquote>
+<hr />
+<h2>12. What could actually kill it</h2>
+<p>Named up front, because a reviewer will find them anyway.</p>
+<ol>
+<li><strong>H2 fails.</strong> The correction does not transfer. <code>[read]</code> Acknowledged in the plan itself: a correction can learn one assay's artifacts. <strong>This is still a publishable negative result</strong> provided the controls are clean — "distance-aware correction does not transfer across assays, and here is the evidence" is a real finding.</li>
+<li><strong>Someone else publishes first.</strong> <code>[read]</code> Zenodo v2 landed mid-Nov 2026. <code>[NOT READ]</code> Who the authors are and whether a correction is in progress. <strong>Highest-value unknown in the project.</strong></li>
+<li><strong>AlphaGenome terms.</strong> <code>[past chat]</code> Reported terms forbid using outputs to train other ML models, and fitting isotonic regression on its outputs may be covered. <code>[NOT READ]</code> The actual Terms of Use. Mitigated by making Borzoi/Enformer primary, which also earns the title's model-independence claim.</li>
+<li><strong>The Python wall.</strong> Coordinate joins between a supplementary table and an ENCODE matrix defeat plenty of graduate students.</li>
+<li><strong>Registration.</strong> <code>[read]</code> Everything above is moot until two things resolve: did Newington High School register with CSEF before 31 Oct 2026, and which teacher has agreed to advise. Deadline <strong>Tue 1 Dec 2026, 11:59 pm.</strong></li>
+</ol>
+<hr />
+<h2>13. The punchlines, collected</h2>
+<p>For the board, the abstract and the 90-second judge pitch.</p>
+<ol>
+<li>Everyone reported the thermometer was wrong; this recalibrates it and checks the recalibration on a thermometer it has never seen.</li>
+<li>A model can be right about which switches matter and still be wrong about every switch that matters most.</li>
+<li>Three generations of papers agree on the diagnosis and none wrote a prescription.</li>
+<li>A correction that only works where it was fitted is not a correction, it is a memory.</li>
+<li>Freeze the correction before it sees the second dataset, and the second dataset becomes an experiment instead of a victory lap.</li>
+<li>A better-calibrated number is interesting; a different answer at the top of the list is the result.</li>
+<li>The hard part is thinking, and the thinking is done; what remains is careful bookkeeping on public files.</li>
+</ol>
+<hr />
+<h2>14. Not read, and assumptions</h2>
+<ul>
+<li><code>[NOT READ]</code> Author group behind Zenodo 24198935 v2 — the live competitive risk</li>
+<li><code>[NOT READ]</code> AlphaGenome Terms of Use, read directly</li>
+<li><code>[NOT READ]</code> Exact wording and dates on all 15 credential certificates (scanned images, no text layer)</li>
+<li><code>[NOT READ]</code> Fulco supplementary table columns and ENCSR455UGU columns, confirmed open</li>
+<li><code>[NOT READ]</code> Complete author lists for references 2–6</li>
+<li><code>[NOT READ]</code> Gasperini screen citation</li>
+<li><code>[NOT READ]</code> ISEF 2027 rules book research window</li>
+<li><strong>Open conflict:</strong> volunteer hours, 55 vs 120, between two cuts of the resume</li>
+<li><strong>Undecided:</strong> CSEF category, life science (judged 11 Mar) vs physical science (12 Mar)</li>
+<li><strong>Undecided:</strong> college track — this document is written for the <strong>AI / computational-biomedical</strong> framing, per the trajectory his own cover letter argues</li>
+</ul>
+<hr />
+<h2>15. Next — AI versus manual</h2>
+<p><strong>Already done (AI).</strong> Read 11 design files, both resumes, the NPTEL relevance note, the Regeneron and camp context, the voice pipeline spec and version log. Extracted credentials from source documents. Built this case and the companion visual narrative.</p>
+<p><strong>Available next (AI), on your word:</strong>
+- Read the 15 certificate scans visually to confirm award wording and dates
+- Identify the Zenodo 24198935 author group — the highest-value open question
+- Fetch AlphaGenome Terms of Use directly
+- Complete author lists for references 2–6
+- Produce the corrected resume (grade 11, CYP2D6, single hours figure)</p>
+<p><strong>Manual — you do this, one step at a time.</strong> Step 1 only: <strong>call Newington High School and ask whether it registered with CSEF before 31 October 2026, and under exactly what name.</strong> Expected result: a yes or no, plus the registered school name. Report back and the next step follows.</p>
+<hr />
+<p><em>V1. Written 2026-11-30. Claims tagged to source. Companion: <code>10-visual-narrative-V1.html</code>.</em></p></main>
+<script>document.getElementById('theme').onchange=function(e){
+document.documentElement.setAttribute('data-theme',e.target.value);};</script>
+</body></html>

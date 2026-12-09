@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submission 2 — more flexible</title><style>
+:root{--bg:#f6f4ef;--panel:#fffefb;--panel2:#efece4;--ink:#1a1a18;--dim:#5d5c55;
+ --line:#ddd8cc;--accent:#0f6b8c;--accent2:#a3123f;--ok:#0f7a4f;--warn:#8a5a00;
+ --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+ --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--bar:54px}
+html[data-theme="slate"]{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--ink:#e6edf3;--dim:#9aa7b4;
+ --line:#2a3340;--accent:#4cc9f0;--accent2:#f72585;--ok:#34d399;--warn:#fbbf24}
+html[data-theme="sepia"]{--bg:#f4ecdf;--panel:#fdf8ef;--panel2:#ebe0cd;--ink:#2b2318;--dim:#6b5d49;
+ --line:#ddd0b8;--accent:#9a5b1e;--accent2:#9d2235;--ok:#4a6b2a;--warn:#8a5a00}
+html[data-theme="ink"]{--bg:#fff;--panel:#fff;--panel2:#f5f5f5;--ink:#000;--dim:#444;
+ --line:#bbb;--accent:#000;--accent2:#000;--ok:#000;--warn:#000}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.68;
+ -webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-wrap:break-word}
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in oklab,var(--bg) 93%,transparent);
+ backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:0 26px;height:var(--bar);display:flex;align-items:center;gap:18px}
+.brand{font-family:var(--mono);font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.count{font-family:var(--mono);font-size:12px;color:var(--dim);margin-right:auto}
+select{font-family:var(--sans);font-size:12.5px;color:var(--ink);background:var(--panel2);
+ border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:44px 26px 100px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.17em;text-transform:uppercase;
+ color:var(--accent2);margin:0 0 12px}
+h1{font-family:var(--serif);font-size:clamp(25px,3.6vw,33px);line-height:1.2;margin:0 0 8px;font-weight:600}
+.meta{font-family:var(--mono);font-size:12px;color:var(--dim);margin:0 0 26px}
+h2{font-family:var(--serif);font-size:clamp(18px,2.4vw,22px);margin:46px 0 14px;font-weight:600;
+ padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--bar) + 14px);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:54px;height:1px;background:var(--accent)}
+p{margin:0 0 15px;font-size:15.8px;max-width:72ch}
+p b.lead{font-weight:650}
+ol.refs{padding-left:26px;margin:12px 0}
+ol.refs li{font-size:14.4px;margin-bottom:11px;line-height:1.6;max-width:74ch}
+.closing{font-size:14.4px;color:var(--dim)}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent2);
+ border-radius:0 10px 10px 0;padding:16px 20px;margin:22px 0}
+.note .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+ color:var(--accent2);display:block;margin-bottom:8px}
+.note p{margin:0 0 9px;font-size:14.6px}.note p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.8px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+ border-bottom:1px solid var(--accent)}
+ins{text-decoration:none;background:color-mix(in oklab,var(--ok) 22%,transparent);
+ border-radius:3px;padding:0 2px}
+del{color:var(--dim);text-decoration:line-through}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+ font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in oklab,var(--accent) 38%,transparent);transition:border-color .15s}
+a:hover{border-bottom-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+@media print{.bar{display:none}.wrap{padding:0;max-width:none}body{background:#fff;color:#000;font-size:11pt}a{color:#000;border-bottom:1px solid #000}
+ h2{break-after:avoid}p,ol.refs li{break-inside:avoid}ins{background:none;font-weight:700}}
+</style>
+</head><body>
+<div class="bar"><div class="bar-in">
+  <span class="brand">SUBMISSION 2</span>
+  <span class="count">1,145 words with Block 4 · 145 OVER the limit</span>
+  <select id="theme" aria-label="Theme">
+    <option value="paper">Paper</option><option value="sepia">Sepia</option>
+    <option value="slate">Slate</option><option value="ink">Ink (print)</option>
+  </select>
+</div></div>
+<div class="wrap">
+<p class="eyebrow">Connecticut Science &amp; Engineering Fair 2027 · Tarun Sathya</p>
+<h1>Submission 2 — more flexible</h1>
+<p class="meta">992 words in Blocks 1–3 · +153 bibliography = 1,145 · <b>145 over the 1,000 limit</b> · changes from submission 1 highlighted</p>
+<div class="note"><span class="lbl">Correction — this version does not fit</span><p><b>The 992/1000 badge this page carried was wrong.</b> It counted Blocks 1–3 against the limit and omitted the 153-word Block 4 bibliography. Counted the way the live document has always counted — all four blocks, which is how 973 was reached — this version is <b>1,145 words, 145 over</b>.</p><p>Keep this page as the reference for <em>content</em>: it holds the best version of every argument. <b>Submission 3 is the one that fits</b>, carrying the same substance at 980 words across all four blocks.</p></div>
+<div class="note"><span class="lbl">What changed from submission 1, and why</span>
+<p><b>Seven edits, net +17 words.</b> Nothing was removed that carries evidence, impact or specificity.
+Changed text is <ins>highlighted</ins> below.</p></div>
+<table>
+<thead><tr><th>#</th><th>Change</th><th>What it protects against</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>H1</b> now also admits a non-monotone dependence, or one better captured by contact
+ frequency, as a reportable result</td><td>If the decline turns out stepped, or distance proves a poor
+ proxy for contact, the finding still sits <em>inside</em> the registered hypothesis instead of outside it</td><td>+12</td></tr>
+<tr><td>2</td><td><b>H2</b> drops “the project lives or dies here”; a clean failure with controls intact
+ is stated as a result</td><td>The old wording hands a judge the verdict if H2 fails — by your own
+ account the project died. A negative transfer result with clean controls is publishable</td><td>+2</td></tr>
+<tr><td>3</td><td><b>Bias characterization</b>: “isotonic regression <ins>or a comparable monotone
+ estimator</ins>”</td><td>Frees the method from one named function without weakening the claim</td><td>+5</td></tr>
+<tr><td>4</td><td><b>Decision layer</b> added as a method step</td><td>The title claims
+ “disease-causing”, but submission 1's method never touches a disease variant. This closes that gap and
+ is the step that links the work to rare-disease diagnosis</td><td>+22</td></tr>
+<tr><td>5</td><td><b>Controls</b>: the global-rescale comparison is named as the primary endpoint</td>
+ <td>States the real pass/fail up front. A distance-aware correction that merely matches a flat
+ multiplier is not a result, and saying so first is stronger than having it found</td><td>+7</td></tr>
+<tr><td>7</td><td><b>Dataset figures corrected against the paper.</b> 3,744 → <b>3,863</b> candidate
+ distal element–gene pairs; 28 → <b>30</b> genes; "five genomic regions" restored</td>
+ <td>Verified in the NIH manuscript of Fulco et al. 2019. "3,744" appears nowhere in the paper and
+ "28 genes" appears nowhere — it reports 30 genes in 5 genomic regions. A judge checking reference 1
+ would have found this</td><td>+3</td></tr>
+<tr><td>6</td><td><b>Datasets</b> no longer limited to CRISPRi screens. Substitution is now defined by a
+ <em>requirement</em> — any published dataset pairing a measured perturbation effect on a named gene with
+ the element's native genomic position — naming other CRISPRi screens, Perturb-seq and fine-mapped eQTLs,
+ and excluding episomal reporters with the reason</td>
+ <td>Submission 1 said "other published screens", which still ties the project to one technology. Both its
+ datasets are FlowFISH-family, so a judge can ask whether transfer across two related assays proves a model
+ property at all. eQTLs are a genuinely different measurement principle and a published effect-size
+ conversion already exists. Naming the episomal exclusion shows the distance requirement is understood,
+ not overlooked</td><td>+34</td></tr>
+<tr><td>8</td><td><b>Held-out set figure — withdrawn correction.</b> An earlier version of this page changed “over 325,000 perturbations” to “275,108 guide RNAs”. That was wrong and has been reverted</td><td>The published paper’s abstract states “Across &gt;325,000 perturbations”. The 275,108 figure is from the 2020 bioRxiv preprint — earlier, smaller, and not what reference [4] says. Submission 3 removes the figure altogether, keeping only the accession</td><td>0</td></tr>
+<tr><td>9</td><td><b>The analysis set is now defined, and its selection effect stated.</b> Only pairs with a significant measured effect can enter H1 (141; the 109 decreases modelled, 32 increases reported separately), and significance filtering is itself distance-dependent</td><td>A ratio needs a non-zero denominator, so H1 runs on ≈109 points, not 3,863 — the single most checkable weakness in the plan. Distant pairs that survive FDR are enriched for large effects, which biases <em>against</em> the shortfall being sought. Declaring a conservative bias is far stronger than having it raised at the poster, and it is what makes the bootstrap CIs and label-shuffle control load-bearing rather than decorative</td><td>+70</td></tr>
+<tr><td>10</td><td><b>Datasets</b> leads with the <em>requirement</em> (three fields) and ties it to the clinical question — which element, which gene, how much</td><td>Keeps generality without hand-waving: the project is not locked to CRISPRi, the data to run it is already public, and the three fields are exactly what variant interpretation supplies, so the correction is shown to bear on medicine rather than on one assay</td><td>+32</td></tr>
+<tr><td>11</td><td><b>Figures attributed, dataset roles left open.</b> "reported as 3,863" rather than claimed as the analysis n; "two qualifying datasets are in hand; as currently planned"; the fitting/held-out assignment is now recorded in the <b>Provenance</b> manifest</td><td>Quoting the paper’s own figures is exact <em>and</em> flexible — after filtering for TSS annotation and significance his working n will not be 3,863, and attributing the number means no judge can say he overstated his sample. Leaving the roles provisional keeps the substitution clause usable without looking vague, because the two datasets are still named with accessions. Recording the assignment before fitting is what stops "we chose later" from becoming p-hacking</td><td>+19</td></tr>
+</tbody></table>
+<div class="note"><span class="lbl">Trims used to pay for it</span>
+<p>Redundancies and wordy phrasing only: “five genomic regions”, the assay spelled out where “CRISPRi-FlowFISH” says it, the duplicated model-version sentence (folded into Provenance), “Six references, all peer-reviewed…”, and light tightening of Design, Prediction, Transfer, Correction and Uncertainty. No evidence, citation or specific figure was cut. “Screen” is now “dataset” throughout the method, for consistency with the substitution clause.</p></div>
+<div class="note"><span class="lbl">Checked against your four criteria</span>
+<p><b>Impact —</b> improved. The decision layer is the step that converts a calibration result into a
+ claim about which variants a clinician would look at.</p>
+<p><b>CSEF / ISEF competitiveness —</b> improved. Naming the primary endpoint and pre-committing to
+ report a clean negative both read as research maturity, which is what separates grand-award projects
+ from good ones.</p>
+<p><b>Feasibility in 6–8 weeks —</b> unchanged. The decision layer is a re-ranking of a variant list he
+ already has to produce; no new data, no new method.</p>
+<p><b>College applications —</b> improved on all three axes. The non-monotone/contact clause is genomics
+ sophistication, the primary-endpoint statement is AI-safety evaluation practice, and the decision layer
+ is the medicine link for a BS/MD reader.</p></div>
+<h2>Problem or question being addressed</h2>
+<p>Most disease-associated genetic variation lies outside genes, in enhancers that can sit hundreds of kilobases from the gene they control. Deciding which noncoding variant matters therefore requires predicting how much an enhancer contributes to expression, not merely whether it does.</p>
+<p>Deep learning models now predict this from DNA sequence alone. The newest, such as AlphaGenome, read a megabase and outperform prior models on most variant-effect benchmarks [3].</p>
+<p>These models share a documented failure. Karollus and colleagues found that Enformer captures promoter determinants but misses the causal effects of enhancers, particularly at medium and long distances [2]. Later work reproduced the same decay independently [5]. Benchmarking six sequence-to-function models against CRISPR interference screens found all underpredict knockdown magnitude, with the shortfall widening with enhancer-to-gene distance [6].</p>
+<p>So the models rank enhancers approximately correctly while systematically shrinking the size of their effects.</p>
+<p><b class="lead">Why this matters now.</b> Large budgets now follow a few groups' AI models in judging which genetic variants matter. Those verdicts are rarely checked independently. A confidently wrong magnitude misdirects patients and research alike. Knowing where they can be trusted, and where they cannot, turns that power into dependable medicine.</p>
+<p>Measuring this bias is established. Correcting it is not: the benchmarks quantify the gap and stop there. My question is whether the bias can be corrected by a rule that transfers — fitted on one laboratory's dataset, then applied unchanged to a dataset from a different laboratory using a different assay — and whether every number produced can be made reproducible and independently checkable. My profile: <a href="https://tarun-sathya.vercel.app" target="_blank" rel="noopener">tarun-sathya.vercel.app</a></p>
+<h2>Hypotheses</h2>
+<p><b class="lead">Hypothesis 1.</b> The shortfall is structured, not noise. The discrepancy between predicted and measured effect magnitude varies systematically with enhancer-to-transcription-start-site distance, and can be estimated as a monotone function from a single dataset. <ins>Whether the shortfall is bias or variance, and whether the dependence is monotone or better captured by contact frequency, is a result.</ins> This fails if no reliable distance dependence survives accounting for measurement error.</p>
+<p><b class="lead">Hypothesis 2.</b> The correction transfers. A distance-aware correction fitted on one dataset and applied unchanged to a dataset from a different laboratory using a different assay will reduce magnitude error, moving the slope of measured on predicted effects toward 1 and lowering mean absolute calibration error. This fails if the correction improves only the dataset it was fitted on, <ins>because</ins> a correction can learn one assay's artifacts rather than a property of the model. <ins>A clean failure with controls intact is itself a result.</ins></p>
+<p><b class="lead">Hypothesis 3.</b> Correcting magnitudes does not cost ranking. Spearman correlation between predicted and measured effects will not degrade materially after correction. This fails if it does, making the correction a bad trade.</p>
+<h2>Method or procedure</h2>
+<p>No chemicals, drugs, biological materials, human participants or animals are involved; concentrations and dosages are not applicable. All work is computational, using published measurements and public sequence data, on a personal computer and free or low-cost hosted services.</p>
+<p><b class="lead">Design.</b> A fit-and-transfer test: fitted on one dataset, applied without refitting to a second never examined.</p>
+<p><b class="lead">Datasets.</b> <ins>The method needs three fields per record: a measured effect of perturbing an element on a named gene, the element’s native genomic position, and that gene’s transcription start site. Any published dataset carrying all three qualifies — CRISPR interference screens, single-cell perturbation data such as Perturb-seq, or fine-mapped eQTLs with a published effect-size conversion. They are also what a clinical variant question supplies — which element, which gene, how much — so the correction bears on variant interpretation, not on one assay’s quirks. Episomal reporter assays are excluded: excision destroys the native distance the correction depends on. Two qualifying datasets are in hand; as currently planned,</ins> the fitting set is the Fulco et al. CRISPRi-FlowFISH screen, <ins>reported as 3,863</ins> candidate distal element–gene pairs across <ins>30</ins> genes in <ins>five K562 genomic regions, 141 significant at FDR&lt;0.05</ins> [1], and the held-out set the HCR-FlowFISH screen, over 325,000 perturbations, ENCODE accession ENCSR455UGU [4] — a different laboratory, assay and analysis model, so transfer is tested, not re-split.</p>
+<p><b class="lead">Prediction.</b> For each element–gene pair I compute element-midpoint to transcription-start-site distance from GENCODE, then generate predicted effects by scoring reference sequence against sequence with the element ablated. The primary model is Borzoi or Enformer, whose weights are openly released; AlphaGenome may serve as a second model where its terms of use permit.</p>
+<p><b class="lead">Bias characterization.</b> <ins>The analysis set is the pairs whose measured effect differs significantly from zero, since a predicted-to-measured ratio needs a non-zero denominator; of the 141, the 109 decreases are modelled and the 32 increases, a different phenomenon, reported separately. Significance filtering is itself distance-dependent, so surviving distant pairs are enriched for large effects — a bias against the shortfall this work looks for, conservative in direction, and reported, not assumed away. For the analysis set</ins> I compute the predicted-to-measured ratio per pair and regress it on log distance, fitting a monotone function by isotonic regression <ins>or a comparable estimator</ins>, cross-checked with a monotone spline so sparse distance bins cannot produce non-monotone artifacts.</p>
+<p><b class="lead">Correction.</b> Inverting the fitted function gives a multiplicative, distance-only correction.</p>
+<p><b class="lead">Transfer and scoring.</b> The frozen correction is applied to the held-out dataset. Before and after, I report the slope of measured on predicted effect, mean absolute calibration error, and Spearman correlation, overall and within distance bins.</p>
+<p><b class="lead">Controls.</b> A label-shuffle control destroys the distance relationship and should remove any gain. A within-dataset random-split fit gives the optimistic upper bound. A single global rescaling is the naive baseline the correction must beat<ins>; that comparison is the primary endpoint.</ins></p>
+<p><b class="lead"><ins>Decision layer.</ins></b> <ins>Disease-associated noncoding variants are re-ranked before and after correction, testing whether correction changes which reach the top.</ins></p>
+<p><b class="lead">Uncertainty.</b> Pairs are bootstrapped for confidence intervals; a gain whose interval includes zero is reported unresolved. <ins>Each distance bin carries its count, so thin bins stay visible.</ins></p>
+<p><b class="lead">Provenance.</b> Each run emits a signed manifest of data URLs, <ins>the fitting and held-out assignment,</ins> file hashes, model version, run date and code commit, so a third party can reproduce and verify every number.</p>
+<h2>Bibliography</h2>
+<ol class="refs">
+  <li>Fulco CP, Nasser J, Jones TR, et al. Activity-by-contact model of enhancer–promoter regulation from thousands of CRISPR perturbations. <i>Nature Genetics</i>. 2019;51(12):1664–1669. doi:10.1038/s41588-019-0538-0</li>
+  <li>Karollus A, Mauermeier T, Gagneur J. Current sequence-based models capture gene expression determinants in promoters but mostly ignore distal enhancers. <i>Genome Biology</i>. 2023;24:56. doi:10.1186/s13059-023-02899-9</li>
+  <li>Avsec Ž, Latysheva N, Cheng J, et al. Advancing regulatory variant effect prediction with AlphaGenome. <i>Nature</i>. 2026;649:1206–1218. doi:10.1038/s41586-025-10014-0</li>
+  <li>Reilly SK, Gosai SJ, Gutierrez A, et al. Direct characterization of cis-regulatory elements and functional dissection of complex genetic associations using HCR–FlowFISH. <i>Nature Genetics</i>. 2021;53:1166–1176. doi:10.1038/s41588-021-00900-4. Data: ENCODE accession ENCSR455UGU</li>
+  <li>Toneyan S, Koo PK. Interpreting cis-regulatory interactions from large-scale deep neural networks. <i>Nature Genetics</i>. 2024;56:2517–2527. doi:10.1038/s41588-024-01923-3</li>
+  <li>Murphy A, Koo PK. Benchmarking sequence-to-function models on distal enhancer effects with CRISPR interference screens. <i>Zenodo</i>. 2026. doi:10.5281/zenodo.24198935</li>
+</ol>
+<p class="closing">Five journal articles and a Zenodo deposit with a persistent identifier.</p>
+<footer>Tarun Sathya · Connecticut Science &amp; Engineering Fair 2027</footer>
+</div>
+<script>(function(){var s=document.getElementById('theme'),r=document.documentElement;
+try{var v=localStorage.getItem('csef-sub-theme');if(v){r.setAttribute('data-theme',v);s.value=v;}}catch(e){}
+s.onchange=function(){r.setAttribute('data-theme',s.value);
+try{localStorage.setItem('csef-sub-theme',s.value);}catch(e){}};})();</script>
+</body></html>

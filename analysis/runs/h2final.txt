@@ -1,0 +1,52 @@
+# run: python -I scripts/h2final.py   cwd=CTSEFProject   2026-12-09T02:47:48Z   python 3.13.18 pandas 3.0.5 numpy 2.5.3 scipy 1.18.1 sklearn 1.9.1
+H2 TRANSFER TEST  -- fit on Gasperini, freeze, apply unchanged to Fulco
+Estimator: UNCONSTRAINED linear fit of log(pred/meas) on log10(distance).
+Isotonic was rejected: its monotone constraint survives a label shuffle (see note).
+Metric: MACE = mean |log2(corrected/measured)|, 0 = perfect. Baseline = single global multiplier.
+
+======================================================================================
+MODEL Borzoi
+  fit set  Gasperini n=379  1.0-259 kb
+  test set Fulco     n=46  1.3-106 kb, 3 pairs >70kb
+  FROZEN correction: multiply by exp(-(+1.076 -0.638*log10 d))  -> x2.81 at 2kb, x8.30 at 100kb
+
+                  variant   MACE  median_ratio  spearman
+                      raw 2.9886         0.174    0.4679
+global rescale [BASELINE] 1.5467         0.955    0.4679
+      distance correction 1.3621         0.796    0.4485
+
+  PRIMARY ENDPOINT dMACE -0.1846  95% CI [-0.3250,-0.0391]  -> BEATS baseline
+  SHUFFLE CONTROL  dMACE median +0.0003  95% [-0.0896,+0.1060]  -> VALID (spans 0)
+  H3 RANKING  Spearman raw 0.4679 -> corrected 0.4485  (change -0.0194)
+  SHAPE TRANSFER  Gasperini slope -0.638  vs  Fulco slope -1.424
+    difference -0.785 +/- 0.318  z=-2.47  p=0.0135  -> SHAPES DIFFER
+
+  median ratio by band on the held-out set (1.00 = perfect):
+ band  n   raw  baseline  corrected
+<10kb 20 0.349     1.917      1.272
+10-30 17 0.152     0.834      0.839
+30-70  6 0.040     0.219      0.270
+>70kb  3 0.016     0.086      0.122
+======================================================================================
+MODEL AlphaGenome2
+  fit set  Gasperini n=386  1.0-504 kb
+  test set Fulco     n=49  1.3-106 kb, 6 pairs >70kb
+  FROZEN correction: multiply by exp(-(+2.397 -0.699*log10 d))  -> x0.92 at 2kb, x3.00 at 100kb
+
+                  variant   MACE  median_ratio  spearman
+                      raw 1.6024         0.515    0.6486
+global rescale [BASELINE] 1.3079         0.997    0.6486
+      distance correction 1.1504         0.694    0.6258
+
+  PRIMARY ENDPOINT dMACE -0.1575  95% CI [-0.3012,-0.0117]  -> BEATS baseline
+  SHUFFLE CONTROL  dMACE median -0.0037  95% [-0.0812,+0.1330]  -> VALID (spans 0)
+  H3 RANKING  Spearman raw 0.6486 -> corrected 0.6258  (change -0.0228)
+  SHAPE TRANSFER  Gasperini slope -0.699  vs  Fulco slope -1.237
+    difference -0.538 +/- 0.264  z=-2.04  p=0.0413  -> SHAPES DIFFER
+
+  median ratio by band on the held-out set (1.00 = perfect):
+ band  n   raw  baseline  corrected
+<10kb 20 0.743     1.440      0.938
+10-30 17 0.329     0.638      0.668
+30-70  6 0.192     0.371      0.455
+>70kb  6 0.147     0.284      0.442

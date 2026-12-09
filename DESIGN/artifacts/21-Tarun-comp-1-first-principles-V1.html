@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lab">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarun-comp-1 — First Principles V1</title>
+<style>
+:root{
+  --bg:#fbfaf7; --bg2:#ffffff; --bg3:#f3f1ec; --ink:#1b1d1a; --dim:#55594f; --dimmer:#8b8f85;
+  --line:#ddd9d0; --a1:#4a7c59; --a2:#b4654a; --a3:#7a6a9c; --ok:#4a7c59; --warn:#b4654a;
+  --rad:14px; --rad2:8px; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:Iowan Old Style,Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,Segoe UI,Inter,system-ui,sans-serif;
+}
+html[data-theme=dark]{--bg:#14161a;--bg2:#1c1f24;--bg3:#23272e;--ink:#e8e6e1;--dim:#a8aba3;
+  --dimmer:#6e7269;--line:#2f343c;--a1:#7fb98f;--a2:#e0937a;--a3:#a99ad0;--ok:#7fb98f;--warn:#e0937a;}
+html[data-theme=sage]{--bg:#f2efe6;--bg2:#faf8f2;--bg3:#e8e4d8;--ink:#23271f;--dim:#5a5f52;
+  --dimmer:#8d9183;--line:#d6d1c2;--a1:#5c7f5f;--a2:#a4633f;--a3:#6d6a8c;--ok:#5c7f5f;--warn:#a4633f;}
+html[data-theme=ink]{--bg:#ffffff;--bg2:#ffffff;--bg3:#f0f0f0;--ink:#000000;--dim:#333;
+  --dimmer:#666;--line:#000;--a1:#000;--a2:#000;--a3:#000;--ok:#000;--warn:#000;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 110px}
+header{padding:54px 0 26px;border-bottom:1px solid var(--line);margin-bottom:34px}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--a1);margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(30px,5.2vw,46px);line-height:1.1;margin:0 0 16px;
+  font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--dim);font-size:18px;max-width:62ch;margin:0}
+.meta{margin-top:20px;font-family:var(--mono);font-size:11.5px;color:var(--dimmer);line-height:1.9}
+.bar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:9px 0}
+.bari{max-width:860px;margin:0 auto;padding:0 22px;display:flex;gap:9px;align-items:center;
+  flex-wrap:wrap;font-family:var(--mono);font-size:11.5px}
+button,select{font-family:var(--mono);font-size:11.5px;background:var(--bg2);color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+button:hover{border-color:var(--a1)}
+button.on{background:var(--a1);color:var(--bg);border-color:var(--a1)}
+button:disabled{opacity:.45;cursor:not-allowed}
+select{border-radius:var(--rad2);max-width:230px}
+.spacer{flex:1}
+section{margin:0 0 54px;scroll-margin-top:62px}
+section.speaking{box-shadow:-14px 0 0 0 var(--a1);border-radius:3px}
+.bnum{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--a2);margin-bottom:9px}
+h2{font-family:var(--serif);font-size:clamp(23px,3.4vw,30px);line-height:1.22;margin:0 0 13px;
+  font-weight:600}
+h3{font-size:17px;margin:26px 0 9px;font-weight:650}
+h4{font-size:14.5px;margin:0 0 8px;font-weight:650;font-family:var(--mono);
+  letter-spacing:.02em;text-transform:uppercase;color:var(--dim)}
+p{margin:0 0 14px}
+.crux{font-family:var(--serif);font-size:19.5px;line-height:1.5;color:var(--ink);
+  border-left:3px solid var(--a1);padding:3px 0 3px 16px;margin:0 0 18px}
+.play{margin:0 0 20px;display:flex;gap:9px;align-items:center}
+.dur{font-family:var(--mono);font-size:11px;color:var(--dimmer)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad);
+  padding:19px 21px;margin:0 0 18px}
+.flag{background:var(--bg3);border:1px solid var(--line);border-left:3px solid var(--a2);
+  border-radius:var(--rad2);padding:16px 19px;margin:0 0 18px}
+.flag .h{font-weight:650;margin-bottom:7px;font-size:15.5px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:7px}
+ul.tight li,ol.tight li{margin-bottom:4px}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid var(--line);
+  vertical-align:1px;white-space:nowrap}
+.t-read{background:color-mix(in srgb,var(--a1) 15%,transparent);border-color:var(--a1);color:var(--a1)}
+.t-past{background:color-mix(in srgb,var(--a3) 15%,transparent);border-color:var(--a3);color:var(--a3)}
+.t-inf{background:color-mix(in srgb,var(--a2) 15%,transparent);border-color:var(--a2);color:var(--a2)}
+.t-none{background:var(--bg3);color:var(--dimmer)}
+figure{margin:0 0 20px;background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--rad);padding:16px 17px 13px}
+.ftitle{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--dimmer);margin-bottom:11px}
+svg{width:100%;height:auto;display:block}
+.sL{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;fill:var(--dimmer)}
+.sT{font-family:var(--sans);font-size:11.5px;fill:var(--ink)}
+.sS{font-family:var(--sans);font-size:10px;fill:var(--dim)}
+.sN{font-family:var(--serif);font-size:21px;font-weight:600;fill:var(--ink)}
+.cap{font-size:13px;color:var(--dim);margin:11px 0 0;line-height:1.55}
+.tw{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:var(--rad2)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--bg2)}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--dim);padding:10px 12px;border-bottom:1px solid var(--line);
+  background:var(--bg3);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+code{font-family:var(--mono);font-size:.88em;background:var(--bg3);padding:1.5px 5px;border-radius:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:13px;margin:0 0 18px}
+.mini{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad2);padding:14px 16px}
+.mini .n{font-family:var(--mono);font-size:10.5px;color:var(--a1);letter-spacing:.07em;margin-bottom:5px}
+.mini .t{font-weight:650;margin-bottom:6px;font-size:15px}
+.mini .d{font-size:13.5px;color:var(--dim);line-height:1.5}
+.lead{border-color:var(--a1);box-shadow:0 0 0 1px var(--a1)}
+.toc{columns:2;column-gap:26px;font-size:14px;margin:0 0 10px}
+.toc a{display:block;color:var(--dim);text-decoration:none;padding:3px 0;break-inside:avoid}
+.toc a:hover{color:var(--a1)}
+.toc a b{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);padding-top:24px;color:var(--dim);font-size:13.5px}
+@media(max-width:620px){.toc{columns:1}body{font-size:16px}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bari">
+  <span style="color:var(--dimmer)">theme</span>
+  <button data-th="lab" class="on">lab</button>
+  <button data-th="dark">dark</button>
+  <button data-th="sage">sage</button>
+  <button data-th="ink">print</button>
+  <span class="spacer"></span>
+  <select id="voice" title="Narration voice"></select>
+  <button id="playAll">▶ play all</button>
+  <button id="stopAll">■ stop</button>
+</div></div>
+
+<div class="wrap">
+
+<header>
+  <div class="kicker">Tarun-comp-1 · V1 · first principles</div>
+  <h1>The consequence layer is the weak link</h1>
+  <p class="sub">Two years of the world's only scored virtual-cell competition say the same
+  thing twice: the bottleneck is not the model. It is the data provenance and the calibration.
+  That is where a well-directed entry lives — and it is the opposite of what an AI-generated
+  submission would propose.</p>
+  <div class="meta">
+    compiled 26 Nov 2026 · Arc VCC 2026 results were 7 days old at the time of writing<br>
+    tags: <span class="tag t-read">read</span> opened the source today ·
+    <span class="tag t-past">past chat</span> carried, unverified ·
+    <span class="tag t-inf">inference</span> reasoning, not a source<br>
+    no private contact details appear on this page — they stay in the local folder
+  </div>
+</header>
+
+<section id="toc" style="margin-bottom:46px">
+  <h4>the argument, in order</h4>
+  <nav class="toc">
+    <a href="#s1"><b>1</b> · Two halves, one weak link</a>
+    <a href="#s2"><b>2</b> · What the contest actually asks</a>
+    <a href="#s3"><b>3</b> · The ruler, and what 0.44 means</a>
+    <a href="#s4"><b>4</b> · 2025: statistics matched the giants</a>
+    <a href="#s5"><b>5</b> · 2026: zero-shot, and a data moat</a>
+    <a href="#s6"><b>6</b> · The autopsy, in five numbers</a>
+    <a href="#s7"><b>7</b> · What follows, step by step</a>
+    <a href="#s8"><b>8</b> · What slop looks like here</a>
+    <a href="#s9"><b>9</b> · Five directions</a>
+    <a href="#s10"><b>10</b> · The gate before the work</a>
+    <a href="#s11"><b>11</b> · What I did not read</a>
+  </nav>
+</section>
+
+<!-- 1 -->
+<section id="s1" data-narr="Start with the shape of the problem. Gene editing has two halves, and only the first one is close to solved. You design an edit, and models like Pythia and OptiPrime predict what the DNA will do. They are good at it, with correlations around point eight to point nine seven. Then a virtual cell is supposed to predict what the whole cell will do as a result. There, the best model in the world scores zero point four four. Then you measure, and the measurement trains both models. So the loop exists end to end, but it has a weak link, and the weak link is not the editing. It is the consequence.">
+  <div class="bnum">beat 1 · the shape</div>
+  <h2>Two halves, one weak link</h2>
+  <p class="crux">The DNA layer is nearly solved. The consequence layer is the bottleneck.</p>
+  <div class="play"><button class="pb">▶ narrate</button><span class="dur">~40s</span></div>
+
+  <p>Editing DNA at a chosen address works. What happens <em>next</em> is the cell's decision,
+  and for about a decade that step was left to chance — researchers called it cut and hope.
+  Two models changed that. <b>Pythia</b> predicts the cell's repair response and designs a
+  template to exploit the prediction; in adult mouse brain neurons, cells that never divide,
+  guided repair accounted for 8.6% of outcomes against 1.8% for the older method.
+  <b>OptiPrime</b> predicts the tool's own efficiency, and does it by splitting prime editing
+  into named mechanistic steps rather than one black box. <span class="tag t-past">past chat</span></p>
+
+  <p>Neither replaces the experiment. Both shrink the search space in front of it. And both sit
+  on the <em>DNA</em> side of the loop.</p>
+
+  <figure>
+    <div class="ftitle">infographic 1a · the loop, and where it breaks</div>
+    <svg viewBox="0 0 680 212" role="img" aria-label="Four-stage loop from edit design to measurement, with the consequence stage marked as the weak link">
+      <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" fill="var(--dimmer)"/></marker></defs>
+      <rect x="8" y="46" width="146" height="84" rx="8" fill="var(--bg3)" stroke="var(--line)"/>
+      <text x="81" y="38" class="sL" text-anchor="middle">step 1</text>
+      <text x="81" y="76" class="sT" text-anchor="middle" font-weight="650">design the edit</text>
+      <text x="81" y="96" class="sS" text-anchor="middle">pick a target, a guide,</text>
+      <text x="81" y="110" class="sS" text-anchor="middle">a template</text>
+
+      <path d="M160 88 H178" stroke="var(--dimmer)" marker-end="url(#ar)"/>
+
+      <rect x="184" y="46" width="146" height="84" rx="8" fill="var(--bg3)" stroke="var(--a1)" stroke-width="1.5"/>
+      <text x="257" y="38" class="sL" text-anchor="middle">step 2 · dna outcome</text>
+      <text x="257" y="74" class="sN" text-anchor="middle" fill="var(--a1)">r ≈ 0.8–0.97</text>
+      <text x="257" y="96" class="sS" text-anchor="middle">Pythia · OptiPrime</text>
+      <text x="257" y="110" class="sS" text-anchor="middle" fill="var(--a1)">strong</text>
+
+      <path d="M336 88 H354" stroke="var(--dimmer)" marker-end="url(#ar)"/>
+
+      <rect x="360" y="46" width="146" height="84" rx="8" fill="var(--bg3)" stroke="var(--a2)" stroke-width="2.5"/>
+      <text x="433" y="38" class="sL" text-anchor="middle" fill="var(--a2)">step 3 · consequence</text>
+      <text x="433" y="74" class="sN" text-anchor="middle" fill="var(--a2)">0.44</text>
+      <text x="433" y="96" class="sS" text-anchor="middle">the virtual cell</text>
+      <text x="433" y="110" class="sS" text-anchor="middle" fill="var(--a2)" font-weight="650">the weak link</text>
+
+      <path d="M512 88 H530" stroke="var(--dimmer)" marker-end="url(#ar)"/>
+
+      <rect x="536" y="46" width="136" height="84" rx="8" fill="var(--bg3)" stroke="var(--line)"/>
+      <text x="604" y="38" class="sL" text-anchor="middle">step 4</text>
+      <text x="604" y="76" class="sT" text-anchor="middle" font-weight="650">measure</text>
+      <text x="604" y="96" class="sS" text-anchor="middle">Perturb-seq in</text>
+      <text x="604" y="110" class="sS" text-anchor="middle">real cells</text>
+
+      <path d="M604 136 V168 H81 V136" stroke="var(--dimmer)" stroke-dasharray="4 4" fill="none" marker-end="url(#ar)"/>
+      <text x="342" y="186" class="sS" text-anchor="middle">measurement retrains both prediction layers</text>
+    </svg>
+    <p class="cap">The r ≈ 0.8–0.97 range for step 2 is <span class="tag t-past">past chat</span>,
+    carried from the genome-editing V1–V3 research. The 0.44 for step 3 is
+    <span class="tag t-read">read</span> from Arc Institute's own 2026 wrap-up.</p>
+  </figure>
+</section>
+
+<!-- 2 -->
+<section id="s2" data-narr="So how do you score a virtual cell? Arc Institute built a contest modelled on CASP, the competition that transformed protein structure prediction. Here is the twenty twenty-six task, exactly as set. You are given eighteen thousand four hundred untouched control cells per cell line, drawn from forty-six non-targeting guides, plus a list of three hundred genes to switch off. You get no training data from those lines at all. You must predict the gene activity of four hundred cells for each knockdown, in three held-out lines: heart muscle, acute myeloid leukemia, and glioblastoma. Over five thousand four hundred people registered. One thousand four hundred and sixty-nine teams reached the leaderboard. Eight hundred and five made a final entry.">
+  <div class="bnum">beat 2 · the task</div>
+  <h2>What the contest actually asks</h2>
+  <p class="crux">Zero-shot. No training set. Only the untouched cells and a list of genes.</p>
+  <div class="play"><button class="pb">▶ narrate</button><span class="dur">~45s</span></div>
+
+  <p>Arc Institute's <b>Virtual Cell Challenge</b> is deliberately built in CASP's image: a new
+  high-quality benchmark dataset every year, a live leaderboard, a fixed evaluation suite, so
+  the field converges on a number instead of on press releases. $100k / $50k / $25k, sponsored
+  by NVIDIA, 10x Genomics and Ultima Genomics. <b>Free to enter, no institution required.</b>
+  <span class="tag t-read">read</span></p>
+
+  <figure>
+    <div class="ftitle">infographic 2a · the 2026 task, exactly as set</div>
+    <svg viewBox="0 0 680 236" role="img" aria-label="What entrants are given versus what they must predict">
+      <rect x="8" y="26" width="206" height="160" rx="8" fill="var(--bg3)" stroke="var(--line)"/>
+      <text x="111" y="18" class="sL" text-anchor="middle">you get</text>
+      <text x="111" y="58" class="sN" text-anchor="middle" fill="var(--a1)">18,400</text>
+      <text x="111" y="76" class="sS" text-anchor="middle">untouched control cells, per line</text>
+      <text x="111" y="90" class="sS" text-anchor="middle" fill="var(--dimmer)">from 46 non-targeting guides</text>
+      <path d="M44 104 H178" stroke="var(--line)" stroke-dasharray="3 3"/>
+      <text x="111" y="132" class="sN" text-anchor="middle" fill="var(--a1)">300</text>
+      <text x="111" y="150" class="sS" text-anchor="middle">genes to knock down</text>
+      <text x="111" y="172" class="sS" text-anchor="middle" fill="var(--a2)" font-weight="650">and nothing else</text>
+
+      <path d="M222 106 H252" stroke="var(--dimmer)" stroke-width="1.5"/>
+      <text x="237" y="98" class="sL" text-anchor="middle">→</text>
+
+      <rect x="258" y="26" width="192" height="160" rx="8" fill="var(--bg3)" stroke="var(--a2)" stroke-width="1.5"/>
+      <text x="354" y="18" class="sL" text-anchor="middle" fill="var(--a2)">you predict</text>
+      <text x="354" y="62" class="sN" text-anchor="middle" fill="var(--a2)">400</text>
+      <text x="354" y="80" class="sS" text-anchor="middle">cells' expression profiles</text>
+      <text x="354" y="94" class="sS" text-anchor="middle">for every one of the 300</text>
+      <path d="M290 110 H418" stroke="var(--line)" stroke-dasharray="3 3"/>
+      <text x="354" y="134" class="sT" text-anchor="middle" font-weight="650">= 120,000 predicted cells</text>
+      <text x="354" y="156" class="sS" text-anchor="middle">scored on PDS, DES, REACH,</text>
+      <text x="354" y="170" class="sS" text-anchor="middle">JACCARD and more</text>
+
+      <rect x="462" y="26" width="210" height="160" rx="8" fill="var(--bg3)" stroke="var(--line)"/>
+      <text x="567" y="18" class="sL" text-anchor="middle">held-out lines</text>
+      <text x="567" y="54" class="sT" text-anchor="middle" font-weight="650">AC16</text>
+      <text x="567" y="69" class="sS" text-anchor="middle">cardiomyocyte · 25 genes respond</text>
+      <text x="567" y="98" class="sT" text-anchor="middle" font-weight="650">MOLM13</text>
+      <text x="567" y="113" class="sS" text-anchor="middle">acute myeloid leukemia · 32</text>
+      <text x="567" y="142" class="sT" text-anchor="middle" font-weight="650" fill="var(--a2)">U-87MG</text>
+      <text x="567" y="157" class="sS" text-anchor="middle" fill="var(--a2)">glioblastoma · 102 — the hard one</text>
+      <text x="567" y="176" class="sS" text-anchor="middle" fill="var(--dimmer)">median responding genes per target</text>
+    </svg>
+    <p class="cap"><span class="tag t-read">read</span> — Arc Institute, Virtual Cell Challenge
+    2026 wrap-up, read in full. 5,441+ registrations · 1,469 teams on the validation
+    leaderboard · 26,827 leaderboard submissions · 805 final entries.</p>
+  </figure>
+</section>
+
+<!-- 3 -->
+<section id="s3" data-narr="Now the ruler, because the number only means something against it. Zero on this scale means you did no better than predicting the cell line's average behaviour and ignoring the perturbation entirely. One means you matched a repeat of the real experiment — the same thing done twice in a wet lab. The winner scored zero point four four. So the best model on Earth, this month, covers forty-four percent of the distance between guessing and measuring. That is not nothing. It is also not close to done.">
+  <div class="bnum">beat 3 · the ruler</div>
+  <h2>The ruler, and what 0.44 means</h2>
+  <p class="crux">0 = ignore the perturbation entirely. 1 = match a repeat of the real experiment.</p>
+  <div class="play"><button class="pb">▶ narrate</button><span class="dur">~35s</span></div>
+
+  <figure>
+    <div class="ftitle">infographic 3a · where the field sits on its own scale</div>
+    <svg viewBox="0 0 680 150" role="img" aria-label="Scale from 0 to 1 with the 2026 podium scores marked">
+      <line x1="40" y1="78" x2="648" y2="78" stroke="var(--line)" stroke-width="2"/>
+      <line x1="40" y1="68" x2="40" y2="88" stroke="var(--ink)" stroke-width="2"/>
+      <line x1="648" y1="68" x2="648" y2="88" stroke="var(--ink)" stroke-width="2"/>
+      <text x="40" y="106" class="sT" text-anchor="start" font-weight="650">0.0</text>
+      <text x="40" y="122" class="sS" text-anchor="start">guessing: the cell-line mean,</text>
+      <text x="40" y="134" class="sS" text-anchor="start">perturbation ignored</text>
+      <text x="648" y="106" class="sT" text-anchor="end" font-weight="650">1.0</text>
+      <text x="648" y="122" class="sS" text-anchor="end">measuring: a replicate</text>
+      <text x="648" y="134" class="sS" text-anchor="end">of the real experiment</text>
+
+      <rect x="40" y="58" width="267.5" height="20" fill="var(--a2)" opacity=".2"/>
+      <line x1="238.5" y1="50" x2="238.5" y2="92" stroke="var(--a3)" stroke-width="1.5"/>
+      <text x="238.5" y="42" class="sS" text-anchor="middle" fill="var(--a3)">0.326 · Xaira</text>
+      <line x1="243.6" y1="50" x2="243.6" y2="92" stroke="var(--a3)" stroke-width="1.5"/>
+      <line x1="307.5" y1="44" x2="307.5" y2="98" stroke="var(--a2)" stroke-width="3"/>
+      <text x="307.5" y="34" class="sN" text-anchor="middle" fill="var(--a2)">0.4399</text>
+      <text x="307.5" y="18" class="sL" text-anchor="middle" fill="var(--a2)">the world's best, nov 2026</text>
+      <text x="200" y="70" class="sS" text-anchor="middle" fill="var(--dim)">0.335 · FlowState ↑</text>
+    </svg>
+    <p class="cap"><span class="tag t-read">read</span>. Illumina's BioInsight AI Lab 0.4399 ·
+    FlowState 0.3348 · Xaira's X-team 0.3263. Over half the distance to a real experiment
+    remains unclaimed.</p>
+  </figure>
+</section>
+
+<!-- 4 -->
+<section id="s4" data-narr="Here is the finding that should govern every submission decision, and it has now happened twice. In the inaugural twenty twenty-five challenge, over five thousand participants from a hundred and fourteen countries competed. First place went to BioMap Research, who improved on the scFoundation architecture. But read what Arc wrote in their own wrap-up: the winning approaches combined deep learning with classical statistical features, suggesting pure end-to-end learning is yet to solve this problem. The winning team said it louder — purely AI-based approaches did not consistently outperform statistical baselines. And second place went to a university team who deliberately simplified: move from noisy single cells to pseudobulk, learn the residual rather than the absolute state, and optimise for the highest-weighted metrics. Most tellingly of all, Turbine AI showed that a simple regression on pseudobulk data landed around fifteenth.">
+  <div class="bnum">beat 4 · 2025</div>
+  <h2>Statistics matched the giants</h2>
+  <p class="crux">Arc, in its own wrap-up: pure end-to-end learning is yet to solve this problem.</p>
+  <div class="play"><button class="pb">▶ narrate</button><span class="dur">~55s</span></div>
+
+  <div class="tw"><table>
+  <thead><tr><th>2025</th><th>Team</th><th>What they actually did</th></tr></thead>
+  <tbody>
+  <tr><td><b>1st</b></td><td>BM_xTVC · BioMap Research</td><td><code>xTrimoSCPerturb</code> — improved on the <b>scFoundation</b> architecture to capture gene relationships and separate biological signal from technical noise</td></tr>
+  <tr><td><b>2nd</b></td><td>XLearning Lab · Sichuan University</td><td>Deliberately streamlined: single-cell → <b>pseudobulk</b>, <b>residual learning</b> on the change rather than the state, and explicit optimisation for the highest-weighted metrics</td></tr>
+  <tr><td><b>3rd</b></td><td>Team Outlier</td><td><code>TransPert</code></td></tr>
+  <tr><td><b>Generalist</b></td><td>Altos Labs</td><td><b>Flow matching</b> — simulate the whole <i>distribution</i> of responses rather than the average</td></tr>
+  <tr><td><b>~15th</b></td><td>Turbine AI (demonstration)</td><td><b>A simple regression on pseudobulk.</b> Their argument: strip out redundancy and noise, and the effective dataset is a few hundred samples, not millions of cells</td></tr>
+  </tbody></table></div>
+
+  <div class="flag">
+    <div class="h">Why the Turbine result is the most important row in the table</div>
+    <p>A one-page method reached roughly fifteenth out of a field of over five thousand
+    registrants, against teams running foundation models. That sets the <em>floor</em> for a
+    careful entrant with no compute budget — and it tells you that an entry whose contribution
+    is "a bigger model" is competing in the one dimension the evidence says does not pay.
+    <span class="tag t-inf">inference</span></p>
+  </div>
+  <p class="cap"><span class="tag t-read">read</span> — Arc Institute 2025 wrap-up and posts
+  (7 Dec 2025, NeurIPS); GEN on the Altos Generalist Prize; kiin.bio newsletter for the Turbine
+  result; pebblous.ai for BioMap's own commentary.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5" data-narr="So in twenty twenty-six, Arc raised the difficulty: full zero-shot, no training set at all. And the same answer came back, harder. All three podium pipelines were modular rather than end-to-end. Every one of them worked the same way — estimate the knockdown effect from measured responses in other cell types, adapt it to the new line using that line's own control cells, then generate four hundred cells by modifying those control cells. The winner, Illumina, used a random-effects meta-analysis weighted by context similarity, noise and knockdown efficiency, then singular value decomposition and ridge regression to adapt it. Their team lead said publicly that the real story was not the algorithm but the depth and quality of Illumina's proprietary Billion Cell Atlas. Here is the part that matters for anyone without a sequencing company behind them. Second place, FlowState, was two independent researchers training only on public data, and they won fifty thousand dollars.">
+  <div class="bnum">beat 5 · 2026</div>
+  <h2>Zero-shot, and a data moat</h2>
+  <p class="crux">Reference data beat architecture. But public reference data took second place
+  and $50,000.</p>
+  <div class="play"><button class="pb">▶ narrate</button><span class="dur">~60s</span></div>
+
+  <p><b>All three winners were modular.</b> Arc's own description: each estimated pseudobulk
+  knockdown effects from measured responses in other cell types, adapted them to the new line
+  using its control cells, and generated 400 cells by modifying those control cells. Not one
+  was end-to-end. <span class="tag t-read">read</span></p>
+
+  <figure>
+    <div class="ftitle">infographic 5a · the three podium pipelines, and what they trained on</div>
+    <svg viewBox="0 0 680 254" role="img" aria-label="Comparison of the three winning pipelines and their data sources">
+      <text x="14" y="16" class="sL">rank · team</text>
+      <text x="196" y="16" class="sL">method</text>
+      <text x="470" y="16" class="sL">training data</text>
+      <line x1="14" y1="24" x2="666" y2="24" stroke="var(--line)"/>
+
+      <rect x="14" y="34" width="652" height="66" rx="6" fill="var(--bg3)" stroke="var(--a2)" stroke-width="1.5"/>
+      <text x="26" y="56" class="sT" font-weight="650">1 · BioInsight AI Lab</text>
+      <text x="26" y="72" class="sS">Illumina</text>
+      <text x="26" y="90" class="sN" fill="var(--a2)" font-size="17">0.4399</text>
+      <text x="196" y="52" class="sS">random-effects meta-analysis across datasets,</text>
+      <text x="196" y="66" class="sS">weighted by context similarity, noise, KD efficiency</text>
+      <text x="196" y="80" class="sS">→ SVD + ridge regression to adapt to the new line</text>
+      <text x="196" y="94" class="sS" fill="var(--dimmer)">LLM agents helped optimise the method</text>
+      <text x="470" y="52" class="sT" fill="var(--a2)" font-weight="650">PROPRIETARY</text>
+      <text x="470" y="68" class="sS">Billion Cell Atlas — 500M+ cells,</text>
+      <text x="470" y="82" class="sS">200+ disease lines, 57 lines / 200M</text>
+      <text x="470" y="96" class="sS">perturbed cells used · + 3 public sets</text>
+
+      <rect x="14" y="108" width="652" height="62" rx="6" fill="var(--bg3)" stroke="var(--a1)" stroke-width="2"/>
+      <text x="26" y="130" class="sT" font-weight="650">2 · FlowState</text>
+      <text x="26" y="146" class="sS">two independent researchers</text>
+      <text x="26" y="164" class="sN" fill="var(--a1)" font-size="17">0.3348</text>
+      <text x="196" y="128" class="sS">effect model with three heads — response strength,</text>
+      <text x="196" y="142" class="sS">direction, magnitude</text>
+      <text x="196" y="158" class="sS">+ a cell generator adjusting control-cell counts</text>
+      <text x="470" y="128" class="sT" fill="var(--a1)" font-weight="650">PUBLIC ONLY</text>
+      <text x="470" y="144" class="sS">222 datasets · 128 studies</text>
+      <text x="470" y="158" class="sS">86 cell contexts</text>
+
+      <rect x="14" y="178" width="652" height="62" rx="6" fill="var(--bg3)" stroke="var(--line)"/>
+      <text x="26" y="200" class="sT" font-weight="650">3 · X-team</text>
+      <text x="26" y="216" class="sS">Xaira Therapeutics</text>
+      <text x="26" y="234" class="sN" font-size="17">0.3263</text>
+      <text x="196" y="198" class="sS">X-Cell masked diffusion model — but its raw output was</text>
+      <text x="196" y="212" class="sS">biased, so they did not submit it. Anchored to pooled</text>
+      <text x="196" y="226" class="sS">reference screens; gradient-boosted classifier calibrated it</text>
+      <text x="470" y="198" class="sS">Xaira internal +</text>
+      <text x="470" y="212" class="sS">pooled reference</text>
+      <text x="470" y="226" class="sS">CRISPRi screens</text>
+    </svg>
+    <p class="cap"><span class="tag t-read">read</span>. Note row 3: a frontier generative model
+    whose own team declined to submit its raw output because it was systematically biased, and
+    calibrated it against measured screens instead. That is the field telling you where the
+    value is.</p>
+  </figure>
+
+  <div class="flag">
+    <div class="h">The two facts a high-school entrant should take from this beat</div>
+    <ol class="tight" style="margin-bottom:0">
+      <li><b>You cannot win on data.</b> The winner's edge was a proprietary 500-million-cell
+      atlas, and they said so themselves.</li>
+      <li><b>You do not have to.</b> Two people on public data took second. The ceiling for a
+      careful public-data entry is demonstrably high. <span class="tag t-inf">inference</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="s6" data-narr="And then Arc did something unusual and extremely generous: they published their own autopsy. Five findings, each a number. First, and this is the big one. The top entries predicted nearly the same response to a knockdown in every cell line. Cross-line similarity of predictions ran zero point seven seven to zero point eight nine. For measured responses it is zero point five five. For two samples of the same line it is zero point nine one to zero point nine five. So the predictions are more alike across different cell types than real biology is. The line-specific slope was zero point zero two to zero point one three, against one point zero two for a replicate. Arc's own conclusion: current models recover roughly what a cross-line average would predict. Second, everyone over-calls differentially expressed genes by one to two orders of magnitude. Real responses had twenty-two to forty-four significant genes per target. The winner predicted about five hundred. Others predicted up to four thousand two hundred. Third, glioblastoma, where responses are broadest, is where the entire field scored lowest. Fourth, unseen targets cost accuracy, and it is not simply leaderboard overfitting. Fifth, one metric has quietly collapsed: on Jaccard, only about a third of entries beat the baseline, and the best score on Earth is zero point zero seven.">
+  <div class="bnum">beat 6 · the autopsy</div>
+  <h2>Five numbers, published by the organisers</h2>
+  <p class="crux">"Current models recover roughly what a cross-line average would predict."
+  — Arc Institute, about the winners of its own contest.</p>
+  <div class="play"><button class="pb">▶ narrate</button><span class="dur">~75s</span></div>
+
+  <figure>
+    <div class="ftitle">infographic 6a · finding 1 — predictions are more alike than biology is</div>
+    <svg viewBox="0 0 680 190" role="img" aria-label="Cross-line similarity: predictions 0.77 to 0.89, measured responses 0.55, same-line replicates 0.91 to 0.95">
+      <text x="14" y="18" class="sL">cross-line cosine similarity — how alike is the response in two different cell lines?</text>
+      <line x1="150" y1="34" x2="150" y2="150" stroke="var(--line)"/>
+      <text x="142" y="56" class="sT" text-anchor="end">model predictions</text>
+      <rect x="150" y="42" width="340" height="20" fill="var(--a2)" opacity=".35" stroke="var(--a2)"/>
+      <rect x="150" y="42" width="296" height="20" fill="none"/>
+      <text x="500" y="57" class="sT" fill="var(--a2)" font-weight="650">0.77 – 0.89</text>
+
+      <text x="142" y="96" class="sT" text-anchor="end">measured responses</text>
+      <rect x="150" y="82" width="211" height="20" fill="var(--a1)" opacity=".45" stroke="var(--a1)"/>
+      <text x="371" y="97" class="sT" fill="var(--a1)" font-weight="650">0.55 — the truth</text>
+
+      <text x="142" y="136" class="sT" text-anchor="end">same line, twice</text>
+      <rect x="150" y="122" width="357" height="20" fill="var(--dimmer)" opacity=".3" stroke="var(--dimmer)"/>
+      <text x="517" y="137" class="sT" fill="var(--dim)">0.91 – 0.95 (the ceiling)</text>
+
+      <text x="14" y="176" class="sS">A model whose predictions are MORE similar across cell types than real biology is, has learned the average and not the context.</text>
+    </svg>
+  </figure>
+
+  <figure>
+    <div class="ftitle">infographic 6b · finding 2 — how many genes actually respond?</div>
+    <svg viewBox="0 0 680 182" role="img" aria-label="Measured 22 to 44 significant genes per target versus predictions of 122 to 4200">
+      <text x="14" y="18" class="sL">significant genes called per target · log scale</text>
+      <line x1="40" y1="140" x2="660" y2="140" stroke="var(--line)"/>
+      <text x="60" y="156" class="sS" text-anchor="middle">10</text>
+      <text x="215" y="156" class="sS" text-anchor="middle">100</text>
+      <text x="370" y="156" class="sS" text-anchor="middle">1,000</text>
+      <text x="525" y="156" class="sS" text-anchor="middle">10,000</text>
+
+      <rect x="112" y="36" width="36" height="104" fill="var(--a1)" opacity=".5" stroke="var(--a1)"/>
+      <text x="130" y="30" class="sT" text-anchor="middle" fill="var(--a1)" font-weight="650">22–44</text>
+      <text x="130" y="172" class="sS" text-anchor="middle" fill="var(--a1)">MEASURED</text>
+
+      <rect x="228" y="52" width="16" height="88" fill="var(--a3)" opacity=".5" stroke="var(--a3)"/>
+      <text x="236" y="46" class="sS" text-anchor="middle" fill="var(--a3)">122–136</text>
+      <text x="236" y="172" class="sS" text-anchor="middle">X-team</text>
+
+      <rect x="305" y="68" width="10" height="72" fill="var(--a2)" opacity=".5" stroke="var(--a2)"/>
+      <text x="310" y="62" class="sS" text-anchor="middle" fill="var(--a2)">~500</text>
+      <text x="310" y="172" class="sS" text-anchor="middle">the winner</text>
+
+      <rect x="290" y="88" width="202" height="52" fill="var(--a2)" opacity=".18" stroke="var(--a2)" stroke-dasharray="3 3"/>
+      <text x="391" y="82" class="sS" text-anchor="middle" fill="var(--a2)">340 – 4,200</text>
+      <text x="420" y="172" class="sS" text-anchor="middle">the rest of the top ten</text>
+    </svg>
+    <p class="cap">Over-calling by 10× to 100×. The consequence: on the <b>JACCARD</b> metric —
+    which asks whether you named the <i>right set</i> of genes — only about a third of final
+    entries beat the context-mean baseline, and the best entry on Earth reached <b>0.07</b>.
+    <span class="tag t-read">read</span></p>
+  </figure>
+
+  <div class="grid2">
+    <div class="mini"><div class="n">finding 3</div><div class="t">Broad responses break the field</div>
+    <div class="d">U-87MG glioblastoma: median 102 responding genes, versus 25 and 32 in the other
+    lines. The field's median score there was <b>0.066</b>, against 0.146 and 0.125.</div></div>
+    <div class="mini"><div class="n">finding 4</div><div class="t">Unseen targets cost accuracy</div>
+    <div class="d">Per-target PDS fell by <b>0.025</b> on the 171 targets absent from validation.
+    Arc names hill-climbing as one explanation — but notes a team's number of validation
+    submissions did <i>not</i> predict its loss.</div></div>
+    <div class="mini"><div class="n">finding 5</div><div class="t">Metrics have been failing quietly</div>
+    <div class="d">In 2025 <b>MAE effectively dropped out</b> — almost every model scored worse
+    than the mean baseline. L1-based PDS rewarded prediction <i>scale</i>, so Arc rebuilt it
+    on cosine. The scoreboard itself is still being debugged.</div></div>
+    <div class="mini"><div class="n">finding 6</div><div class="t">Arc's own open-problem list</div>
+    <div class="d">The missing line-specific component · DEG over-calling · broad responses ·
+    generalisation to unseen targets. <b>Four named, published, unsolved problems.</b> VCC 2027
+    returns next summer.</div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s7" data-narr="Now the derivation, and this is where the whole thing becomes actionable. Step one: the architecture is not the bottleneck, because two consecutive years of results say statistics matched the foundation models. Step two: data volume is the moat, and the moat is unavailable, because the winner's edge was a proprietary atlas. Step three: but the moat is not required, because second place was public data only. Step four: therefore the available edge is neither model nor data. It is calibration and context. Step five: and calibration is cheap to study. A line-specific slope of zero point zero two. Gene counts over-called a hundredfold. Jaccard at zero point zero seven. None of those need a GPU cluster to characterise. Step six: therefore the best submission a careful student can make is not a better predictor. It is a measurement of what is predictable, and a correction that makes any model's output decision-grade.">
+  <div class="bnum">beat 7 · the derivation</div>
+  <h2>What follows, step by step</h2>
+  <p class="crux">The available edge is neither the model nor the data. It is calibration and
+  context — and calibration is cheap to study.</p>
+  <div class="play"><button class="pb">▶ narrate</button><span class="dur">~65s</span></div>
+
+  <figure>
+    <div class="ftitle">infographic 7a · the argument as a ladder</div>
+    <svg viewBox="0 0 680 290" role="img" aria-label="Six-step derivation from the evidence to the recommended direction">
+      <g>
+      <rect x="14" y="10" width="652" height="38" rx="6" fill="var(--bg3)" stroke="var(--line)"/>
+      <text x="30" y="27" class="sL">step 1</text>
+      <text x="92" y="28" class="sT">The architecture is not the bottleneck</text>
+      <text x="92" y="42" class="sS">— two consecutive years: statistics matched the foundation models</text>
+
+      <rect x="14" y="54" width="652" height="38" rx="6" fill="var(--bg3)" stroke="var(--line)"/>
+      <text x="30" y="71" class="sL">step 2</text>
+      <text x="92" y="72" class="sT">Data volume is the moat</text>
+      <text x="92" y="86" class="sS">— the winner's edge was a proprietary 500M-cell atlas, by their own account</text>
+
+      <rect x="14" y="98" width="652" height="38" rx="6" fill="var(--bg3)" stroke="var(--a1)"/>
+      <text x="30" y="115" class="sL" fill="var(--a1)">step 3</text>
+      <text x="92" y="116" class="sT">But the moat is not required</text>
+      <text x="92" y="130" class="sS">— FlowState: second place, $50,000, public data only</text>
+
+      <rect x="14" y="142" width="652" height="38" rx="6" fill="var(--bg3)" stroke="var(--line)"/>
+      <text x="30" y="159" class="sL">step 4</text>
+      <text x="92" y="160" class="sT">So the available edge is neither model nor data</text>
+      <text x="92" y="174" class="sS">— it is calibration, and context-specificity</text>
+
+      <rect x="14" y="186" width="652" height="38" rx="6" fill="var(--bg3)" stroke="var(--line)"/>
+      <text x="30" y="203" class="sL">step 5</text>
+      <text x="92" y="204" class="sT">And calibration is cheap to study</text>
+      <text x="92" y="218" class="sS">— slope 0.02 · counts over-called 100× · JACCARD 0.07. No cluster needed.</text>
+
+      <rect x="14" y="230" width="652" height="46" rx="6" fill="var(--bg3)" stroke="var(--a2)" stroke-width="2"/>
+      <text x="30" y="250" class="sL" fill="var(--a2)">therefore</text>
+      <text x="92" y="250" class="sT" font-weight="650">Do not build a better predictor.</text>
+      <text x="92" y="266" class="sT">Measure what is predictable, then make the prediction decision-grade.</text>
+      </g>
+    </svg>
+    <p class="cap">Every step above is sourced in beats 4–6. The "therefore" is
+    <span class="tag t-inf">inference</span> — the one claim on this page that is reasoning
+    rather than a reading.</p>
+  </figure>
+
+  <div class="flag">
+    <div class="h">The structural rhyme worth exactly one paragraph, and no more</div>
+    <p>In the earlier vericoding research the finding was that the code generator was never the
+    weak link — the <b>specification</b> was. Here the same shape recurs: the editing tools are
+    strong at r ≈ 0.9, and the <b>consequence model</b> is weak at 0.44. In both cases the
+    bottleneck is not the machine that acts, but the thing that defines what "correct" means.
+    That is a transferable intuition about where to look in any verify-before-trust system. It
+    is <b>not</b> evidence that any existing code applies to biology, and it should not appear
+    in a deck as if it were. <span class="tag t-inf">inference</span>
+    <span class="tag t-none">no repo covers this</span></p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="s8" data-narr="Before the directions, the negative definition. What does AI slop look like in this specific field? Six tells. One: a bigger model as the contribution — the most common move and the most punished. Two: a metric improvement with no biological claim attached. Three: a pipeline diagram where every box is a tool name and no arrow has a reason. Four: invented or unverifiable quantities — market sizes, world-firsts, simulated proofs described as proofs. Five: an LLM doing the scientific judgement. Note the subtlety here, because Arc says LLM agents helped the winner optimise their method, and that is fine. Agents tuning a pipeline whose logic is yours is engineering. Slop is when the model's output is the biological claim. Six: no negative result anywhere. Real work has places where it did not work.">
+  <div class="bnum">beat 8 · the negative definition</div>
+  <h2>What slop looks like here</h2>
+  <p class="crux">Six tells. The inverse of all six is the design brief.</p>
+  <div class="play"><button class="pb">▶ narrate</button><span class="dur">~55s</span></div>
+
+  <div class="tw"><table>
+  <thead><tr><th>#</th><th>The tell</th><th>Why it fails here specifically</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td><b>A bigger model as the contribution</b></td><td>Two consecutive years of VCC results say the architecture is not the bottleneck. This is the single most punished move.</td></tr>
+  <tr><td>2</td><td><b>A metric gain with no biological claim</b></td><td>Arc removed MAE and rebuilt PDS <i>because</i> models were gaming scale. A number that rose without a sentence about what a biologist does differently is not a finding.</td></tr>
+  <tr><td>3</td><td><b>Pipeline boxes that are tool names</b></td><td>"DepMap → UMAP → GPT → blockchain" reads as assembly. Every arrow must be a decision with a reason.</td></tr>
+  <tr><td>4</td><td><b>Invented quantities</b></td><td>TAM figures, "world's first", unsourced statistics, "simulated proofs". One of these in an abstract and a judge discounts everything else.</td></tr>
+  <tr><td>5</td><td><b>An LLM making the scientific judgement</b></td><td>The subtle one. Agents <i>tuning a pipeline whose logic is yours</i> is fine — Arc says LLM agents helped the winner. Slop is when the model's output <i>is</i> the biological claim.</td></tr>
+  <tr><td>6</td><td><b>No negative result anywhere</b></td><td>A submission with nothing that failed has not been stress-tested, and reads that way.</td></tr>
+  </tbody></table></div>
+
+  <p>And the inverse converges on the finding carried from the earlier ISEF analysis: across
+  2024–2026, the computational-biology projects that reached STS top-3 both paired computation
+  on public data with <b>a biological validation or decision layer</b>. "I ran a predictor"
+  does not place. "I ran a predictor, it changes what a biologist would do, and I checked it
+  against an independent biological signal" does. <span class="tag t-past">past chat</span></p>
+</section>
+
+<!-- 9 -->
+<section id="s9" data-narr="So, five directions. The lead recommendation is the context-specificity probe. Arc says the line-specific slope is between zero point zero two and zero point one three. So decompose each measured response into a cross-line average component plus a line-specific residual, and ask the narrower question: how much of that residual is recoverable from the unperturbed cells at all? Baseline expression of the target, pathway activity, DepMap essentiality, copy number. Linear first. The decision layer writes itself — for these targets the average is fine, predict them; for these, context dominates, so you must measure them. That is experiment prioritisation with a dollar value attached. And critically, a negative result here is publishable, because it would be a bound on what the whole zero-shot framing is attempting. The second direction is the calibration layer: predict how many genes actually respond, and recalibrate any model's output to that count. It is model-agnostic, which means it improves other people's entries. Third, why glioblastoma is the hard case, which connects to work already on disk. Fourth, mechanistic decomposition borrowed from OptiPrime — high value, high risk, take it only as an extension. Fifth, benchmark data provenance, where the zero-knowledge work genuinely transfers, but which is not a biology project and must be paired rather than led.">
+  <div class="bnum">beat 9 · the directions</div>
+  <h2>Five directions, ranked</h2>
+  <p class="crux">Lead with the one where a negative answer is still a result.</p>
+  <div class="play"><button class="pb">▶ narrate</button><span class="dur">~85s</span></div>
+
+  <div class="grid2">
+    <div class="mini lead">
+      <div class="n">D2 · lead recommendation</div>
+      <div class="t">Is the line-specific part predictable at all?</div>
+      <div class="d">Decompose each measured response into a cross-line average plus a
+      line-specific residual, then test how much of the residual is recoverable from the
+      unperturbed state — baseline expression, pathway activity, DepMap essentiality, copy
+      number. Linear first.<br><br>
+      <b>Attacks:</b> slope 0.02–0.13, Arc's own first open problem.<br>
+      <b>Decision layer:</b> which targets must be measured rather than predicted.<br>
+      <b>If the answer is no:</b> that is a bound on the zero-shot framing, and it belongs at a
+      failure-modes workshop. <b>Publishable either way.</b></div>
+    </div>
+    <div class="mini">
+      <div class="n">D1 · strong second</div>
+      <div class="t">The calibration layer</div>
+      <div class="d">Predict how many genes actually respond from the control cells alone, and
+      recalibrate any model's output to that count. Plot the JACCARD-versus-PDS trade-off.<br><br>
+      <b>Attacks:</b> 10–100× DEG over-calling; JACCARD stuck at 0.07.<br>
+      <b>Why it travels:</b> it is model-agnostic, so it improves other people's entries — the
+      kind of contribution that gets cited.</div>
+    </div>
+    <div class="mini">
+      <div class="n">D3</div>
+      <div class="t">Why glioblastoma is the hard case</div>
+      <div class="d">The field scored 0.066 on U-87MG against 0.146 and 0.125 elsewhere. Separate
+      the breadth effect from a residual line effect, then look for the mechanism. Validate
+      against DepMap CRISPR essentiality — a different assay.<br><br>
+      <b>Edge:</b> continuity with GBM work already on disk. <b>Risk:</b> the answer may be
+      "it's just breadth".</div>
+    </div>
+    <div class="mini">
+      <div class="n">D4 · extension only</div>
+      <div class="t">Mechanistic decomposition</div>
+      <div class="d">OptiPrime won by splitting prime editing into <i>named</i> mechanistic
+      steps and integrating them. Nobody has applied that to the consequence layer. Predict
+      knockdown efficiency, pathway propagation and buffering separately, then compose and
+      ablate.<br><br>
+      <b>Highest judge-legibility, highest risk.</b> Do not lead with it on a three-month clock.</div>
+    </div>
+    <div class="mini">
+      <div class="n">D5 · pair, never lead</div>
+      <div class="t">Benchmark data provenance</div>
+      <div class="d">The winner's edge was private data and the organisers cannot verify what
+      anyone trained on. A verifiable provenance attestation is a real problem, and it is where
+      the ZK Hack 2024 work genuinely transfers.<br><br>
+      <b>But it is not a biology project.</b> In a computational-biology category it is judged
+      against biology and loses. And any proof must be real — "simulated proof" is a
+      disqualifier in a judged science context.</div>
+    </div>
+    <div class="mini">
+      <div class="n">the combination</div>
+      <div class="t">D2 as the spine, D1 as the second half</div>
+      <div class="d">Together they are one coherent project: <i>decompose the response, show
+      what part is knowable, then calibrate the prediction into a decision.</i> One title, one
+      negative-result escape hatch, and three submission paths off the same codebase — a state
+      fair, a failure-modes workshop paper, and a VCC 2027 entry.
+      <span class="tag t-inf">inference</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="s10" data-narr="Finally, the gate. Before a month of work goes into any idea, four pass-fail tests. One: a named weak link — the specific published failure it attacks, in one sentence. If the answer is improve accuracy on X, it fails. Two: a decision layer — a sentence of the form, after this, a biologist would do something differently. Three: an independent check against a signal from a different assay than the one used to fit. Four: reachable data, named, with an accession. Any failure stops the idea. Then ten items scored nought to three, thirty maximum. Twenty-four or above, build it and take a design to a mentor. Eighteen to twenty-three, take it to a mentor as a question, naming the two lowest-scoring items. Below twelve, kill it and write one line on why so it does not come back.">
+  <div class="bnum">beat 10 · the gate</div>
+  <h2>The gate before the work</h2>
+  <p class="crux">Four pass-fail gates. Then ten items, nought to three. Five minutes, total.</p>
+  <div class="play"><button class="pb">▶ narrate</button><span class="dur">~55s</span></div>
+
+  <div class="tw"><table>
+  <thead><tr><th>Gate</th><th>Passes if</th><th>Fails if</th></tr></thead>
+  <tbody>
+  <tr><td><b>G1 · named weak link</b></td><td>One sentence names the specific published failure or open problem it attacks</td><td>The answer is "improve accuracy on X" or "apply method Y to problem Z". A method looking for a problem.</td></tr>
+  <tr><td><b>G2 · decision layer</b></td><td>"After this, a biologist would do ___ differently."</td><td>The output is a score, a ranking with no consequence, or a visualisation.</td></tr>
+  <tr><td><b>G3 · independent check</b></td><td>At least one claim verified against a <i>different</i> assay or dataset than the one used to fit</td><td>The only validation is a held-out split of the same data.</td></tr>
+  <tr><td><b>G4 · reachable data</b></td><td>Every dataset named with an accession or URL, free or already authorised</td><td>Any "we would obtain…", any unnamed set, any controlled-access set with no application in flight.</td></tr>
+  </tbody></table></div>
+
+  <p>Then score ten items 0–3: falsifiability, novelty against the real field, mechanism,
+  negative-result value, compute fit, data in hand, skill fit, category fit, judge legibility,
+  continuity. <b>24–30</b> build it. <b>18–23</b> take it to a mentor as a question, naming the
+  two lowest items. <b>12–17</b> reshape. <b>Under 12</b> kill it and write one line on why.</p>
+
+  <p>The lead direction above scores <b>27</b>, with its lowest marks on mechanism and on data
+  not yet downloaded — which tells you exactly what the first mentor conversation should be
+  about, and exactly what the first afternoon of work should be.</p>
+</section>
+
+<!-- 11 -->
+<section id="s11" data-narr="And the honesty ledger, because a page like this is only worth what its gaps admit. The Cell paper for the twenty twenty-six challenge was not read — the publisher returned a client error, and the gap is left open rather than filled from memory. The STATE paper was read at abstract level only. The Delta Gap preprint: title and reference list only. Illumina's method manuscript does not exist yet; it is due in early twenty twenty-seven. No conference proceedings were swept. And the Regeneron ISEF folder on another machine is outside the filesystem scope available here, so every claim sourced to it is tagged past chat and none is tagged read.">
+  <div class="bnum">beat 11 · the ledger</div>
+  <h2>What I did not read</h2>
+  <p class="crux">A page like this is worth what its gaps admit.</p>
+  <div class="play"><button class="pb">▶ narrate</button><span class="dur">~45s</span></div>
+
+  <ul>
+    <li><b><i>Cell</i> S0092-8674(26)00931-1</b>, the VCC 2026 paper — <b>NOT READ.</b> The
+    publisher returned a client error across sessions. Only the Arc wrap-up page was read in
+    full. Gap left open, not filled.</li>
+    <li><b>STATE</b> — abstract and Arc's own summary only. Worth noting what the abstract
+    concedes: on one dataset the best-performing baseline with performance comparable to STATE
+    was <i>the context mean</i>.</li>
+    <li><b>"The Delta Gap"</b>, arXiv 2611.10658 — title and reference list only. The title is
+    itself the field's self-correction and the paper deserves a real read.</li>
+    <li><b>Illumina's CellularAI manuscript</b> — does not exist publicly yet; due early 2027.
+    Method detail here is limited to Arc's description of it.</li>
+    <li><b>No conference proceedings sweep</b> — ASGCT, AGBT and the NeurIPS main track were
+    not searched.</li>
+    <li><b>The Regeneron ISEF/STS folder</b> is outside the filesystem scope reachable from this
+    machine. Every claim sourced to it is tagged <span class="tag t-past">past chat</span> and
+    none is tagged <span class="tag t-read">read</span>.</li>
+    <li><b>No LinkedIn message history was read</b> — only the one thread that was pasted in.</li>
+  </ul>
+
+  <div class="flag">
+    <div class="h">Corrections carried forward, which must survive into any later version</div>
+    <ul class="tight" style="margin-bottom:0">
+      <li><b>Pythia is 12 Aug 2025, not 2026.</b> The source video is a year old.</li>
+      <li>The a16z × OpenAI video is not about gene editing at all.</li>
+      <li>The genuinely-2026 anchor paper is <b>OptiPrime</b>, <i>Nature Biotechnology</i>,
+      12 Aug 2026.</li>
+      <li><b>No existing repo covers genome editing or cell modelling.</b> The only adjacency is
+      a pattern, labelled as inference, and it is not an asset.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p><b>Tarun-comp-1 · V1.</b> Built 26 Nov 2026 alongside the local folder
+  <code>TARUN\Tarun-comp-1\</code>, which holds the full inventory, the contact record and the
+  outreach drafts. Contact details are deliberately absent from this page.</p>
+  <p>Primary source read in full: Arc Institute, <i>Virtual Cell Challenge 2026: Winners and
+  Wrap-Up</i>, 19 Nov 2026. Supporting reads: Arc's 2025 wrap-up and posts, the <i>Cell</i>
+  challenge commentary, Arc's STATE release and preprint abstract, Illumina's press release and
+  trade coverage, TIME, the aicell.io and kiin.bio newsletters, pebblous.ai, GEN, the CellFlow
+  and STATE method descriptions in arXiv 2602.04901 and 2511.02986, and the ICBINB-BIO and GEM
+  workshop pages. Full list with per-claim status in <code>LANDSCAPE-2024-2026.md</code> §5–6.</p>
+  <p style="color:var(--dimmer);font-size:12.5px">Narration uses the browser's own speech
+  voices. The cloned American-accent voice C is offered in the menu but its clips do not exist
+  for <i>this</i> narration text yet — a generation pass is needed, and a voice is never
+  presented as someone's own unless it is.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  document.querySelectorAll('[data-th]').forEach(function(b){
+    b.onclick=function(){
+      root.setAttribute('data-theme',b.dataset.th);
+      document.querySelectorAll('[data-th]').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+    };
+  });
+
+  var synth=window.speechSynthesis, sel=document.getElementById('voice'), voices=[];
+  function load(){
+    if(!synth) return;
+    voices=synth.getVoices()||[];
+    sel.innerHTML='';
+    var og=document.createElement('optgroup'); og.label='browser voices';
+    voices.forEach(function(v,i){
+      var o=document.createElement('option');
+      o.value=i; o.textContent=v.name.replace(/\s*\(.*?\)\s*/g,'')+' · '+v.lang;
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+    var og2=document.createElement('optgroup'); og2.label='cloned voices';
+    var o2=document.createElement('option');
+    o2.value='c'; o2.disabled=true;
+    o2.textContent='Voice C · Sathya, American — clips not generated for this text';
+    og2.appendChild(o2); sel.appendChild(og2);
+    var pref=voices.findIndex(function(v){return /en-US/i.test(v.lang)});
+    if(pref>-1) sel.value=pref;
+  }
+  if(synth){ load(); synth.onvoiceschanged=load; }
+  else { sel.innerHTML='<option>speech unsupported</option>'; }
+
+  var queue=[], qi=0;
+  function speak(text,sec,done){
+    if(!synth) return;
+    var u=new SpeechSynthesisUtterance(text);
+    var v=voices[parseInt(sel.value,10)];
+    if(v) u.voice=v;
+    u.rate=.98;
+    if(sec) sec.classList.add('speaking');
+    u.onend=function(){ if(sec) sec.classList.remove('speaking'); done&&done(); };
+    u.onerror=function(){ if(sec) sec.classList.remove('speaking'); done&&done(); };
+    synth.speak(u);
+  }
+  function stopAll(){
+    if(synth) synth.cancel();
+    queue=[]; qi=0;
+    document.querySelectorAll('.speaking').forEach(function(s){s.classList.remove('speaking')});
+    document.getElementById('playAll').classList.remove('on');
+  }
+  function run(){
+    if(qi>=queue.length){ document.getElementById('playAll').classList.remove('on'); return; }
+    var it=queue[qi++];
+    it.el.scrollIntoView({behavior:'smooth',block:'start'});
+    speak(it.t,it.el,run);
+  }
+  document.querySelectorAll('.pb').forEach(function(b){
+    b.onclick=function(){
+      var s=b.closest('section'), t=s.getAttribute('data-narr');
+      if(!t) return; stopAll(); speak(t,s,null);
+    };
+  });
+  document.getElementById('playAll').onclick=function(){
+    stopAll(); this.classList.add('on');
+    document.querySelectorAll('section[data-narr]').forEach(function(s){
+      queue.push({el:s,t:s.getAttribute('data-narr')});
+    });
+    qi=0; run();
+  };
+  document.getElementById('stopAll').onclick=stopAll;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+build_xl.py: "/home/claude/data/seq2func/results/" -> _RESULTS (1x)
+build_xl.py: "/home/claude/out/22-CRISPRi-predictions-explained-V1.xlsx" -> _a.out (1x)
+ds.py: "/home/claude/data/crispr_comparison/resources/crispr_data/" -> _BENCH (1x)
+h1.py: "/home/claude/data/seq2func/results/" -> _RESULTS (1x)
+h2.py: "/home/claude/data/seq2func/results/" -> _RESULTS (1x)
+h2b.py: "/home/claude/data/seq2func/results/" -> _RESULTS (1x)
+h2c.py: "/home/claude/data/seq2func/results/" -> _RESULTS (1x)
+h2final.py: "/home/claude/data/seq2func/results/" -> _RESULTS (1x)

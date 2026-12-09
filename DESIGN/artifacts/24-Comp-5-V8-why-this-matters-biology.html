@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarun-Comp-5 V8 — Why this matters</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1d23; --ink-2:#424954; --ink-3:#717886;
+  --bg:#fdfcfa; --card:#fff; --rule:#e5e2db;
+  --blue:#2f5fa8; --blue-bg:#eef3fb;
+  --green:#116b43; --green-bg:#ecf7f0;
+  --red:#b31f28; --red-bg:#fdf0f0;
+  --amber:#96590a; --amber-bg:#fdf6e8;
+  --violet:#5b3a9e; --violet-bg:#f2eefb;
+}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.66;
+  overflow-x:hidden;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.wrap{max-width:790px;margin:0 auto;padding:0 20px 110px}
+svg{max-width:100%;height:auto;display:block}
+a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+
+header{padding:40px 0 24px}
+.kicker{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  margin-bottom:12px;font-weight:600}
+h1{font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:clamp(29px,6.4vw,43px);
+  line-height:1.07;margin:0 0 14px;letter-spacing:-.02em}
+.standfirst{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(17px,2.8vw,20px);
+  line-height:1.5;color:var(--ink-2);margin:0}
+
+.tabwrap{position:sticky;top:0;z-index:30;background:rgba(253,252,250,.97);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:12px 0 10px;margin-bottom:6px}
+.tabwrap .in{max-width:790px;margin:0 auto;padding:0 20px}
+.tabgrp{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:7px}
+.tabgrp:last-child{margin-bottom:0}
+.tablbl{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin-right:4px;flex:0 0 auto}
+.tabgrp a{font-size:13px;color:var(--ink-2);text-decoration:none;padding:5px 11px;
+  border-radius:15px;background:#f1efe9;font-weight:500;border:1px solid transparent}
+.tabgrp a:hover{background:#e4e1d8}
+.tabgrp a[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabgrp.av a[aria-current="true"]{background:var(--violet);border-color:var(--violet)}
+
+.panel{display:none;padding-top:30px}
+.panel.on{display:block}
+
+h2{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(24px,4.4vw,33px);line-height:1.14;
+  margin:0 0 10px;letter-spacing:-.015em;font-weight:700}
+h3{font-family:'Source Serif 4',Georgia,serif;font-size:21px;font-weight:700;margin:34px 0 10px;line-height:1.3}
+.sect{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--blue);margin:36px 0 8px}
+p{margin:0 0 16px}
+hr{border:none;border-top:1px solid var(--rule);margin:38px 0}
+.lede{font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.5;color:var(--ink-2)}
+
+.box{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;margin:20px 0}
+.box.blue{background:var(--blue-bg);border-color:#cfdcf1}
+.box.green{background:var(--green-bg);border-color:#c6e3d1}
+.box.red{background:var(--red-bg);border-color:#f2cdcd}
+.box.amber{background:var(--amber-bg);border-color:#efdfbb}
+.box.violet{background:var(--violet-bg);border-color:#d8cdf0}
+.box.dark{background:#1a1d23;border-color:#1a1d23;color:#f6f5f2}
+.box.dark .bh{color:#9ec1ff}
+.box.dark p{color:#e7e6e2}
+.box .bh{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:9px}
+.box.blue .bh{color:var(--blue)} .box.green .bh{color:var(--green)}
+.box.red .bh{color:var(--red)} .box.amber .bh{color:var(--amber)}
+.box.violet .bh{color:var(--violet)}
+.box p:last-child{margin-bottom:0}
+.big{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(19px,3.2vw,23px);line-height:1.4;margin:0}
+
+/* jargon key */
+.jk{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.02em;
+  background:#eceae3;color:var(--ink-3);border-radius:5px;padding:1px 6px;margin-left:5px;
+  white-space:nowrap;vertical-align:1px}
+
+/* source tags */
+.st{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:4px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.st.lit{background:var(--blue-bg);color:var(--blue)}
+.st.v7{background:#eceae3;color:var(--ink-3)}
+.st.mine{background:var(--amber-bg);color:var(--amber)}
+
+ol.fp{counter-reset:f;list-style:none;padding:0;margin:14px 0 0}
+ol.fp li{counter-increment:f;position:relative;padding:0 0 18px 42px}
+ol.fp li::before{content:counter(f);position:absolute;left:0;top:1px;width:27px;height:27px;
+  border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+ol.fp li:last-child{padding-bottom:0}
+ol.asm{counter-reset:a;list-style:none;padding:0;margin:14px 0 0}
+ol.asm li{counter-increment:a;position:relative;padding:0 0 16px 42px}
+ol.asm li::before{content:counter(a);position:absolute;left:0;top:1px;width:27px;height:27px;
+  border-radius:7px;background:var(--green);color:#fff;font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+ol.asm li:last-child{padding-bottom:0}
+ul.ins{list-style:none;padding:0;margin:14px 0 0}
+ul.ins li{position:relative;padding:0 0 14px 24px}
+ul.ins li::before{content:"";position:absolute;left:4px;top:10px;width:7px;height:7px;
+  border-radius:50%;background:var(--amber)}
+ul.ins li:last-child{padding-bottom:0}
+ul.plain{padding-left:22px;margin:0 0 16px} ul.plain li{margin:8px 0}
+
+.facts{margin:16px 0;border:1px solid var(--rule);border-radius:11px;overflow:hidden;background:var(--card)}
+.fr{padding:15px 18px;border-bottom:1px solid #f0eee8}
+.fr:last-child{border-bottom:none}
+.fr .fl{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:5px}
+.fr p{font-size:15.5px;margin:0 0 9px;line-height:1.57}
+.fr p:last-child{margin-bottom:0}
+.fr.ok{background:var(--green-bg)} .fr.ok .fl{color:var(--green)}
+.fr.no{background:var(--red-bg)} .fr.no .fl{color:var(--red)}
+.fr.hi{background:var(--violet-bg)} .fr.hi .fl{color:var(--violet)}
+
+figure{margin:26px 0}
+.fw{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px 14px}
+figcaption{font-size:14px;color:var(--ink-3);margin-top:11px;line-height:1.55}
+
+.idx{display:grid;gap:10px;margin:18px 0}
+.idxc{display:block;background:var(--card);border:1px solid var(--rule);border-radius:11px;
+  padding:16px 18px;text-decoration:none;color:inherit}
+.idxc:hover{border-color:var(--blue);background:var(--blue-bg)}
+.idxc .in1{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
+.idxc .in2{font-family:'Source Serif 4',Georgia,serif;font-size:18px;font-weight:700;margin:4px 0 5px;line-height:1.3}
+.idxc .in3{font-size:15px;color:var(--ink-2);line-height:1.5}
+
+/* avenue cards */
+.av{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;margin:18px 0}
+.av .avh{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:4px}
+.av .avn{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--violet)}
+.av h3{margin:2px 0 10px;font-size:21px}
+.av .q{font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.42;
+  color:var(--ink);margin:0 0 14px;padding-left:14px;border-left:3px solid var(--violet)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.chip{font-size:11.5px;font-weight:600;border-radius:12px;padding:3px 10px;background:#f1efe9;color:var(--ink-2)}
+.chip.go{background:var(--green-bg);color:var(--green)}
+.chip.warn{background:var(--amber-bg);color:var(--amber)}
+.chip.hard{background:var(--red-bg);color:var(--red)}
+.rowlbl{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.kv{margin:12px 0 0}
+.kv p{font-size:15.5px;margin:0 0 9px;line-height:1.57}
+.kv p:last-child{margin-bottom:0}
+
+.bars{margin:18px 0;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(86px,150px) 1fr minmax(52px,auto);gap:9px;align-items:center}
+.bar .bn{font-size:13px;color:var(--ink-2)} .bar .bv{font-size:13px;text-align:right}
+.bar .bt{background:#eceae3;border-radius:4px;height:14px;overflow:hidden}
+.bar .bf{height:100%;background:var(--blue);border-radius:4px}
+.bar .bf.hi{background:var(--green)} .bar .bf.lo{background:var(--amber)}
+@media(max-width:520px){.bar{grid-template-columns:1fr auto}.bar .bt{grid-column:1/-1;order:3}}
+
+footer{margin-top:60px;padding-top:22px;border-top:2px solid var(--ink);font-size:14px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="kicker">Tarun-Comp-5 · V8 · 29 Nov 2026</div>
+  <h1>Why you would be doing this</h1>
+  <p class="standfirst">V7 told you what to build and whether anyone had built it. It never told you
+  <i>why the question is a real biological question</i>. This does. Built from first principles, at the
+  level of someone who has done AP Biology — no jargon left undefined, but nothing dumbed down either.
+  Then: the <a href="#avenues" data-p="avenues">twelve avenues</a> in biology where this exact skill set
+  contributes, and the <a href="#benefit" data-p="benefit">tangible benefit</a>, bounded honestly.</p>
+</header>
+</div>
+
+<div class="tabwrap"><div class="in">
+  <div class="tabgrp">
+    <span class="tablbl">The why</span>
+    <a href="#start" data-p="start">The one question</a>
+    <a href="#machine" data-p="machine">How the machine works</a>
+    <a href="#number" data-p="number">Why the number matters</a>
+    <a href="#gap" data-p="gap">Where the gap is</a>
+  </div>
+  <div class="tabgrp av">
+    <span class="tablbl">The where</span>
+    <a href="#avenues" data-p="avenues">All 12 avenues</a>
+    <a href="#moves" data-p="moves">The 5 moves</a>
+  </div>
+  <div class="tabgrp">
+    <span class="tablbl">The whether</span>
+    <a href="#benefit" data-p="benefit">Tangible benefit</a>
+    <a href="#decide" data-p="decide">Decide</a>
+    <a href="#refs" data-p="refs">References</a>
+  </div>
+</div></div>
+
+<div class="wrap">
+
+<!-- ===== START ===== -->
+<div class="panel" id="start">
+  <h2>The one question</h2>
+
+  <p class="lede">Strip away the models, the benchmarks, the competitions. Underneath all six projects
+  in V7 there is a single question about living things, and it is not a small one.</p>
+
+  <div class="box dark">
+    <div class="bh">Here it is</div>
+    <p class="big" style="color:#fff">A cell decides <i>how much</i> of each protein to make. That
+    decision is written in DNA, in stretches that are not genes. We can now read every letter of that
+    DNA — and we still cannot read the amount.</p>
+  </div>
+
+  <p>That is the whole thing. Everything below is an unpacking of that sentence, and the reason your
+  project is pointed at something real rather than at a leaderboard.</p>
+
+  <div class="sect">The same question, said three ways</div>
+
+  <div class="facts">
+    <div class="fr"><div class="fl">The schoolbook version</div>
+      <p>Genes are recipes for proteins. Other stretches of DNA — not genes themselves — act as the
+      controls that decide when and how strongly each recipe gets used.<span class="jk">real name:
+      enhancers</span> We have the full sequence of all of it. For a lot of these controls we can now
+      guess, reasonably well, <b>which gene each one is talking to</b>. What we cannot do is say
+      <b>how loudly it is talking</b>.</p></div>
+    <div class="fr"><div class="fl">The counting version</div>
+      <p>Roughly 20,000 human genes. Against them, ENCODE's catalogue of candidate control elements
+      was just expanded from about 0.9 million to <b>2.37 million</b>. Around <b>90%</b> of the DNA
+      differences that statistical studies link to disease sit outside genes — in exactly this control
+      DNA. And when someone actually goes into a cell and switches candidate controls off one at a
+      time, only a few per cent of them do anything measurable.</p></div>
+    <div class="fr"><div class="fl">The physics version</div>
+      <p>A cell's protein level is not a state, it is a <b>rate</b> — molecules made per unit time,
+      balanced against molecules destroyed. Rates are continuous. So every honest biological question
+      about gene control is a <i>how much</i> question. Our best tools answer <i>whether</i>
+      questions. That mismatch is the gap, and it is the gap your project sits in.</p></div>
+  </div>
+
+  <div class="sect">Why "how much" is specifically the hard half</div>
+
+  <p>This is the part worth being precise about, because it is the argument that makes your project
+  defensible rather than arbitrary.</p>
+
+  <ol class="fp">
+    <li><b>Two questions look like one.</b> <i>Does this control element affect that gene?</i> and
+    <i>by how much?</i> Humans hear those as the same question with more detail. Machines do not —
+    they are two different mathematical problems. The first is sorting things into two bins. The
+    second is producing a number on a continuous scale.</li>
+    <li><b>Sorting into bins is a problem the field has made real progress on.</b> There are now
+    several good tools for guessing which element controls which gene, and they are benchmarked
+    against each other regularly.</li>
+    <li><b>Producing the number is close to unsolved once the element is far from its gene.</b> Every
+    model tested underestimates the real measured effect, and underestimates worse the further out you
+    go. <span class="st v7">from V7</span> The newest model recovers about 90% of the real effect
+    within 100,000 letters of DNA and under half beyond that.</li>
+    <li><b>And the number is the one biology actually needs.</b> Which is the argument of the
+    <a href="#number" data-p="number">next-but-one tab</a>, and the reason this is not a technicality.</li>
+  </ol>
+
+  <div class="box green">
+    <div class="bh">The honest shape of your contribution</div>
+    <p>You are not solving the question in the dark box above. Nobody is, this decade. You are doing
+    something much more specific and much more finishable: <b>measuring exactly how wrong the current
+    numbers are, and building the correction that makes them less wrong.</b> That is a tile in a very
+    large floor. Tiles are how floors get built, and a tile that fits is worth more than a sketch of
+    the whole room.</p>
+  </div>
+
+  <div class="sect">And it is named as a grand challenge, not just by me</div>
+  <p>Worth knowing, because it changes how you talk about the project. Two independent framings from
+  people with no stake in your science fair:</p>
+  <ul class="ins">
+    <li>The 2026 Google DeepMind Fellowship in Genomics and AI, run with the Wellcome Sanger
+    Institute, lists six "grand challenges". One of them is <b>"AI for solving the gene regulatory
+    code across life."</b> <span class="st lit">literature</span></li>
+    <li>Back in 2020, the authors of one of the first sequence-to-expression models proposed
+    cell-type-specific gene-expression prediction from sequence alone as <b>"a grand challenge for the
+    field"</b>, and noted that most of the variation in RNA levels remains unexplained by
+    sequence-based models. <span class="st lit">literature</span> Six years on, that is still true for
+    the magnitude axis.</li>
+  </ul>
+  <p>So when a judge asks "why does this matter", the answer is not an appeal to your own enthusiasm.
+  It is: <i>this is the stated open problem, and I worked on the part of it that is still open.</i></p>
+
+  <div class="sect">What to read next</div>
+  <div class="idx">
+    <a class="idxc" href="#machine" data-p="machine">
+      <div class="in1">Start here · 14 steps · ~15 minutes</div>
+      <div class="in2">How the machine actually works</div>
+      <div class="in3">From "what is transcription" to the exact physical quantity your model is
+      predicting. This is the part V7 skipped, and it is the part that makes the project make
+      sense.</div>
+    </a>
+    <a class="idxc" href="#avenues" data-p="avenues">
+      <div class="in1">The creative expansion · 12 avenues</div>
+      <div class="in2">Everywhere else this skill goes</div>
+      <div class="in3">Cancer, crops, brain cell targeting, human evolution, designing DNA from
+      scratch. Three of these are less crowded than the one you are on.</div>
+    </a>
+  </div>
+</div>
+
+<!-- ===== MACHINE ===== -->
+<div class="panel" id="machine">
+  <h2>How the machine actually works</h2>
+  <p class="lede">Fourteen steps. Each one uses only what the step before established. By the end you
+  will be able to state, in one sentence and without hand-waving, the exact physical quantity your
+  project is trying to predict — and why that quantity is hard.</p>
+
+  <div class="box blue">
+    <div class="bh">Reading convention</div>
+    <p>Plain words first, with the real scientific term in a grey tag after it.<span class="jk">like
+    this</span> Learn the tags — you need them to read papers — but the plain words are what you say
+    out loud at a poster.</p>
+  </div>
+
+  <ol class="fp">
+    <li><b>A gene is a recipe, and using it means copying it.</b> A gene is a stretch of DNA spelling
+    out how to build one protein. To use it, the cell makes a working copy in a related
+    molecule<span class="jk">RNA</span> and builds the protein from the copy. The machine that does
+    the copying is an enzyme that crawls along the DNA.<span class="jk">RNA polymerase</span></li>
+
+    <li><b>What matters is the <i>rate</i>, not whether it happened.</b> The amount of a protein in a
+    cell at any moment is a balance: new copies being made versus old copies falling apart. So "this
+    gene is on" is a sloppy phrase. The real quantity is <b>how many copies per minute</b>. Change
+    that rate and you change how much protein there is. This is the first place "how much" enters, and
+    it never leaves.</li>
+
+    <li><b>The copying is not steady — it comes in bursts.</b> If you watch a single gene in a single
+    living cell, you do not see a steady trickle. You see a flurry of copying machines going through,
+    then a long quiet gap, then another flurry.<span class="jk">transcriptional bursting</span> This
+    was shown by imaging RNA as it is made, in live embryos and in cultured cells.
+    <span class="st lit">literature</span></li>
+
+    <li><b>A burst has two independent dials.</b> <i>How often</i> bursts start, and <i>how big</i>
+    each one is.<span class="jk">burst frequency and burst size</span> You can double a gene's output
+    either by bursting twice as often or by making each burst twice as large. Different molecules pull
+    different dials, and that turns out to matter enormously.</li>
+
+    <li><b>And here is the single most important fact for your whole project: control elements mostly
+    turn the frequency dial.</b> Work measuring both copies of a gene separately in single cells found
+    that <b>enhancers predominantly set how often bursts happen, while the DNA right at the gene's
+    start<span class="jk">core promoter</span> sets how big each burst is.</b>
+    <span class="st lit">literature</span> Imaging in fly embryos found the same: strong enhancers
+    produce <i>more</i> bursts of roughly the <i>same</i> size as weak ones. And when researchers
+    forcibly looped a distant enhancer to a gene, output rose specifically by increasing burst
+    frequency.</li>
+
+    <li><b>Which means an enhancer's "effect size" is literally a probability per unit time.</b> Sit
+    with this, because it is the intellectual core of the project. When a paper says "switching this
+    enhancer off dropped the gene by 30%", what physically happened is that <b>bursts started about
+    30% less often</b>. That is not a vague biological impression. It is a rate constant. Rate
+    constants are exactly the sort of thing that can, in principle, be predicted from sequence — which
+    is why the project is not a fool's errand, and why "the model gets the ranking right but the size
+    wrong" is a meaningful failure rather than a meaningless one.</li>
+
+    <li><b>Distance matters, and it matters non-linearly.</b> Researchers built a system in mouse stem
+    cells where they could pick up one enhancer and paste it at hundreds of different distances from
+    the same gene, then count RNA molecules per cell. Within one folding neighbourhood, distance alone
+    gave a <b>ten-fold range of output — roughly 4.5 to 45 RNA copies per cell</b>.
+    <span class="st lit">literature</span> Crucially the relationship is <b>not a straight line</b>:
+    it is S-shaped.<span class="jk">sigmoidal</span> At short range, big changes in how often the two
+    pieces of DNA touch produce only mild changes in output — the system is buffered. Past a point, it
+    falls off a cliff.</li>
+
+    <li><b>The chromosome is folded, and the folds are walls.</b> DNA is not a loose string. It is
+    organised into looped neighbourhoods<span class="jk">TADs — topologically associating
+    domains</span> with boundary posts<span class="jk">CTCF sites</span> at the edges. An enhancer
+    usually only acts on genes inside its own neighbourhood; the same enhancer moved across a boundary
+    largely stops working, even at the same distance in letters.
+    <span class="st lit">literature</span> <b>This is why counting letters is a bad way to predict
+    effect size, and part of why models struggle at long range</b> — the thing that actually governs
+    the effect is three-dimensional proximity, and the model only sees the one-dimensional sequence.</li>
+
+    <li><b>Most genes have several control elements, and they do not simply add up.</b> This is the
+    part that is genuinely unsolved and genuinely beautiful. One study of mammalian cell-fate
+    decisions found <b>about 45% of multi-enhancer genes behaved additively (348 genes) while a
+    substantial minority behaved synergistically (136 genes)</b> — the pair doing more than the sum of
+    its parts. <span class="st lit">literature</span> A much larger screen testing roughly
+    <b>a million pairs of enhancer fragments</b> in flies found the rule <i>depends on the type of
+    element</i>: developmental enhancers combined <b>multiplicatively, with saturation</b>, while
+    housekeeping enhancers combined <b>additively</b>. <span class="st lit">literature</span></li>
+
+    <li><b>So "the effect size of this element" is not a property of the element alone.</b> It depends
+    on what else is present. The sharpest demonstration: in one mouse study, <b>ten out of ten single
+    enhancer deletions produced no visible phenotype</b> — only deleting pairs did anything.
+    <span class="st v7">from V7</span> Each element looked worthless on its own and was not. Any
+    predictor that outputs one number per element is, strictly, answering an incomplete question. Say
+    that yourself before a judge says it.</li>
+
+    <li><b>The cell reads the final total against a cliff, not a ruler.</b> At one well-studied gene
+    involved in a gut-nerve disorder, individual enhancer deletions changed output by
+    <b>19%, 28% and 29%</b> — and the downstream network only broke <b>below 50% of normal</b>.
+    <span class="st v7">from V7</span> Three elements each worth about a quarter matter precisely
+    because together they cross a threshold. <b>Biology does arithmetic on magnitudes and then
+    compares the answer to a cliff edge.</b> That is the calculation effect-size prediction would
+    serve, and it cannot be done with yes/no answers.</li>
+
+    <li><b>Half-doses really are pathogenic, for thousands of genes.</b> This is not a rare curiosity.
+    An analysis of copy-number changes in nearly a million people produced a genome-wide dosage map
+    and identified <b>2,987 genes where having one working copy instead of two causes
+    disease<span class="jk">haploinsufficient</span> and 1,559 where having three instead of two
+    does<span class="jk">triplosensitive</span></b>, including 648 sensitive only to the extra copy.
+    <span class="st lit">literature</span> For those genes, the disease mechanism <i>is</i> the
+    amount.</li>
+
+    <li><b>Direction matters as much as size, and a single number loses it.</b> The cleanest proof is
+    a limb-development enhancer where researchers tuned the strength of one binding site in living
+    mice: an intermediate strength produced <b>extra digits</b>; a higher strength produced a
+    <b>missing shin bone in about 95% of animals carrying two copies</b>; and <b>destroying the site
+    entirely produced no phenotype at all</b>. <span class="st v7">from V7</span> Same element, same
+    animal — the magnitude <i>and the direction</i> set the disease. A scalar "effect size" predictor
+    describes the loss-of-function axis and is simply the wrong object for gain-of-function.</li>
+
+    <li><b>And none of it means anything without specifying the cell.</b> An enhancer is only a switch
+    where the proteins that bind it are present. Humans have about <b>1,639 of these DNA-binding
+    control proteins</b><span class="jk">transcription factors</span>, and which combination is
+    present is essentially what makes a liver cell a liver cell.
+    <span class="st lit">literature</span> So the quantity is always conditional on cell state — and
+    the flagship measurements your project trains on come from <i>one</i> immortalised blood cancer
+    cell line.</li>
+  </ol>
+
+  <figure>
+    <div class="fw">
+      <svg viewBox="0 0 680 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: an enhancer increases how often bursts of transcription occur, rather than how large each burst is">
+        <text x="8" y="18" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#717886">WHAT AN ENHANCER PHYSICALLY DOES</text>
+
+        <text x="8" y="52" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1a1d23">Weak enhancer — bursts rarely</text>
+        <line x1="8" y1="118" x2="672" y2="118" stroke="#e5e2db"/>
+        <g fill="#96590a">
+          <rect x="30" y="76" width="26" height="42" rx="3"/>
+          <rect x="196" y="78" width="26" height="40" rx="3"/>
+          <rect x="430" y="75" width="26" height="43" rx="3"/>
+        </g>
+        <text x="8" y="136" font-family="Inter,sans-serif" font-size="11.5" fill="#717886">time →</text>
+        <text x="596" y="136" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#96590a">3 bursts</text>
+
+        <text x="8" y="182" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1a1d23">Strong enhancer — bursts often, and each burst is about the SAME size</text>
+        <line x1="8" y1="248" x2="672" y2="248" stroke="#e5e2db"/>
+        <g fill="#116b43">
+          <rect x="30" y="206" width="26" height="42" rx="3"/>
+          <rect x="94" y="208" width="26" height="40" rx="3"/>
+          <rect x="158" y="205" width="26" height="43" rx="3"/>
+          <rect x="246" y="207" width="26" height="41" rx="3"/>
+          <rect x="320" y="206" width="26" height="42" rx="3"/>
+          <rect x="396" y="208" width="26" height="40" rx="3"/>
+          <rect x="470" y="205" width="26" height="43" rx="3"/>
+          <rect x="544" y="207" width="26" height="41" rx="3"/>
+          <rect x="608" y="206" width="26" height="42" rx="3"/>
+        </g>
+        <text x="8" y="266" font-family="Inter,sans-serif" font-size="11.5" fill="#717886">time →</text>
+        <text x="588" y="266" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#116b43">9 bursts</text>
+
+        <rect x="8" y="292" width="664" height="80" rx="9" fill="#eef3fb" stroke="#cfdcf1"/>
+        <text x="26" y="318" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#2f5fa8">So when a paper says "this enhancer is worth 30% of the gene's output"...</text>
+        <text x="26" y="342" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">...what physically happened is that <tspan font-weight="700">bursts started about 30% less often</tspan>. The</text>
+        <text x="26" y="362" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">"effect size" is a <tspan font-weight="700">probability per unit time</tspan> — a rate constant, not a vibe.</text>
+      </svg>
+    </div>
+    <figcaption>Steps 3 to 6 in one picture. The bars are bursts of copying; height is burst size,
+    spacing is burst frequency. <b>This is the picture that makes "how much" a physical question with a
+    real answer</b> — and it belongs on your poster, because almost nobody explains the quantity they
+    are predicting.</figcaption>
+  </figure>
+
+  <div class="box dark">
+    <div class="bh">Step 14 of 14 — state the target variable exactly</div>
+    <p class="big" style="color:#fff">For this control element, in this cell state, given everything
+    else switched on around it: by what factor does removing it change how often the target gene
+    bursts?</p>
+    <p style="margin-top:14px">That sentence is your project. Every clause in it is load-bearing.
+    <b>"This cell state"</b> is why one cell line is a limitation. <b>"Everything else around it"</b>
+    is why redundancy and enhancer arithmetic are open problems. <b>"By what factor"</b> is the part
+    the models get wrong. And <b>"how often it bursts"</b> is why the quantity is physically real
+    rather than a benchmark artefact.</p>
+  </div>
+
+  <div class="sect">Why there are only a few thousand measurements of it in the world</div>
+  <p>To get one honest value you have to go into living cells, silence one specific stretch of
+  non-coding DNA, and measure what happened to a gene possibly hundreds of thousands of letters
+  away.<span class="jk">CRISPRi</span> Modern versions do thousands of these at once by reading
+  individual cells, but it is still slow, expensive, and only works in cells you can grow in a dish.
+  Against 2.37 million candidate elements, a few thousand measurements is a rounding error. <b>That
+  asymmetry — millions of candidates, thousands of measurements — is the entire reason anyone wants a
+  model that can predict the number.</b></p>
+
+  <figure>
+    <div class="fw">
+      <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: distance decay of enhancer action and the wall formed by a folding domain boundary">
+        <text x="8" y="18" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#717886">WHY COUNTING LETTERS IS A BAD PREDICTOR</text>
+        <line x1="40" y1="230" x2="650" y2="230" stroke="#424954" stroke-width="1.5"/>
+        <text x="40" y="252" font-family="Inter,sans-serif" font-size="11.5" fill="#717886">gene start</text>
+        <text x="520" y="252" font-family="Inter,sans-serif" font-size="11.5" fill="#717886">far away →</text>
+        <circle cx="40" cy="230" r="7" fill="#2f5fa8"/>
+        <path d="M40,60 C120,62 180,86 240,128 C300,170 360,200 440,214" fill="none" stroke="#116b43" stroke-width="2.5"/>
+        <text x="56" y="54" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#116b43">buffered: output barely falls</text>
+        <text x="250" y="124" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#96590a">then it falls off a cliff</text>
+        <line x1="470" y1="40" x2="470" y2="230" stroke="#b31f28" stroke-width="2.5" stroke-dasharray="7 4"/>
+        <text x="482" y="60" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#b31f28">boundary post</text>
+        <text x="482" y="78" font-family="Inter,sans-serif" font-size="11.5" fill="#b31f28">(edge of the folding</text>
+        <text x="482" y="94" font-family="Inter,sans-serif" font-size="11.5" fill="#b31f28">neighbourhood)</text>
+        <text x="482" y="124" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">Past here, the same</text>
+        <text x="482" y="142" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">enhancer at the same</text>
+        <text x="482" y="160" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">distance largely stops</text>
+        <text x="482" y="178" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#1a1d23">working.</text>
+        <text x="8" y="286" font-family="Inter,sans-serif" font-size="12" font-style="italic" fill="#717886">Shape sketched from the published finding, not plotted from data — it is a schematic, label it as one.</text>
+      </svg>
+    </div>
+    <figcaption>Steps 7 and 8. Two separate things are happening: a smooth S-shaped decay with
+    distance, and a hard wall set by how the chromosome is folded.
+    <b>A model reading only the one-dimensional letters has to infer the three-dimensional wall</b>,
+    which is a plausible mechanistic story for why the errors grow with distance — though note that
+    is my reading, not something any paper has demonstrated.
+    <span class="st mine">my inference — unverified</span></figcaption>
+  </figure>
+</div>
+
+<!-- ===== NUMBER ===== -->
+<div class="panel" id="number">
+  <h2>Why the number matters</h2>
+  <p class="lede">The machine tab established that the quantity is physically real. This tab answers
+  the harder question: who cares? Four arguments, in increasing order of strength. The fourth one is
+  new since V7 and it is the best "why now" you have.</p>
+
+  <div class="sect">Argument 1 — disease by regulation is almost always a dose problem</div>
+  <p>When a gene is destroyed outright, you get a severe, usually rare, usually obvious condition, and
+  we have been able to find those for forty years by sequencing the genes themselves. Regulatory
+  disease is different in kind: the gene is intact, the protein is normal, <b>there is just the wrong
+  amount of it in the wrong place at the wrong time</b>.</p>
+  <p>And a wrong amount is not an abstraction. From the machine tab: <b>2,987 human genes where one
+  working copy instead of two causes disease, and 1,559 where three instead of two does.</b>
+  <span class="st lit">literature</span> For every one of those genes, a regulatory change that moves
+  output by the wrong fraction is a candidate disease mechanism. There are not thousands of these
+  genes as a curiosity — that is roughly a sixth of the protein-coding genome being dose-sensitive
+  enough to matter clinically.</p>
+
+  <div class="box amber">
+    <div class="bh">The caveat to carry, not hide</div>
+    <p>Dose-sensitivity measured from <i>whole-gene</i> copy number is not the same as sensitivity to
+    a <i>partial</i> regulatory change. A gene that cannot tolerate losing half its output might
+    tolerate losing 20%. Nobody has systematically mapped the tolerance curve per gene — which is
+    precisely the hole the <a href="#avenues" data-p="avenues">thresholds avenue</a> points at.
+    <span class="st mine">my framing</span></p>
+  </div>
+
+  <div class="sect">Argument 2 — thresholds make small numbers decisive</div>
+  <p>If biology responded smoothly and proportionally to expression changes, then being off by a
+  factor of two in your prediction would mean being off by a factor of two in your conclusion —
+  annoying but survivable. Biology does not work that way. It has cliff edges, and that makes
+  precision matter much more than it otherwise would.</p>
+  <div class="facts">
+    <div class="fr"><div class="fl">The gut-nerve example</div>
+      <p>Individual enhancer deletions moved output by 19%, 28% and 29%; the regulatory network only
+      broke below 50% of normal. <span class="st v7">from V7</span> <b>Each element is individually
+      "small" and collectively decisive.</b> Predict each one 2× too low and you conclude nothing is
+      wrong.</p></div>
+    <div class="fr"><div class="fl">The sickle cell example</div>
+      <p>Protective fetal haemoglobin below 20% carried roughly twice the hospitalisation risk across
+      230 children, and the protection curve is sharply non-linear: a mean of 5% protects almost no
+      cells, 20% protects about a quarter, <b>30% protects about 70%</b>.
+      <span class="st v7">from V7</span> The same source says there is no single validated cut-off,
+      which is the honest framing — but the <i>shape</i> is not in doubt.</p></div>
+    <div class="fr ok"><div class="fl">What this buys your argument</div>
+      <p>You can say, with citations: <b>in a system with threshold behaviour, a systematically
+      underestimating predictor does not produce slightly wrong answers — it produces confidently
+      wrong ones</b>, because it maps real effects onto the flat part of the curve. That is a sharper
+      statement than "accuracy is good" and it is defensible.</p></div>
+  </div>
+
+  <div class="sect">Argument 3 — direction and magnitude together define whole disease classes</div>
+  <p>From step 13 of the machine tab: the limb enhancer where intermediate strength gives extra
+  digits, higher strength gives a missing shin bone in ~95% of animals, and complete destruction gives
+  nothing at all. <span class="st v7">from V7</span></p>
+  <p>Read that again, because it is the most instructive single result in this field. <b>The element's
+  phenotype is a non-monotonic function of its strength.</b> You cannot describe that with a
+  yes/no-does-it-regulate answer, and you cannot describe it with a single scalar either. It needs the
+  number <i>and</i> its sign <i>and</i> the tissue. <b>Mention this limitation yourself</b> — it costs
+  you nothing, it shows you understand the biology rather than the benchmark, and a judge who knows
+  the field will be listening for exactly this.</p>
+
+  <div class="sect">Argument 4 — the new one: therapy is becoming a dial</div>
+
+  <div class="box green">
+    <div class="bh">This is the strongest "why now" available, and it was not in V7</div>
+    <p class="big">A new class of medicine works by turning a gene's output up or down without cutting
+    the DNA at all. Every one of those programmes has to answer a quantitative question: <b>how far
+    down, and is that far enough?</b></p>
+  </div>
+
+  <p>Here is the verified state of play, as of this check:</p>
+  <div class="facts">
+    <div class="fr"><div class="fl">The approved precedent</div>
+      <p>The CRISPR therapy for sickle cell disease and beta-thalassaemia works by disrupting a binding
+      site inside a <b>distal enhancer</b> — specifically a control element sitting in the second
+      intron of a repressor gene, named for being 58,000 letters from that gene's start — which lifts
+      repression of fetal haemoglobin. <span class="st v7">from V7</span> All 31 evaluable sickle cell
+      subjects sustained fetal haemoglobin at or above 20% for at least twelve consecutive months.
+      <b>The target is an enhancer, and the endpoint is a percentage.</b></p>
+      <p>And the sharpest part: natural human variation at that <i>same</i> enhancer has only modest
+      effects. The therapy works because engineering pushed the element far beyond the range nature
+      explores. <b>Knowing the element was linked to the gene was never the hard part. Knowing how far
+      you had to move it was.</b> <span class="st v7">from V7</span></p></div>
+    <div class="fr hi"><div class="fl">What is now in the clinic — the new modality</div>
+      <p>Rather than cutting DNA, these therapies attach chemical marks that silence or activate a
+      target.<span class="jk">epigenome editing</span> As of 2026: a therapy for a muscular dystrophy
+      is in a Phase I/II dose-escalation trial; two separate programmes for chronic hepatitis B are in
+      Phase 1/2; a cholesterol programme silencing a liver gene is in early clinical development, with
+      non-human primate work showing sustained reductions.
+      <span class="st lit">literature</span> <b>"Dose-escalation" is the operative phrase — the dose
+      being escalated is, ultimately, an amount of gene silencing.</b></p></div>
+    <div class="fr ok"><div class="fl">Why that makes your quantity commercially live</div>
+      <p>A therapy that dials expression needs to know the target window: enough change to help, not
+      enough to harm. That window is exactly a pair of magnitude numbers. <b>The quantity your project
+      calibrates is becoming the quantity drug developers dose on.</b>
+      <span class="st mine">my argument — the connection is mine, the trial facts are not</span></p></div>
+  </div>
+
+  <figure>
+    <div class="fw">
+      <svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: gene expression as a dial with a therapeutic window between too little and too much">
+        <text x="8" y="18" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#717886">THE DIAL, NOT THE SWITCH</text>
+        <rect x="40" y="52" width="600" height="38" rx="19" fill="#f1efe9" stroke="#e5e2db"/>
+        <rect x="40" y="52" width="150" height="38" rx="19" fill="#fdf0f0"/>
+        <rect x="490" y="52" width="150" height="38" rx="19" fill="#fdf0f0"/>
+        <rect x="248" y="52" width="184" height="38" fill="#ecf7f0"/>
+        <text x="60" y="77" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#b31f28">too little</text>
+        <text x="300" y="77" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#116b43">healthy range</text>
+        <text x="560" y="77" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#b31f28">too much</text>
+        <text x="40" y="112" font-family="Inter,sans-serif" font-size="11.5" fill="#717886">0%</text>
+        <text x="320" y="112" font-family="Inter,sans-serif" font-size="11.5" fill="#717886">100% of normal</text>
+        <text x="604" y="112" font-family="Inter,sans-serif" font-size="11.5" fill="#717886">200%+</text>
+
+        <path d="M190,138 L190,96" fill="none" stroke="#b31f28" stroke-width="2"/>
+        <text x="100" y="156" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#b31f28">half-dose disease</text>
+        <text x="100" y="174" font-family="Inter,sans-serif" font-size="12" fill="#424954">2,987 genes</text>
+        <path d="M490,138 L490,96" fill="none" stroke="#b31f28" stroke-width="2"/>
+        <text x="436" y="156" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#b31f28">extra-copy disease</text>
+        <text x="436" y="174" font-family="Inter,sans-serif" font-size="12" fill="#424954">1,559 genes</text>
+
+        <rect x="8" y="202" width="326" height="106" rx="9" fill="#eef3fb" stroke="#cfdcf1"/>
+        <text x="26" y="226" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#2f5fa8">What a yes/no model tells you</text>
+        <text x="26" y="250" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">"This element regulates this gene."</text>
+        <text x="26" y="276" font-family="Inter,sans-serif" font-size="12.5" font-style="italic" fill="#717886">Which does not say whether the</text>
+        <text x="26" y="294" font-family="Inter,sans-serif" font-size="12.5" font-style="italic" fill="#717886">dial ends up inside the green band.</text>
+
+        <rect x="346" y="202" width="326" height="106" rx="9" fill="#ecf7f0" stroke="#c6e3d1"/>
+        <text x="364" y="226" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#116b43">What a calibrated model tells you</text>
+        <text x="364" y="250" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">"Breaking it moves the dial by X%,</text>
+        <text x="364" y="268" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">give or take Y."</text>
+        <text x="364" y="294" font-family="Inter,sans-serif" font-size="12.5" font-style="italic" fill="#116b43">Which is an answer you can act on.</text>
+      </svg>
+    </div>
+    <figcaption>The four arguments in one frame. The band widths are schematic — <b>no published map
+    of per-gene tolerance to partial expression change exists</b>, and that absence is itself one of
+    the avenues. The two gene counts are real and sourced.</figcaption>
+  </figure>
+</div>
+
+<!-- ===== GAP ===== -->
+<div class="panel" id="gap">
+  <h2>Where the gap actually is</h2>
+  <p class="lede">A question being important is not the same as a question being open. This tab shows
+  the funnel — from millions of candidates down to the specific missing number your project
+  produces — so that you can place your contribution precisely instead of gesturing at it.</p>
+
+  <figure>
+    <div class="fw">
+      <svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Funnel from 2.37 million candidate elements down to a few thousand measured effect sizes">
+        <text x="8" y="18" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#717886">THE FUNNEL — EVERY STEP LOSES ALMOST EVERYTHING</text>
+
+        <rect x="40" y="38" width="600" height="56" rx="8" fill="#eef3fb" stroke="#cfdcf1"/>
+        <text x="58" y="62" font-family="'Source Serif 4',Georgia,serif" font-size="19" font-weight="700" fill="#2f5fa8">2,370,000</text>
+        <text x="190" y="62" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">candidate control elements catalogued in human DNA</text>
+        <text x="190" y="82" font-family="Inter,sans-serif" font-size="11.5" fill="#717886">ENCODE registry, expanded 2026 from ~0.9 million</text>
+
+        <path d="M340,94 L340,112" stroke="#424954" stroke-width="1.5"/>
+        <rect x="100" y="112" width="480" height="56" rx="8" fill="#f1efe9" stroke="#e5e2db"/>
+        <text x="118" y="136" font-family="'Source Serif 4',Georgia,serif" font-size="19" font-weight="700" fill="#1a1d23">108 – 277</text>
+        <text x="228" y="136" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">candidates sit near any one gene (within 450,000 letters)</text>
+        <text x="228" y="156" font-family="Inter,sans-serif" font-size="11.5" fill="#717886">so the problem is not finding candidates — it is choosing between them</text>
+
+        <path d="M340,168 L340,186" stroke="#424954" stroke-width="1.5"/>
+        <rect x="150" y="186" width="380" height="56" rx="8" fill="#fdf6e8" stroke="#efdfbb"/>
+        <text x="168" y="210" font-family="'Source Serif 4',Georgia,serif" font-size="19" font-weight="700" fill="#96590a">~3.7%</text>
+        <text x="248" y="210" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">of tested candidates actually do anything</text>
+        <text x="248" y="230" font-family="Inter,sans-serif" font-size="11.5" fill="#717886">141 real pairs out of 3,863 tested, in the flagship screen</text>
+
+        <path d="M340,242 L340,260" stroke="#424954" stroke-width="1.5"/>
+        <rect x="186" y="260" width="308" height="56" rx="8" fill="#ecf7f0" stroke="#c6e3d1"/>
+        <text x="204" y="284" font-family="'Source Serif 4',Georgia,serif" font-size="19" font-weight="700" fill="#116b43">~580</text>
+        <text x="266" y="284" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">pairs with a trustworthy measured size</text>
+        <text x="266" y="304" font-family="Inter,sans-serif" font-size="11.5" fill="#717886">the two screens your project trains on, combined</text>
+
+        <path d="M340,316 L340,334" stroke="#b31f28" stroke-width="1.5"/>
+        <rect x="150" y="334" width="380" height="72" rx="8" fill="#fdf0f0" stroke="#f2cdcd"/>
+        <text x="168" y="358" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#b31f28">And beyond 100,000 letters, where the</text>
+        <text x="168" y="376" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#b31f28">models fail worst, you have a minority</text>
+        <text x="168" y="394" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#b31f28">of those 580 — count them before coding.</text>
+      </svg>
+    </div>
+    <figcaption>Each number is sourced. <b>The bottom box is V7's power warning and it has not gone
+    away</b>: the regime your project is about is the thinnest slice of the data you have. Counting
+    how many far-distance measured pairs exist per gene is still the first thing to do, before any
+    code.</figcaption>
+  </figure>
+
+  <div class="sect">What the models can and cannot do, stated fairly</div>
+  <div class="facts">
+    <div class="fr ok"><div class="fl">What they genuinely do well</div>
+      <p>Put candidate elements in roughly the right order. If you ask "which of these two is more
+      important to this gene", they are increasingly right. That is real and it took a decade.</p></div>
+    <div class="fr no"><div class="fl">What they do badly</div>
+      <p>Produce the size. Every model tested underestimates, and underestimates worse with distance.
+      The generational trend: <span class="st v7">from V7</span></p></div>
+  </div>
+
+  <div class="bars">
+    <div class="bar"><span class="bn">older models</span><span class="bt"><span class="bf lo" style="width:19%"></span></span><span class="bv">0.12–0.26</span></div>
+    <div class="bar"><span class="bn">AlphaGenome 1</span><span class="bt"><span class="bf" style="width:55%"></span></span><span class="bv">0.53–0.57</span></div>
+    <div class="bar"><span class="bn">AlphaGenome 2</span><span class="bt"><span class="bf hi" style="width:85%"></span></span><span class="bv">0.81–0.89</span></div>
+  </div>
+  <p style="font-size:14.5px;color:var(--ink-3)">Fraction of the real measured effect each model
+  generation recovers on one of the two screens. <b>Two generations closed most of the gap — which is
+  the clock on your project, and V7 was right to flag it.</b> What survives is the beyond-100,000-letter
+  regime, where the newest model still recovers under half.</p>
+
+  <div class="box blue">
+    <div class="bh">So the gap, in one sentence</div>
+    <p class="big">The field can rank regulatory elements but cannot size them, is worst at sizing
+    exactly where biology most needs it, knows this, and — as V7's novelty sweep established — has
+    answered it with proposals to retrain expensively rather than to correct cheaply.</p>
+  </div>
+
+  <div class="sect">Three things that make the gap more interesting than it first looks</div>
+  <ul class="ins">
+    <li><b>The arithmetic problem sits underneath the calibration problem.</b> Even a perfectly
+    calibrated per-element predictor would not tell you a gene's total output, because elements combine
+    additively in some contexts and multiplicatively-with-saturation in others.
+    <span class="st lit">literature</span> <b>Nobody can currently predict which rule applies to a
+    given gene.</b> That is a cleaner, more fundamental open problem than calibration, and it is
+    avenue 3.</li>
+    <li><b>Cell state is the axis nobody has calibrated on.</b> Models that predict expression at
+    single-cell-type resolution now exist and are published in strong venues.
+    <span class="st lit">literature</span> But the effect-size calibration question has only ever been
+    asked of bulk models on one cell line. <span class="st mine">my reading of the literature V7 and
+    I have assembled — not an exhaustive check</span></li>
+    <li><b>The measured ground truth is itself one cell type.</b> Everything in the funnel above comes
+    from an immortalised blood-cancer line. Any claim about "these models' calibration" is really a
+    claim about their calibration <i>in that line</i>. Say so. It is also an opening: the newest
+    benchmark work added primary human astrocytes, which means a second cell type now exists.
+    <span class="st v7">from V7</span></li>
+  </ul>
+</div>
+
+<!-- ===== AVENUES ===== -->
+<div class="panel" id="avenues">
+  <h2>All twelve avenues</h2>
+  <p class="lede">You asked what you can draw off these ideas and where in biology you could
+  contribute. Here is the honest map. Every one of these asks a <i>how much</i> question about gene
+  control, so every one of them reuses the thinking you have already done — but they differ enormously
+  in how crowded they are, how much they cost, and whether a high-schooler can finish one.</p>
+
+  <div class="box blue">
+    <div class="bh">How to read the chips</div>
+    <p><span class="chip go">free · laptop</span> means public data and no GPU needed.
+    <span class="chip warn">needs a GPU</span> means a free Colab session is enough.
+    <span class="chip hard">needs a lab</span> means you cannot finish it alone.
+    <span class="chip">crowded</span> and <span class="chip go">quiet</span> describe how many groups
+    are visibly working on it — judged from what I found in this session, which is not a systematic
+    survey. <span class="st mine">my judgement</span></p>
+  </div>
+
+  <div class="sect">Tier 1 — the one you are on</div>
+
+  <div class="av">
+    <div class="avh"><span class="avn">Avenue 1 · your current project (V7's P1.5)</span></div>
+    <h3>Correct the size, not the ranking</h3>
+    <p class="q">If a model ranks distant control elements correctly but shrinks all of them, was it
+    ever blind — or merely miscalibrated? And can the missing size be recovered from inside the model
+    itself?</p>
+    <div class="kv">
+      <p><span class="rowlbl">Build</span> &nbsp;Two correctors on frozen model outputs, one with
+      access to the model's internal numbers and one without, both trained to predict the real
+      measured drop. The comparison is the result. Full design is in V7.</p>
+      <p><span class="rowlbl">Data</span> &nbsp;Published predictions and measurements, public and
+      free.</p>
+      <p><span class="rowlbl">Honest note</span> &nbsp;The premise is shrinking fast across model
+      generations, and a well-resourced lab has said in its own repository that related work is
+      underway. Narrow version now beats grand version later. <span class="st v7">from V7</span></p>
+    </div>
+    <div class="chips"><span class="chip warn">needs a GPU</span><span class="chip">moderately crowded</span><span class="chip go">finishable by March</span></div>
+  </div>
+
+  <div class="sect">Tier 2 — the two I would most want you to consider instead, or next</div>
+
+  <div class="av">
+    <div class="avh"><span class="avn">Avenue 2 · my strongest new suggestion</span></div>
+    <h3>Enhancer arithmetic — predict the combination, not the element</h3>
+    <p class="q">When a gene has several control elements, do their effects add, multiply, or
+    saturate? And can you tell which rule applies from sequence alone, before doing the experiment?</p>
+    <div class="kv">
+      <p><span class="rowlbl">Why this is better than it sounds</span> &nbsp;This is a more
+      fundamental problem than calibration and it is less worked. The published state of knowledge is
+      genuinely messy: one mammalian study found roughly 45% of multi-element genes additive and a
+      large minority synergistic; a screen of about a million element pairs in flies found the rule
+      depends on element <i>type</i> — developmental elements multiplying with saturation, housekeeping
+      elements adding. <span class="st lit">literature</span> <b>Nobody can predict which rule a given
+      gene follows.</b></p>
+      <p><span class="rowlbl">Build</span> &nbsp;Take the published pair-screen measurements. For each
+      pair, compute what additivity predicts and what multiplicativity predicts, and ask which is
+      closer. Then ask whether sequence or chromatin features predict <i>which regime</i> a pair falls
+      into. The output is a classifier over regimes plus the honest accuracy of each rule.</p>
+      <p><span class="rowlbl">Why it is a good science-fair project specifically</span> &nbsp;It is
+      conceptually simple to explain in one sentence, it has a crisp binary finding, the data is
+      tabular and public, and it needs no model at all in version one — which means no GPU and no
+      dependency on anybody's checkpoint. <span class="st mine">my judgement</span></p>
+      <p><span class="rowlbl">Check first</span> &nbsp;I did <b>not</b> verify that this is
+      unpublished. Treat "nobody predicts the regime" as a hypothesis to test with a literature
+      search, not as established. <span class="st mine">unverified novelty</span></p>
+    </div>
+    <div class="chips"><span class="chip go">free · laptop</span><span class="chip go">quiet</span><span class="chip go">explains in one sentence</span></div>
+  </div>
+
+  <div class="av">
+    <div class="avh"><span class="avn">Avenue 3 · the join nobody has made</span></div>
+    <h3>Build the per-gene tolerance curve</h3>
+    <p class="q">For each gene, how far can its expression move before something breaks? And which
+    predicted regulatory effects actually cross that line?</p>
+    <div class="kv">
+      <p><span class="rowlbl">The observation this rests on</span> &nbsp;Two large public resources
+      exist and, as far as I can tell, have never been joined. One is the genome-wide dosage map —
+      2,987 half-dose-sensitive genes, 1,559 extra-copy-sensitive, derived from copy-number data on
+      nearly a million people. <span class="st lit">literature</span> The other is the catalogue of
+      measured regulatory effect sizes. <b>One tells you how much slack a gene has; the other tells
+      you how hard elements push. Nobody has multiplied them together.</b></p>
+      <p><span class="rowlbl">Build</span> &nbsp;For every measured element-gene pair, place the
+      measured effect against the target gene's dosage sensitivity. Then ask the question that makes
+      it a project rather than a plot: <b>are large-effect elements preferentially found at
+      dose-tolerant genes?</b> If evolution shields sensitive genes behind many small redundant
+      elements, you would expect exactly that — and if you see it, you have found a design principle,
+      not a correlation.</p>
+      <p><span class="rowlbl">Why it could be a real contribution</span> &nbsp;It turns a prediction
+      into a decision. "This element is worth 25%" means nothing alone; "this element is worth 25% at
+      a gene that breaks below 50%" is actionable. The clinical guidance has no dose-response
+      calibration anywhere in it <span class="st v7">from V7</span> — this is the raw material for
+      that gap.</p>
+      <p><span class="rowlbl">Check first</span> &nbsp;Same warning as avenue 2: <b>I did not verify
+      that this join is unpublished.</b> It is a good idea, which means it may well be somebody's
+      paper already. <span class="st mine">my idea · unverified novelty</span></p>
+    </div>
+    <div class="chips"><span class="chip go">free · laptop</span><span class="chip go">quiet</span><span class="chip">needs a careful statistical design</span></div>
+  </div>
+
+  <div class="sect">Tier 3 — strong, and in much less crowded water</div>
+
+  <div class="av">
+    <div class="avh"><span class="avn">Avenue 4 · the underserved field</span></div>
+    <h3>Crops — where "how much" is literally the breeding question</h3>
+    <p class="q">Can you predict how much a change to a plant's control DNA will shift a trait — fruit
+    size, branching, drought response — before growing the plant?</p>
+    <div class="kv">
+      <p><span class="rowlbl">Why this is beautiful</span> &nbsp;In 2017 researchers edited the
+      control region of a tomato gene and generated <b>a whole spectrum of alleles giving a continuous
+      range of fruit size and locule number</b> — not on/off mutants, a dial.
+      <span class="st lit">literature</span> Later work engineered over 60 control-region alleles
+      across two fruit-size genes. <b>Plant breeding has already adopted "tune the magnitude" as its
+      method.</b> The prediction problem is therefore not hypothetical for them — it is the daily
+      bottleneck.</p>
+      <p><span class="rowlbl">The models now exist and are fresh</span> &nbsp;A 2026 preprint measured
+      enhancer activity for <b>over 350,000 sequences across Arabidopsis, tomato, maize and
+      sorghum</b> and trained a model that predicts enhancer strength, reporting roughly 0.5 to 0.7 of
+      variance explained depending on species. <span class="st lit">literature</span> A plant DNA
+      language model trained on 16 flowering-plant genomes is published in a major journal.</p>
+      <p><span class="rowlbl">Build</span> &nbsp;Pick the exact calibration question from avenue 1 and
+      ask it of the plant model: does it rank well and size badly, and does the same correction work?
+      Or go simpler: does the plant model's predicted strength track the <i>measured trait change</i>
+      in the published edited-tomato series?</p>
+      <p><span class="rowlbl">Why I would push you here</span> &nbsp;Far fewer groups, equally public
+      data, a cleaner benefit story (food), and a judge has never heard it before. The human-genomics
+      lane is where everybody is. <span class="st mine">my judgement</span></p>
+    </div>
+    <div class="chips"><span class="chip go">free · laptop or free GPU</span><span class="chip go">quiet</span><span class="chip go">clear benefit story</span></div>
+  </div>
+
+  <div class="av">
+    <div class="avh"><span class="avn">Avenue 5 · the axis nobody calibrated</span></div>
+    <h3>Effect size in the cell type that actually matters</h3>
+    <p class="q">All the measured effect sizes come from one immortalised blood-cancer line. Does the
+    calibration error look the same in a liver cell, a neuron, a T cell — and can a model that works
+    at single-cell-type resolution be calibrated at all?</p>
+    <div class="kv">
+      <p><span class="rowlbl">What exists</span> &nbsp;Models that predict cell-type- and
+      condition-specific expression from sequence are now published in strong venues — one trained on
+      single-cell RNA data that predicts expression per cell type and designs context-specific
+      elements, another that models single-cell profiles and resolves cell-type-specific variant
+      effects. <span class="st lit">literature</span></p>
+      <p><span class="rowlbl">What does not exist, as far as I can see</span> &nbsp;Any effect-size
+      calibration study on these. The whole calibration literature is bulk models, one cell line.
+      <span class="st mine">my reading · unverified</span></p>
+      <p><span class="rowlbl">Honest note</span> &nbsp;Harder than it sounds, because the measured
+      ground truth in other cell types is thin. The newest benchmark work added primary human
+      astrocytes, so a second cell type exists — but two is not many.
+      <span class="st v7">from V7</span></p>
+    </div>
+    <div class="chips"><span class="chip warn">needs a GPU</span><span class="chip">getting crowded fast</span><span class="chip hard">thin ground truth</span></div>
+  </div>
+
+  <div class="av">
+    <div class="avh"><span class="avn">Avenue 6 · the most directly useful to medicine</span></div>
+    <h3>Predict how strongly a control element drives a delivery vector</h3>
+    <p class="q">Gene therapies now use control elements as homing devices to switch a gene on only in
+    one cell type. Can you predict, from sequence, both <i>which</i> cell type an element will target
+    and <i>how strongly</i> it will drive expression there?</p>
+    <div class="kv">
+      <p><span class="rowlbl">Why this is real right now</span> &nbsp;A consortium led by the Allen
+      Institute released <b>more than 1,000 enhancer-carrying viral vectors</b> for targeting specific
+      brain cell types, published across eight coordinated studies, with specificity typically
+      reported at <b>90% or better</b> — and in one astrocyte and oligodendrocyte collection, usually
+      above 95%, while noting <b>"variable expression levels"</b>.
+      <span class="st lit">literature</span> The vectors and their screening data are public through
+      the Allen Genetic Tools Atlas and Addgene.</p>
+      <p><span class="rowlbl">The gap, in their own words</span> &nbsp;Specificity is largely solved;
+      <b>level is "variable"</b>. For a therapy, level is the difference between working, doing nothing,
+      and being toxic. <b>That is a magnitude problem on a public dataset with a direct clinical
+      consumer.</b></p>
+      <p><span class="rowlbl">Build</span> &nbsp;Pull the public vector screening results. Train
+      something that predicts measured expression level from the element's sequence. Report
+      calibration, not just correlation — which is the discipline you already have from avenue 1.</p>
+      <p><span class="rowlbl">Check first</span> &nbsp;Whether the Atlas publishes <i>quantitative</i>
+      expression levels per vector or only specificity calls. <b>That single check decides whether
+      this avenue exists.</b> Thirty minutes. <span class="st mine">my flag</span></p>
+    </div>
+    <div class="chips"><span class="chip go">free · public data</span><span class="chip go">quiet on the ML side</span><span class="chip warn">one data check gates it</span></div>
+  </div>
+
+  <div class="sect">Tier 4 — bigger questions, harder to finish</div>
+
+  <div class="av">
+    <div class="avh"><span class="avn">Avenue 7</span></div>
+    <h3>Cancer — when a rearrangement moves an enhancer to the wrong gene</h3>
+    <p class="q">Tumours break and re-stitch their own chromosomes. When that drags a strong control
+    element next to a growth-driving gene, how much does that gene go up — and can any model predict
+    it, given that no model was built for a rearranged genome?</p>
+    <div class="kv">
+      <p><span class="rowlbl">The biology</span> &nbsp;This has a name — enhancer
+      hijacking<span class="jk">also: enhancer adoption</span> — and documented cases across cancer
+      types: a growth factor gene activated in brain tumours when chemical marks erode a folding
+      boundary and let enhancers reach across; family oncogenes activated by rearrangement in a
+      childhood brain tumour; a transcription-factor gene activated in a leukaemia subtype by an
+      inversion that moves an enhancer next to it. <span class="st lit">literature</span></p>
+      <p><span class="rowlbl">Why it is hard</span> &nbsp;Models take reference DNA as input. A
+      rearranged tumour genome is, by definition, not the reference. Feeding a model a stitched-together
+      sequence is possible but every assumption it makes about folding is now wrong. <b>That is the
+      interesting part and also why this is not a one-winter project.</b></p>
+    </div>
+    <div class="chips"><span class="chip warn">needs a GPU</span><span class="chip">crowded in biology, quiet in ML</span><span class="chip hard">multi-year</span></div>
+  </div>
+
+  <div class="av">
+    <div class="avh"><span class="avn">Avenue 8 · the best story on this page</span></div>
+    <h3>Human evolution — how much did each human-specific letter change?</h3>
+    <p class="q">There are stretches of DNA frozen across mammals that changed unusually fast in
+    humans alone. About half act as control elements in the developing brain. For each human-specific
+    letter change, how much did it shift the element's output — and do our models see it?</p>
+    <div class="kv">
+      <p><span class="rowlbl">What exists</span> &nbsp;These regions have a name<span class="jk">HARs
+      — human accelerated regions</span>, roughly <b>half are reported to act as neurodevelopmental
+      enhancers</b>, and reporter experiments comparing human versus non-human-primate versions of the
+      same element have already been run — including one where the human version drove higher
+      expression than the chimpanzee version in mice.
+      <span class="st lit">literature</span></p>
+      <p><span class="rowlbl">Build</span> &nbsp;Take published human-versus-primate reporter
+      measurements as ground truth. Ask a sequence model to predict the <i>difference</i> between the
+      two versions. <b>This is a calibration test with a built-in control</b> — same element, a handful
+      of letters apart, measured side by side. It is arguably a cleaner test of whether these models
+      capture <i>quantitative</i> change than the CRISPR screens are.</p>
+      <p><span class="rowlbl">Why it wins a conversation</span> &nbsp;"I tested whether AI can see
+      what made human brains different" is a sentence a judge remembers. The risk is that it sounds
+      grander than the finding — <b>keep the claim at the level of the measurement</b>.</p>
+    </div>
+    <div class="chips"><span class="chip warn">needs a GPU</span><span class="chip">moderately quiet</span><span class="chip warn">easy to oversell</span></div>
+  </div>
+
+  <div class="av">
+    <div class="avh"><span class="avn">Avenue 9</span></div>
+    <h3>From a statistical association to a mechanism, in immune cells</h3>
+    <p class="q">Thousands of DNA differences are statistically linked to autoimmune and blood
+    conditions, almost all in control DNA. Which gene does each one act on, and by how much?</p>
+    <div class="kv">
+      <p><span class="rowlbl">What exists</span> &nbsp;A combined approach silencing candidate control
+      elements and reading individual cells identified <b>124 target genes for 91 non-coding blood-trait
+      loci</b>, targeting 543 variants across 254 loci in a single assay — and found effects on genes
+      beyond the neighbouring one. <span class="st lit">literature</span> Comparable screens exist in
+      primary human T cells.</p>
+      <p><span class="rowlbl">The opening</span> &nbsp;These are measurements in a cell type that is
+      not the usual blood-cancer line, with quantitative readouts. <b>A calibration study across two
+      genuinely different cell types becomes possible</b> — which is avenue 5's blocker, partly
+      lifted.</p>
+    </div>
+    <div class="chips"><span class="chip go">public data</span><span class="chip">crowded</span><span class="chip warn">heavy data wrangling</span></div>
+  </div>
+
+  <div class="av">
+    <div class="avh"><span class="avn">Avenue 10</span></div>
+    <h3>Stop predicting, start designing — to a target level</h3>
+    <p class="q">Models can now design control elements from scratch that work in a chosen cell type.
+    Can they design one that produces a <i>specified amount</i> of expression?</p>
+    <div class="kv">
+      <p><span class="rowlbl">What exists</span> &nbsp;Deep learning has designed fully synthetic
+      control elements starting from random sequence that work in specific cell types in living fruit
+      flies and in human cell lines, including dual-targeting elements and minimal ones under 50
+      letters long; <b>27 of 40 designed elements validated as specific to their targets</b> in one
+      report. <span class="st lit">literature</span> Iterative design — build, measure, retrain,
+      rebuild — has also been demonstrated in human cell lines.</p>
+      <p><span class="rowlbl">The gap I can see</span> &nbsp;Almost all of this optimises for
+      <i>specificity</i> — the right cell type. <b>Designing for a target magnitude is the obvious next
+      axis and much less discussed.</b> <span class="st mine">my reading · unverified</span></p>
+      <p><span class="rowlbl">Why it is tier 4 for you</span> &nbsp;Designing is free; validating needs
+      a lab. You could do a credible in-silico version, but the honest write-up would say the designs
+      were never tested, and judges discount that correctly.</p>
+    </div>
+    <div class="chips"><span class="chip warn">needs a GPU</span><span class="chip hard">validation needs a lab</span><span class="chip">crowded on specificity</span></div>
+  </div>
+
+  <div class="sect">Tier 5 — adjacent, already scoped in V7</div>
+
+  <div class="av">
+    <div class="avh"><span class="avn">Avenue 11 · V7's P3 and P4</span></div>
+    <h3>The virtual cell — predict the whole response, not one element</h3>
+    <p class="q">Given an untouched cell and a gene to switch off, predict every gene's response — in a
+    cell type the model has never seen.</p>
+    <div class="kv">
+      <p><span class="rowlbl">What it is</span> &nbsp;A nonprofit institute's stated aim is a
+      predictive model of a human cell, and its first released model predicts how expression shifts
+      after a genetic, chemical or environmental perturbation, trained on observational data from
+      nearly 170 million cells and perturbation data from over 100 million.
+      <span class="st lit">literature</span> The associated public contest is the venue.</p>
+      <p><span class="rowlbl">Relation to your work</span> &nbsp;Same disease: models that rank
+      plausibly and size badly. The 2026 contest post-mortem's own numbers show the winners scoring
+      below a trivial copy-from-another-cell-type baseline.
+      <span class="st v7">from V7</span> <b>Calibration is the shared failure across both halves of
+      this field</b>, which is a genuinely good framing for a two-year arc.</p>
+    </div>
+    <div class="chips"><span class="chip warn">needs a GPU</span><span class="chip hard">crowded and well-funded</span><span class="chip go">real prize money</span></div>
+  </div>
+
+  <div class="av">
+    <div class="avh"><span class="avn">Avenue 12 · where it eventually lands</span></div>
+    <h3>Clinical interpretation — making a regulatory variant reportable at all</h3>
+    <p class="q">A patient has an unexplained condition and a DNA change in control DNA. Today that
+    change is almost never reportable. What evidence would it take?</p>
+    <div class="kv">
+      <p><span class="rowlbl">The current state</span> &nbsp;Only about <b>0.34% — one in 294 — of
+      high-confidence disease-causing entries in the main clinical variant database</b> sit in
+      untranslated or upstream regions, and <b>63.4% of such variants are classified as
+      uncertain</b> against 44.2% of coding ones. The functional-evidence framework grades by number of
+      controls and an odds ratio and <b>describes no dose-response calibration anywhere.</b>
+      <span class="st v7">from V7</span></p>
+      <p><span class="rowlbl">Why this is a destination, not a project</span> &nbsp;You cannot change
+      clinical guidance from a bedroom. But the thing the guidance lacks is quantitative effect sizes
+      with uncertainty, per gene. <b>That is what avenues 1 and 3 produce.</b> This tab is the reason
+      those two are worth doing — not a thirteenth thing to do.</p>
+    </div>
+    <div class="chips"><span class="chip hard">not a student project</span><span class="chip go">but it is the destination</span></div>
+  </div>
+
+  <figure>
+    <div class="fw">
+      <svg viewBox="0 0 680 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of the twelve avenues arranged by how crowded they are and how finishable they are">
+        <text x="8" y="18" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#717886">THE MAP — CROWDEDNESS AGAINST FINISHABILITY</text>
+        <line x1="60" y1="400" x2="650" y2="400" stroke="#424954" stroke-width="1.5"/>
+        <line x1="60" y1="40" x2="60" y2="400" stroke="#424954" stroke-width="1.5"/>
+        <text x="300" y="426" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#424954">finishable this school year →</text>
+        <text x="16" y="230" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#424954" transform="rotate(-90 16 230)">quieter water →</text>
+
+        <rect x="360" y="60" width="290" height="150" rx="10" fill="#ecf7f0" stroke="#c6e3d1"/>
+        <text x="376" y="84" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#116b43">BEST QUADRANT — quiet and finishable</text>
+        <circle cx="400" cy="112" r="15" fill="#116b43"/><text x="400" y="117" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">2</text>
+        <text x="424" y="117" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">Enhancer arithmetic</text>
+        <circle cx="400" cy="150" r="15" fill="#116b43"/><text x="400" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">3</text>
+        <text x="424" y="155" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">Per-gene tolerance curve</text>
+        <circle cx="400" cy="188" r="15" fill="#116b43"/><text x="400" y="193" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">4</text>
+        <text x="424" y="193" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">Crops</text>
+
+        <circle cx="330" cy="246" r="15" fill="#2f5fa8"/><text x="330" y="251" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">6</text>
+        <text x="354" y="251" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">Delivery-vector strength</text>
+
+        <circle cx="266" cy="296" r="15" fill="#2f5fa8"/><text x="266" y="301" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">8</text>
+        <text x="290" y="301" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">Human evolution</text>
+
+        <circle cx="430" cy="330" r="15" fill="#96590a"/><text x="430" y="335" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">1</text>
+        <text x="454" y="335" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">Your current project</text>
+
+        <circle cx="180" cy="196" r="15" fill="#5b3a9e"/><text x="180" y="201" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">7</text>
+        <text x="114" y="176" font-family="Inter,sans-serif" font-size="12" fill="#5b3a9e">Cancer</text>
+        <circle cx="140" cy="258" r="15" fill="#5b3a9e"/><text x="140" y="263" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">10</text>
+        <text x="100" y="238" font-family="Inter,sans-serif" font-size="12" fill="#5b3a9e">Designing DNA</text>
+
+        <circle cx="214" cy="358" r="15" fill="#b31f28"/><text x="214" y="363" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">5</text>
+        <circle cx="286" cy="372" r="15" fill="#b31f28"/><text x="286" y="377" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">9</text>
+        <circle cx="356" cy="378" r="15" fill="#b31f28"/><text x="356" y="383" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">11</text>
+        <text x="190" y="340" font-family="Inter,sans-serif" font-size="12" fill="#b31f28">crowded lanes</text>
+      </svg>
+    </div>
+    <figcaption>Positions are my judgement from this session's reading, not a measurement — treat the
+    quadrants as a conversation starter, not a ranking. <b>The point of the picture is that avenues 2,
+    3 and 4 sit in the quadrant you want and your current project does not.</b> That is not a reason to
+    abandon avenue 1; it is a reason to have one of the others ready.</figcaption>
+  </figure>
+</div>
+
+<!-- ===== MOVES ===== -->
+<div class="panel" id="moves">
+  <h2>The five moves</h2>
+  <p class="lede">Twelve avenues is a lot to hold. Underneath them there are only five kinds of move,
+  and recognising which one you are making is the single most useful habit you can build — because it
+  tells you in advance what the finished thing looks like and what a reviewer will attack.</p>
+
+  <div class="facts">
+    <div class="fr ok"><div class="fl">Move 1 · Produce the number somebody only asserted</div>
+      <p>Somebody wrote "models underestimate distant effects" or "these pipelines were modular". You
+      compute the actual figure, with error bars, on aligned data. <b>Cheap, safe, always
+      publishable somewhere, and nearly always undervalued by fair judges.</b> This is what V7's P1
+      and P3 are. The attack to expect: "that was obvious." The defence: it was obvious and nobody did
+      it, and here is the number.</p></div>
+    <div class="fr ok"><div class="fl">Move 2 · Calibrate somebody's model</div>
+      <p>Take a working model, characterise its systematic error, build the correction, show the
+      correction transfers to data it never saw. <b>Ends in a tool, which is the single biggest
+      upgrade available over ending in a critique.</b> Avenues 1, 4, 5 and 6 are all this move. The
+      attack: "the method is off the shelf." The defence: the target and the benchmark are not.</p></div>
+    <div class="fr ok"><div class="fl">Move 3 · Port a method from one field to another</div>
+      <p>Predicting a model's own error from its internal states is mature in language-model research
+      and absent from genomics <span class="st v7">from V7</span> — that asymmetry is the whole
+      foothold of your current project. <b>This is also exactly what the ISEF project you admire did</b>:
+      recurrent networks were not new, applying them to codon choice was. The attack: "you invented
+      nothing." The defence: neither did the project that won.</p></div>
+    <div class="fr ok"><div class="fl">Move 4 · Join two public datasets nobody joined</div>
+      <p>Avenue 3 is pure move 4 — the dosage map times the effect-size catalogue. Avenue 8 is too.
+      <b>This is the highest-ceiling move available to someone with no lab, because the novelty is in
+      the idea rather than the resources.</b> The attack: "the join is trivial." The defence: the
+      finding is not, and you pre-registered what would have counted as nothing.</p></div>
+    <div class="fr"><div class="fl">Move 5 · Design something and test it</div>
+      <p>The strongest move and the one you cannot fully make alone. Avenue 10, and the "generate your
+      own measurement" advice from V7. <b>If you ever get access to even a small wet lab, this is where
+      to spend it</b> — V7 found that both computational-biology projects reaching the top three of the
+      national talent search paired computation with biology they produced themselves.</p></div>
+  </div>
+
+  <div class="box dark">
+    <div class="bh">The thing to internalise</div>
+    <p class="big" style="color:#fff">Every move except the last one is available to you right now,
+    for free, on a laptop. The constraint on your work is not resources. It is choosing a question
+    narrow enough to finish and real enough to matter — and you now have twelve candidates and five
+    shapes to fit them into.</p>
+  </div>
+</div>
+
+<!-- ===== BENEFIT ===== -->
+<div class="panel" id="benefit">
+  <h2>The tangible benefit</h2>
+  <p class="lede">You asked what positive benefit this has if you pursue it. Here it is in four
+  layers, nearest first, with the honest size of each. V7 bounded this claim carefully and I am not
+  going to inflate it — but V7 also under-sold two of these, and both of those are real.</p>
+
+  <figure>
+    <div class="fw">
+      <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four layers of benefit from immediate laboratory triage out to patient diagnosis in five to ten years">
+        <text x="8" y="18" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#717886">WHO BENEFITS, AND WHEN</text>
+        <rect x="8" y="34" width="664" height="64" rx="9" fill="#ecf7f0" stroke="#c6e3d1"/>
+        <text x="26" y="58" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#116b43">NOW — strongest claim</text>
+        <text x="26" y="80" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">A lab choosing which ten of two hundred candidate elements to test, and a screen designer</text>
+        <text x="26" y="96" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">deciding how many cells to sequence.</text>
+
+        <rect x="8" y="110" width="664" height="64" rx="9" fill="#eef3fb" stroke="#cfdcf1"/>
+        <text x="26" y="134" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#2f5fa8">NOW — second strongest, and new in V8</text>
+        <text x="26" y="156" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">A company building a therapy that dials a gene down, which must pick a target amount</text>
+        <text x="26" y="172" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">of silencing before it can pick a dose.</text>
+
+        <rect x="8" y="186" width="664" height="60" rx="9" fill="#fdf6e8" stroke="#efdfbb"/>
+        <text x="26" y="210" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#96590a">3 – 5 YEARS — plausible</text>
+        <text x="26" y="232" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">The evidence base that would let per-gene thresholds be written down at all.</text>
+
+        <rect x="8" y="258" width="664" height="64" rx="9" fill="#fdf0f0" stroke="#f2cdcd"/>
+        <text x="26" y="282" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#b31f28">5 – 10 YEARS — real but small and uncertain</text>
+        <text x="26" y="304" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">Patients whose undiagnosed condition is regulatory. Measured at about 2% of diagnoses;</text>
+        <text x="26" y="320" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23">estimated at up to 10–20% of unsolved cases. The true figure is unknown.</text>
+      </svg>
+    </div>
+    <figcaption>The bands get wider and less certain as they get further away, which is the honest
+    shape of almost any real scientific contribution. <b>Claim the top two. Mention the third. Quote
+    both numbers in the fourth or neither.</b> <span class="st v7">bottom band from V7</span></figcaption>
+  </figure>
+
+  <div class="sect">Layer 1 — experimental triage, this year, to a working lab</div>
+  <p>This is the claim V7 landed on and it holds up. From the funnel: a gene has 108 to 277 candidate
+  elements nearby, and only about 3.7% of tested candidates do anything.
+  <span class="st v7">from V7</span> A researcher has to pick a handful to test. Right now they pick
+  using tools that rank but do not size, which means they cannot tell a candidate worth 5% from one
+  worth 50% — and the 5% one is a wasted month.</p>
+  <p>There is a second, sharper version of this that is arithmetically unambiguous:
+  <b>screening power scales with effect size.</b> Detecting a large effect needs roughly 100 cells per
+  guide; a moderate one needs about 400. <span class="st v7">from V7</span> So a predictor that ranks
+  by <i>expected magnitude</i> changes how big an experiment has to be. That is not a vague
+  "accelerates research" claim — it is a sequencing budget.</p>
+
+  <div class="box amber">
+    <div class="bh">The number that does not exist, and you must not invent</div>
+    <p>V7 looked specifically for a published cost per enhancer measurement, in dollars or
+    person-hours, and <b>found none</b>. So you can say "this changes how many cells a screen needs"
+    with a citation. You cannot say "this saves $X" at all. <b>If a judge asks for the dollar figure,
+    the correct answer is that nobody has published one.</b> Saying that will impress them more than a
+    guess would.</p>
+  </div>
+
+  <div class="sect">Layer 2 — the dose question in drug development, now</div>
+  <p>This is the layer V7 under-sold, and the reasoning is in the <a href="#number" data-p="number">
+  number tab</a>. A therapy that works by turning a gene's output down has to choose how far down.
+  The approved enhancer-targeting therapy's own endpoint is a percentage — all 31 evaluable subjects
+  sustaining protective haemoglobin at or above 20% for twelve months.
+  <span class="st v7">from V7</span> And the newer wave that silences genes without cutting DNA is in
+  dose-escalation trials across muscular dystrophy, hepatitis B and cholesterol.
+  <span class="st lit">literature</span></p>
+  <p>So: <b>the quantity your project calibrates is the quantity this modality doses on.</b> Be careful
+  with the connection, though — this is my argument, not a claim any of those companies has made, and
+  V7 specifically noted that <b>no industry statement naming enhancer effect-size prediction as the
+  bottleneck could be found</b>. <span class="st mine">my argument</span> Frame it as "the same
+  quantity", not as "the industry is waiting for this".</p>
+
+  <div class="sect">Layer 3 — the evidence base, three to five years</div>
+  <p>The clinical rules for judging whether a DNA change causes disease grade functional evidence by
+  how many controls you used and an odds ratio, and <b>describe no dose-response calibration
+  anywhere</b>; a regulatory variant can never be called a null variant, the motif criterion is always
+  downgraded, and variants without experimental element-to-gene linkage are not reportable at all.
+  <span class="st v7">from V7</span></p>
+  <p>Read that as an inversion, the way V7 framed it: the honest claim is not "my work changes the
+  clinical call". It is <b>"the call currently cannot be made, and quantitative effect sizes with
+  uncertainty are the missing raw material."</b> Which is a better sentence anyway, because it is
+  true.</p>
+
+  <div class="sect">Layer 4 — patients, five to ten years, small and uncertain</div>
+  <div class="facts">
+    <div class="fr"><div class="fl">Both numbers, always together</div>
+      <p>In the only large cohort with a hard decomposition, <b>novel non-coding variants produced 9
+      of 533 diagnoses</b> — about 1.7% of diagnoses. A 2025 review <i>estimates</i> non-coding
+      variants account for <b>10–20% of cases left unsolved after exome sequencing</b>, but shows no
+      derivation. <span class="st v7">both from V7</span> <b>Measured ~2%. Estimated up to 10–20%.
+      True value unknown. Anyone quoting only the second number is overselling.</b></p></div>
+    <div class="fr no"><div class="fl">And the hard bound on drug claims</div>
+      <p>Genetic support raises a drug target's success rate 2.6-fold — but only 7.3% of
+      target-indication pairs have it, and critically <b>genetic effect size did not predict
+      success</b>. <span class="st v7">from V7</span> So do not build a story in which better effect
+      sizes produce better drugs. The published evidence does not support the link.</p></div>
+  </div>
+
+  <div class="sect">Layer 5 — the benefit to you, stated without flattery</div>
+  <p>Worth separating out, because it is the layer you can be most certain about and the one students
+  usually leave unsaid.</p>
+  <div class="facts">
+    <div class="fr ok"><div class="fl">A transferable skill, and this is the big one</div>
+      <p>What you would actually learn is <b>how to tell whether a model's numbers can be trusted</b>
+      — calibration, baselines, cross-dataset validation, pre-stating what would have counted as a
+      null result. That skill is identical in weather forecasting, credit risk, medical imaging,
+      materials, and every applied machine-learning job that exists. <b>It is also the single most
+      commonly missing skill in the papers V7's sweep went through.</b> You would come out able to read
+      any applied-ML paper and find its weakest claim in ten minutes.</p></div>
+    <div class="fr ok"><div class="fl">A real, checkable route into real work</div>
+      <p>V7 verified it: a public promoter-prediction challenge published in a major biotech journal
+      had over 110 teams, banned external data and ensembles, and <b>its consortium author list
+      includes a team named "High Schoolers" with high-school affiliations.</b> The winning model had
+      about two million parameters, and the resulting models were later shown to transfer to fly and
+      human assays. <span class="st v7">from V7</span> That is not inspiration-poster material — it is
+      a documented path.</p></div>
+    <div class="fr"><div class="fl">The honest ceiling</div>
+      <p>Three months of good work gets you an evaluation, calibration or audit contribution — real,
+      citable, correctly sized. Several years gets you benchmark or consortium co-authorship plus a
+      workshop paper. <b>Not a first-author paper in a top journal, and not a competitive frontier
+      model.</b> <span class="st v7">from V7</span></p></div>
+    <div class="fr ok"><div class="fl">And the thing that is true regardless of outcome</div>
+      <p>You will have read the primary literature on an open problem, found the gap yourself, and
+      been able to say why it is a gap. <b>Most people never do that once.</b> That is worth the winter
+      even if the result is a flat line.</p>
+    </div>
+  </div>
+
+  <div class="sect">What this will not do — condensed, so you never oversell</div>
+  <ul class="ins">
+    <li><b>It will not predict anything in a specific person's genome.</b> Across four models and 421
+    people, cross-individual expression correlations were centred near zero; another study found models
+    getting the <i>direction</i> of variant effects wrong across 839 people.
+    <span class="st v7">from V7</span> The model makers themselves say their model was not designed or
+    validated for personal genome prediction.</li>
+    <li><b>It will not handle redundancy.</b> Ten of ten single enhancer deletions were silent in one
+    mouse study; only pairs mattered. A per-element number cannot express that.</li>
+    <li><b>It will not describe gain-of-function or spatial-shift mechanisms</b>, which a scalar is
+    simply the wrong object for — see the limb enhancer.</li>
+    <li><b>It will not close the gap from expression change to phenotype.</b> Most natural expression
+    effects are under two-fold, and genetic effect size did not predict drug-target success.
+    <span class="st v7">from V7</span></li>
+    <li><b>It will not shorten anyone's diagnostic journey in the next five years.</b> V7's sentence
+    and it is the right one.</li>
+  </ul>
+</div>
+
+<!-- ===== DECIDE ===== -->
+<div class="panel" id="decide">
+  <h2>Decide</h2>
+  <p class="lede">You said you want to know why you are doing this before steering a direction. Here
+  is the case for, the case against, and the four checks that settle it — in the order they should
+  happen.</p>
+
+  <div class="box green">
+    <div class="bh">The case for pursuing it</div>
+    <p><b>The question is real and physically well-defined.</b> From the machine tab: a control
+    element's effect size is a burst rate — a rate constant encoded in sequence. That is a legitimate
+    prediction target, not a benchmark artefact.</p>
+    <p><b>It is the open half.</b> Ranking has progressed; sizing has not, and is worst beyond 100,000
+    letters where real disease loci live.</p>
+    <p><b>It is named as a grand challenge by people with no stake in your fair</b>, and the cheap
+    post-hoc route is the part the field has declined in print while proposing expensive retraining
+    instead. <span class="st v7">from V7</span></p>
+    <p><b>It costs nothing.</b> Public data, free model weights, a free GPU session. The only resource
+    you are spending is your winter.</p>
+    <p><b>And the skill transfers to everything.</b> Layer 5 above.</p>
+  </div>
+
+  <div class="box red">
+    <div class="bh">The case against, which V7 made and I am not softening</div>
+    <p><b>It is a re-analysis genre.</b> You generate no data of your own, and some judges correctly
+    discount that. Both computational-biology projects that reached the national talent search top
+    three paired computation with biology they produced.</p>
+    <p><b>The premise is shrinking.</b> Two model generations closed most of the calibration gap. Only
+    the long-distance slice survives, and that is the thinnest slice of your data.</p>
+    <p><b>There is a race.</b> The benchmark group's own repository says related fine-tuning work lives
+    in a separate project, and its lead author co-wrote the field's main open-problems review.</p>
+    <p><b>And the category evidence is uncomfortable.</b> Across 2024–2026 no genomics or
+    computational-biology project won a top award at the international fair; the comparable project
+    that won first place and $250,000 nationally was AI interpretability entered in
+    <i>computer science</i>. <span class="st v7">all four from V7</span></p>
+  </div>
+
+  <div class="sect">The four checks, in order, before any code</div>
+  <ol class="asm">
+    <li><b>Count the far-distance measured pairs, per gene.</b> Download the published file, confirm it
+    has one row per element-gene pair rather than only summary statistics, and count how many pairs
+    beyond 100,000 letters exist and across how many distinct genes. <b>That count decides whether
+    avenue 1 is a project or a footnote</b>, and it is an afternoon. <span class="st v7">from V7</span></li>
+    <li><b>Sweep the citation graphs by hand.</b> V7's novelty sweep could not reach the scholarly
+    citation graphs for the four key papers, and flagged that as the single surface where a competing
+    correction paper would most likely sit — noting that keyword search alone had already turned up two
+    occupiers, so expect more. Half a day in a browser. <span class="st v7">from V7</span></li>
+    <li><b>Check the one data question that gates avenue 6.</b> Does the public brain-vector atlas
+    publish quantitative expression levels, or only specificity calls? Thirty minutes, and it either
+    opens a quiet high-value avenue or closes it. <span class="st mine">my addition</span></li>
+    <li><b>Pick your second avenue now, not later.</b> This is the one genuinely new piece of advice in
+    this tab. Avenue 1's premise is shrinking and a funded group is nearby. <b>If you choose a backup
+    in December you pivot in February; if you choose one in February you stall.</b> On the evidence in
+    this document I would make that backup <b>avenue 2 (enhancer arithmetic)</b> if you want the most
+    fundamental question, or <b>avenue 4 (crops)</b> if you want the quietest water and the cleanest
+    benefit story.</li>
+  </ol>
+
+  <div class="box dark">
+    <div class="bh">The answer to "why am I doing this"</div>
+    <p class="big" style="color:#fff">Because cells control themselves with amounts, not switches;
+    because the amount is written in DNA we can read but cannot yet interpret; and because the
+    specific reason we cannot is that our models rank correctly and size wrongly — which is a fixable
+    kind of wrong, and nobody has fixed it.</p>
+    <p style="margin-top:14px">That is four clauses and it is the whole justification. If you can say
+    it from memory, you can open any conversation with any judge, mentor or professor, and you will
+    sound like someone who understands their own project rather than someone who was handed one.</p>
+  </div>
+
+  <div class="sect">What I would do next, if you want my recommendation plainly</div>
+  <p>Keep avenue 1 as the registered project — V7 is right that it has no outcome where you have
+  nothing to report, and the registration deadline is not negotiable. Run checks 1 and 2 this week.
+  Then spend one evening, no more, on avenue 2: load the published pair measurements, compute additive
+  versus multiplicative error on a few hundred pairs, and look at the plot. <b>If that plot shows
+  structure, you have a second project that is quieter, cheaper and more fundamental than your first
+  one — and you will know within one evening.</b></p>
+</div>
+
+<!-- ===== REFS ===== -->
+<div class="panel" id="refs">
+  <h2>References</h2>
+  <p>Everything new in V8, grouped by the argument it supports. <b>V7's reference list is not repeated
+  here and is not superseded</b> — it remains the place to look for the novelty sweep, the competition
+  dates, the clinical-interpretation sources and the model documentation. Items below were retrieved
+  on 29 November 2026.</p>
+
+  <div class="facts">
+    <div class="fr ok"><div class="fl">Read these four first — they are the mechanistic spine of the machine tab</div>
+      <p><b>1.</b> <a href="https://www.nature.com/articles/s41586-022-04570-y">Zuin, Roth, Zhan et al., "Nonlinear control of transcription through enhancer–promoter interactions," <i>Nature</i> 604:571–577 (2022)</a> — the distance experiment. Ten-fold output range from distance alone within one domain, roughly 4.5 to 45 RNA copies per cell, with an S-shaped relationship to contact probability. <b>Read the first two figures properly.</b><br>
+      <b>2.</b> <a href="https://www.nature.com/articles/s41580-019-0100-z">"Enhancers and promoters regulate burst kinetics," <i>Nature Reviews Molecular Cell Biology</i> (2019)</a> — the research-highlight summary of the single-cell allelic work: enhancers predominantly set burst <i>frequency</i>, core promoters set burst <i>size</i>. This is the fact your whole target variable rests on.<br>
+      <b>3.</b> <a href="https://www.cell.com/cell/fulltext/S0092-8674(16)30573-6">Fukaya, Lim &amp; Levine, "Enhancer Control of Transcriptional Bursting," <i>Cell</i> (2016)</a> — live imaging in fly embryos; strong enhancers produce more bursts of similar amplitude.<br>
+      <b>4.</b> <a href="https://www.cell.com/cell/fulltext/S0092-8674(22)00788-7">Collins, Glessner, Porcu et al., "A cross-disorder dosage sensitivity map of the human genome," <i>Cell</i> 185(16):3041–3055 (2022)</a> — 2,987 haploinsufficient and 1,559 triplosensitive genes, 648 uniquely triplosensitive. The dosage half of avenue 3.</p></div>
+
+    <div class="fr"><div class="fl">Enhancer arithmetic — avenue 2's foundation</div>
+      <p><a href="https://elifesciences.org/articles/65381">"Evidence for additive and synergistic action of mammalian enhancers during cell fate determination," <i>eLife</i> (2021)</a> — 348 genes regulated additively, 136 synergistically; the strongest enhancer's share was the same in both groups.<br>
+      <a href="https://www.cell.com/molecular-cell/fulltext/S1097-2765(26)00659-3">"Integration by parts: The multi-layered mechanisms of cis-regulatory control," <i>Molecular Cell</i> (2026)</a> — the review reporting that a screen of ~1 million fly enhancer fragment pairs found developmental enhancers followed a multiplicative model with saturation while housekeeping enhancers behaved additively. <b>Start here for avenue 2.</b><br>
+      <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11517252/">"Large-scale analysis of the integration of enhancer–enhancer signals by promoters"</a> — the mouse reporter version; enhancers combine sub-additively, additively, synergistically or redundantly depending on context, and spacing appears to matter.</p></div>
+
+    <div class="fr"><div class="fl">Scale of the problem — the funnel's top number</div>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/41501460/">Moore, Pratt, Fan et al., "An expanded registry of candidate cis-regulatory elements," <i>Nature</i> (Jan 2026)</a> — expansion to <b>2.37 million human and 967,000 mouse elements</b>, with functional characterisation data now covering over 90% of them.<br>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/7410828">ENCODE phase III, <i>Nature</i> 583:699–710 (2020)</a> — the original 926,535-element registry, for the before-and-after comparison.<br>
+      <a href="https://humantfs.ccbr.utoronto.ca/">Lambert, Jolma, Campitelli et al., "The Human Transcription Factors," <i>Cell</i> 172(4):650–665 (2018)</a> — the catalogue of 1,639 human DNA-binding control proteins.</p></div>
+
+    <div class="fr"><div class="fl">Therapy as a dial — layer 2 of the benefit argument</div>
+      <p><a href="https://link.springer.com/article/10.1007/s00018-026-06311-0">"Advances and clinical potential of epigenome editing," <i>Cellular and Molecular Life Sciences</i> (2026)</a> — the clinical inventory, including the hepatitis B programmes and a section specifically on using these tools for functional enhancer studies.<br>
+      <a href="https://innovativegenomics.org/news/crispr-clinical-trials-2026/">Innovative Genomics Institute, "CRISPR Clinical Trials: A 2026 Update"</a> — plain-language status across programmes; a useful cross-check, not a primary source.<br>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12981727/">"Rewriting the epigenome: CRISPR tools for biological discovery and therapeutics"</a> — the muscular dystrophy Phase I/II trial and the primate cholesterol data.</p></div>
+
+    <div class="fr hi"><div class="fl">Avenue 4 — crops</div>
+      <p><a href="https://www.cell.com/cell/fulltext/S0092-8674(17)30988-1">Rodríguez-Leal, Lemmon, Man, Bartlett &amp; Lippman, "Engineering Quantitative Trait Variation for Crop Improvement by Genome Editing," <i>Cell</i> (2017)</a> — promoter editing generating a continuous range of fruit size and locule number. <b>The paper that makes this avenue obvious.</b><br>
+      <a href="https://www.biorxiv.org/content/10.64898/2026.04.26.720828v1.full">"Massively parallel characterization and deep learning of enhancers in plant genomes" (preprint, 2026)</a> — over 350,000 sequences across four species; a model predicting enhancer strength at roughly 0.6–0.7 of variance in tobacco and 0.5 in maize. <b>Note: a preprint — cite it as such.</b><br>
+      <a href="https://www.pnas.org/doi/10.1073/pnas.2421738122">"Cross-species modeling of plant genomes at single-nucleotide resolution using a pretrained DNA language model," <i>PNAS</i></a> — the plant language model, trained on 16 genomes.<br>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13680586">"Precision Editing of Cis-Regulatory Elements Drives Crops Quantitative Traits Genetic Improvement" (2026)</a> — the review with a table of what has been edited in which crop and what happened.</p></div>
+
+    <div class="fr hi"><div class="fl">Avenue 6 — delivery vectors</div>
+      <p><a href="https://www.cell.com/neuron/fulltext/S0896-6273(25)00347-2">"Enhancer AAV toolbox for accessing and perturbing striatal cell types and circuits," <i>Neuron</i> (2025)</a> — ≥90% specificity across modalities; data public through the Allen Genetic Tools Atlas.<br>
+      <a href="https://elifesciences.org/reviewed-preprints/108640">"Enhancer-AAVs allow genetic access to oligodendrocytes and diverse populations of astrocytes across species"</a> — usually above 95% specificity, and the explicit note of <b>variable expression levels</b>. That phrase is the opening.<br>
+      <a href="https://alleninstitute.org/news/scientists-create-next-generation-of-tools-in-battle-against-brain-disease-the-armamentarium">Allen Institute, "The Armamentarium"</a> — the 1,000-vector release across eight studies, and the route to the public data.</p></div>
+
+    <div class="fr"><div class="fl">Avenue 7 — cancer</div>
+      <p><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/ijc.35424">Seufert et al., "Deregulated enhancer–promoter communication in cancer through altered nuclear architecture," <i>International Journal of Cancer</i> (2026)</a> — the clearest review, with the glioma, medulloblastoma and leukaemia cases.<br>
+      <a href="https://www.nature.com/articles/s41588-019-0564-y">"Disruption of chromatin folding domains by somatic genomic rearrangements in human cancer," <i>Nature Genetics</i> (2019)</a> — the systematic survey.</p></div>
+
+    <div class="fr"><div class="fl">Avenue 8 — human evolution</div>
+      <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13142994/">"Species-specific chromatin architecture and neurogenesis mediated by a human enhancer"</a> — states that roughly half of human accelerated regions are identified as neurodevelopmental enhancers, and works through one case in human, chimpanzee and mouse.<br>
+      <a href="https://academic.oup.com/gbe/article/10/1/166/4628140">"Human Accelerated Regions and Other Human-Specific Sequence Variations in the Context of Evolution and Their Relevance for Brain Development," <i>Genome Biology and Evolution</i></a> — the background review, including the human-versus-chimpanzee reporter comparison.<br>
+      <a href="https://www.biorxiv.org/content/10.1101/2024.06.25.600691v1.full">"Resolving the three-dimensional interactome of Human Accelerated Regions during human and chimpanzee neurodevelopment" (preprint)</a> — notes that reporter assays comparing these regions with primate versions already exist, which is your ground truth.</p></div>
+
+    <div class="fr"><div class="fl">Avenue 9 — from association to mechanism</div>
+      <p><a href="https://www.science.org/doi/10.1126/science.adh7699">Morris, Caragine, Daniloski et al., "Discovery of target genes and pathways at GWAS loci by pooled single-cell CRISPR screens," <i>Science</i> 380:eadh7699 (2023)</a> — 124 target genes for 91 non-coding blood-trait loci; 543 variants across 254 loci; targets in cis within 500 kb and trans networks beyond.</p></div>
+
+    <div class="fr"><div class="fl">Avenue 10 — designing DNA</div>
+      <p><a href="https://www.nature.com/articles/s41586-023-06936-2">Taskiran, Spanier, Dickmänken et al., "Cell-type-directed design of synthetic enhancers," <i>Nature</i> 626:212–220 (2024)</a> — synthetic elements designed from random sequence, working in fly brains and human cell lines; dual-targeting and sub-50-letter minimal versions.<br>
+      <a href="https://www.cell.com/cell-systems/fulltext/S2405-4712(25)00135-8">"Iterative deep learning design of human enhancers exploits condensed sequence grammar to achieve cell-type specificity," <i>Cell Systems</i> (2025)</a> — the design-measure-retrain loop, and the report that 27 of 40 designed elements validated as target-specific.<br>
+      <a href="https://academic.oup.com/nar/article/52/21/13447/7825962">The DREAM design framework, <i>Nucleic Acids Research</i> 52(21):13447</a> — a second approach, including silencers.</p></div>
+
+    <div class="fr"><div class="fl">Avenue 5 — cell-state resolution</div>
+      <p><a href="https://www.nature.com/articles/s41592-026-03102-0">"Decoding sequence determinants of gene expression in diverse cellular and disease states," <i>Nature Methods</i> (2026)</a> — predicts cell-type- and condition-specific expression from sequence, scores non-coding variants at cell-type resolution, and designs context-specific elements.<br>
+      <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12615262/">"scooby: modeling multimodal genomic profiles from DNA sequence at single-cell resolution," <i>Nature Methods</i> (Oct 2025)</a> — single-cell resolution profiles, and resolving bulk variant effects down to individual cell types.</p></div>
+
+    <div class="fr"><div class="fl">Avenue 11 — the virtual cell</div>
+      <p><a href="https://arcinstitute.org/news/virtual-cell-model-state">Arc Institute, "Arc Institute's first virtual cell model: State"</a> — trained on observational data from nearly 170 million cells and perturbation data from over 100 million across 70 cell lines.<br>
+      <a href="https://arcinstitute.org/news/virtual-cell-challenge-2026">Arc Institute, "The 2026 Virtual Cell Challenge"</a> — the task definition: predict knockdown responses in cell lines never seen perturbed, from the unperturbed state alone.</p></div>
+
+    <div class="fr"><div class="fl">The grand-challenge framing</div>
+      <p><a href="https://www.sanger.ac.uk/wp-content/uploads/2026-Google-DeepMind-Fellowship-Grand-Challenges-booklet-FINAL.pdf">Google DeepMind Fellowship in Genomics and AI, Grand Challenges 2026 (Wellcome Sanger Institute)</a> — six grand challenges, one of which is solving the gene regulatory code across life.<br>
+      <a href="https://www.cell.com/cell-reports/fulltext/S2211-1247(20)30616-1">Agarwal &amp; Shendure, "Predicting mRNA Abundance Directly from Genomic Sequence Using Deep Convolutional Neural Networks," <i>Cell Reports</i> (2020)</a> — proposes sequence-only cell-type-specific expression prediction as a grand challenge, and notes how much variation remains unexplained.</p></div>
+
+    <div class="fr no"><div class="fl">What V8 did not verify — read this before quoting anything</div>
+      <p><b>Three novelty claims in the avenues tab are mine and unchecked:</b> that nobody predicts
+      which combination rule a gene follows (avenue 2), that nobody has joined the dosage map to the
+      effect-size catalogue (avenue 3), and that nobody has calibrated effect sizes on
+      single-cell-resolution models (avenue 5). <b>Each needs the same treatment V7 gave avenue 1 —
+      a real sweep — before it goes in an abstract.</b></p>
+      <p><b>Two sources are preprints</b> and must be cited as such: the plant enhancer model and the
+      human-accelerated-region interactome work.</p>
+      <p><b>The avenue map's positions are judgement, not measurement.</b> So is the claim that avenues
+      2, 3 and 4 are "quieter" — that is an impression from one session's searching, not a survey.</p>
+      <p><b>The ~1 million fly enhancer pair figure comes from a 2026 review describing that screen,
+      not from the screen's own paper</b>, which I did not read. Trace it before quoting.</p>
+      <p><b>The burst-kinetics fact is cited here from a research highlight</b> summarising the primary
+      single-cell allelic study. Get the primary paper before you build a poster on it.</p></div>
+  </div>
+</div>
+
+<footer>
+  <p><b>Tarun-Comp-5 · V8 · 29 November 2026.</b> V8 answers the question V1–V7 never did:
+  <i>why is this a biological question, and what else could it be pointed at?</i> It adds a
+  first-principles mechanism chapter built up over fourteen steps, a dose-response argument extended
+  with the fact that gene-dialling therapies are now in clinical trials, a map of twelve avenues in
+  biology with three new project ideas, five reusable move-shapes, and a four-layer benefit claim.
+  <b>Nothing from V7 is removed or superseded</b> — V7 remains the source for the novelty sweep, the
+  competition calendar, the project designs and the feasibility detail. Claims are tagged by origin:
+  <span class="st lit">literature</span> retrieved and read this session,
+  <span class="st v7">from V7</span> carried over with its original caveats, and
+  <span class="st mine">mine</span> my own argument or inference, unverified.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var ids = ['start','machine','number','gap','avenues','moves','benefit','decide','refs'];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabgrp a[data-p]'));
+  function show(id, scroll){
+    if (ids.indexOf(id) === -1) { id = 'start'; }
+    ids.forEach(function(x){
+      var el = document.getElementById(x);
+      if (el) { el.className = (x === id) ? 'panel on' : 'panel'; }
+    });
+    tabs.forEach(function(a){
+      if (a.getAttribute('data-p') === id) { a.setAttribute('aria-current','true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+    if (scroll) { window.scrollTo(0,0); }
+  }
+  function current(){
+    var hash = (location.hash || '').replace(/^#/,'');
+    return ids.indexOf(hash) === -1 ? 'start' : hash;
+  }
+  show(current(), false);
+  window.addEventListener('hashchange', function(){ show(current(), true); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').replace(/^#/,'');
+    if (ids.indexOf(id) === -1) return;
+    if (id === current()) { e.preventDefault(); show(id, true); }
+  }, false);
+})();
+</script>
+</body>
+</html>

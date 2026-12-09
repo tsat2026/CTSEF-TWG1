@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# outputs you create when rerunning (the committed logs in analysis/runs stay)
+*-RERUN-local.xlsx
+rerun-*.txt
+# Morris GPU run outputs and caches (large; regenerate)
+MORRIS/results/
+.cache/
+*.fa
+*.fa.gz
+*.fai
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+~$*

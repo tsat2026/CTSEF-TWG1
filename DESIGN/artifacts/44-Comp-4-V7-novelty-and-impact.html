@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarun-Comp-4 V7 — Novelty and impact</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1d23; --ink-2:#424954; --ink-3:#717886;
+  --bg:#fdfcfa; --card:#fff; --rule:#e5e2db;
+  --blue:#2f5fa8; --blue-bg:#eef3fb;
+  --green:#116b43; --green-bg:#ecf7f0;
+  --red:#b31f28; --red-bg:#fdf0f0;
+  --amber:#96590a; --amber-bg:#fdf6e8;
+}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.66;
+  overflow-x:hidden;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px 110px}
+svg{max-width:100%;height:auto;display:block}
+a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+
+header{padding:40px 0 24px}
+.kicker{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  margin-bottom:12px;font-weight:600}
+h1{font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:clamp(29px,6.4vw,42px);
+  line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+.standfirst{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(17px,2.8vw,20px);
+  line-height:1.5;color:var(--ink-2);margin:0}
+
+/* TABS */
+.tabwrap{position:sticky;top:0;z-index:30;background:rgba(253,252,250,.97);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:12px 0 10px;margin-bottom:6px}
+.tabwrap .in{max-width:780px;margin:0 auto;padding:0 20px}
+.tabgrp{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:7px}
+.tabgrp:last-child{margin-bottom:0}
+.tablbl{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin-right:4px;flex:0 0 auto}
+.tabgrp a{font-size:13px;color:var(--ink-2);text-decoration:none;padding:5px 11px;
+  border-radius:15px;background:#f1efe9;font-weight:500;border:1px solid transparent}
+.tabgrp a:hover{background:#e4e1d8}
+.tabgrp a[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabgrp.proj a[aria-current="true"]{background:var(--green);border-color:var(--green)}
+.tabgrp.comp a[aria-current="true"]{background:var(--blue);border-color:var(--blue)}
+
+.panel{display:none;padding-top:30px}
+.panel.on{display:block}
+
+h2{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(24px,4.4vw,32px);line-height:1.16;
+  margin:0 0 8px;letter-spacing:-.015em;font-weight:700}
+.ptag{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  margin-bottom:9px;display:inline-block;padding:3px 9px;border-radius:12px}
+.ptag.lead{background:var(--green-bg);color:var(--green)}
+.ptag.next{background:var(--blue-bg);color:var(--blue)}
+.ptag.maybe{background:var(--amber-bg);color:var(--amber)}
+.ptag.risk{background:var(--red-bg);color:var(--red)}
+h3{font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:700;margin:32px 0 10px;line-height:1.3}
+.sect{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--blue);margin:34px 0 8px}
+p{margin:0 0 16px}
+hr{border:none;border-top:1px solid var(--rule);margin:36px 0}
+
+.box{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;margin:20px 0}
+.box.blue{background:var(--blue-bg);border-color:#cfdcf1}
+.box.green{background:var(--green-bg);border-color:#c6e3d1}
+.box.red{background:var(--red-bg);border-color:#f2cdcd}
+.box.amber{background:var(--amber-bg);border-color:#efdfbb}
+.box .bh{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:9px}
+.box.blue .bh{color:var(--blue)} .box.green .bh{color:var(--green)}
+.box.red .bh{color:var(--red)} .box.amber .bh{color:var(--amber)}
+.box p:last-child{margin-bottom:0}
+.big{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(19px,3.2vw,23px);line-height:1.4;margin:0}
+
+ol.fp{counter-reset:f;list-style:none;padding:0;margin:14px 0 0}
+ol.fp li{counter-increment:f;position:relative;padding:0 0 16px 40px}
+ol.fp li::before{content:counter(f);position:absolute;left:0;top:0;width:26px;height:26px;
+  border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+ol.fp li:last-child{padding-bottom:0}
+ol.asm{counter-reset:a;list-style:none;padding:0;margin:14px 0 0}
+ol.asm li{counter-increment:a;position:relative;padding:0 0 16px 40px}
+ol.asm li::before{content:counter(a);position:absolute;left:0;top:0;width:26px;height:26px;
+  border-radius:7px;background:var(--green);color:#fff;font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+ol.asm li:last-child{padding-bottom:0}
+ul.ins{list-style:none;padding:0;margin:14px 0 0}
+ul.ins li{position:relative;padding:0 0 14px 24px}
+ul.ins li::before{content:"";position:absolute;left:4px;top:10px;width:7px;height:7px;
+  border-radius:50%;background:var(--amber)}
+ul.ins li:last-child{padding-bottom:0}
+ul.plain{padding-left:22px;margin:0 0 16px} ul.plain li{margin:8px 0}
+
+.facts{margin:16px 0;border:1px solid var(--rule);border-radius:11px;overflow:hidden;background:var(--card)}
+.fr{padding:14px 18px;border-bottom:1px solid #f0eee8}
+.fr:last-child{border-bottom:none}
+.fr .fl{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:5px}
+.fr p{font-size:15.5px;margin:0;line-height:1.55}
+.fr.ok{background:var(--green-bg)} .fr.ok .fl{color:var(--green)}
+.fr.no{background:var(--red-bg)} .fr.no .fl{color:var(--red)}
+
+.bars{margin:16px 0;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(80px,130px) 1fr minmax(48px,auto);gap:9px;align-items:center}
+.bar .bn{font-size:13px;color:var(--ink-2)} .bar .bv{font-size:13px;text-align:right}
+.bar .bt{background:#eceae3;border-radius:4px;height:14px;overflow:hidden}
+.bar .bf{height:100%;background:var(--blue);border-radius:4px}
+.bar .bf.hi{background:var(--green)} .bar .bf.lo{background:var(--amber)}
+@media(max-width:520px){.bar{grid-template-columns:1fr auto}.bar .bt{grid-column:1/-1;order:3}}
+
+figure{margin:24px 0}
+.fw{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px 14px}
+figcaption{font-size:14px;color:var(--ink-3);margin-top:11px;line-height:1.55}
+
+.idx{display:grid;gap:10px;margin:18px 0}
+.idxc{display:block;background:var(--card);border:1px solid var(--rule);border-radius:11px;
+  padding:16px 18px;text-decoration:none;color:inherit}
+.idxc:hover{border-color:var(--blue);background:var(--blue-bg)}
+.idxc .in1{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
+.idxc .in2{font-family:'Source Serif 4',Georgia,serif;font-size:18px;font-weight:700;margin:4px 0 5px;line-height:1.3}
+.idxc .in3{font-size:15px;color:var(--ink-2);line-height:1.5}
+footer{margin-top:60px;padding-top:22px;border-top:2px solid var(--ink);font-size:14px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="kicker">Tarun-Comp-4 · V7 · 29 Nov 2026</div>
+  <h1>Six projects, five competitions</h1>
+  <p class="standfirst">The same material indexed two ways. Pick a <b>project</b> to see its first
+  principles, how it assembles, what the stress test taught us, the punchline, whether it's actually
+  doable, and its references. Pick a <b>competition</b> to see which projects fit it and by when.
+  <b>New in V7:</b> a <a href="#novelty" data-p="novelty">full novelty review</a> — five research runs,
+  what is already taken and what is genuinely open — and an
+  <a href="#impact" data-p="impact">impact chain</a> built from first principles, with the claim bounded
+  honestly rather than inflated. <b><a href="#p15" data-p="p15">P1.5</a></b> remains the pick.</p>
+</header>
+</div>
+
+<div class="tabwrap"><div class="in">
+  <div class="tabgrp">
+    <span class="tablbl">Basics</span>
+    <a href="#start" data-p="start">Overview</a>
+    <a href="#science" data-p="science">The science</a>
+    <a href="#past" data-p="past">What won before</a>
+    <a href="#honest" data-p="honest">Honest take</a>
+    <a href="#novelty" data-p="novelty">Novelty review</a>
+    <a href="#impact" data-p="impact">Impact on biology</a>
+    <a href="#refs" data-p="refs">All references</a>
+  </div>
+  <div class="tabgrp proj">
+    <span class="tablbl">By project</span>
+    <a href="#p1" data-p="p1">P1 Shrinking</a>
+    <a href="#p15" data-p="p15">P1.5 Build the fix</a>
+    <a href="#p2" data-p="p2">P2 Inside</a>
+    <a href="#p3" data-p="p3">P3 Ablations</a>
+    <a href="#p4" data-p="p4">P4 How many</a>
+    <a href="#p5" data-p="p5">P5 Missing numbers</a>
+  </div>
+  <div class="tabgrp comp">
+    <span class="tablbl">By competition</span>
+    <a href="#c-isef" data-p="c-isef">CSEF → ISEF</a>
+    <a href="#c-vcc" data-p="c-vcc">Virtual Cell</a>
+    <a href="#c-sts" data-p="c-sts">STS 2028</a>
+    <a href="#c-shops" data-p="c-shops">Workshops</a>
+    <a href="#c-out" data-p="c-out">Ruled out</a>
+  </div>
+</div></div>
+
+<div class="wrap">
+
+<!-- ===== OVERVIEW ===== -->
+<div class="panel" id="start">
+  <h2>Overview</h2>
+
+  <div class="box red">
+    <div class="bh">One thing has a hard deadline</div>
+    <p><b>Tuesday 1 December 2026, 11:59 pm</b> — <a href="https://ctsciencefair.org/important-dates/">Connecticut
+    Science &amp; Engineering Fair</a> project registration closes, through your school. You do
+    <b>not</b> need a finished project to register — you need a registered one. Miss it and there is
+    no CT fair in 2027, which means no <a href="https://www.societyforscience.org/isef/">ISEF</a>
+    either. Register <b>P1</b>. <a href="#c-isef">Details</a></p>
+  </div>
+
+  <p>There are six real projects here. Two are for the science fair, two are for the Virtual Cell
+  Challenge next summer, and one is probably already taken — which is worth knowing before you spend
+  a month on it.</p>
+
+  <div class="idx">
+    <a class="idxc" href="#p1" data-p="p1">
+      <div class="in1">P1 · lead · start here</div>
+      <div class="in2">Fix the shrinking</div>
+      <div class="in3">These models rank far-away DNA switches correctly and then shrink them. Measure
+      the shrink, build the correction, show it works on an experiment it never saw. Free, laptop, no
+      lab.</div>
+    </a>
+    <a class="idxc" href="#p15" data-p="p15">
+      <div class="in1">P1.5 · the one that builds something</div>
+      <div class="in2">Learn the correction from the model's insides</div>
+      <div class="in3">Everyone who has tried to fix these predictions worked on the model's output.
+      Nobody has reached into its middle layers. Do that, train a corrector on what's in there, and
+      beat the established tools on their own benchmarks. This is the <a href="#p15" data-p="p15">one
+      shaped like the projects that actually win</a>.</div>
+    </a>
+    <a class="idxc" href="#p2" data-p="p2">
+      <div class="in1">P2 · next year</div>
+      <div class="in2">Look inside the model</div>
+      <div class="in3">Is the information about far switches missing, or present and thrown away? Two
+      fixes with wildly different prices, and nobody knows which is needed. Same shape as a project
+      that won $250,000.</div>
+    </a>
+    <a class="idxc" href="#p3" data-p="p3">
+      <div class="in1">P3 · Virtual Cell lead</div>
+      <div class="in2">The ablations nobody ran</div>
+      <div class="in3">The organisers published a post-mortem saying someone needs to find out which
+      part of the winning pipelines mattered. Nobody has. The winners scored worse than copying an
+      answer from another cell type.</div>
+    </a>
+    <a class="idxc" href="#p4" data-p="p4">
+      <div class="in1">P4 · pairs with P3</div>
+      <div class="in2">How many genes actually respond</div>
+      <div class="in3">Everyone over-predicts by 10 to 100 times. Predict the count from the untouched
+      cells and you turn a model's output into a list a lab would actually order.</div>
+    </a>
+    <a class="idxc" href="#p5" data-p="p5">
+      <div class="in1">P5 · check before starting</div>
+      <div class="in2">The three missing numbers</div>
+      <div class="in3">A preprint from July already did most of this. Three numbers it skipped are
+      still open — including the comparison that decides whether any of it beats guessing. Verify
+      before committing.</div>
+    </a>
+  </div>
+
+  <div class="box blue">
+    <div class="bh">What all five have in common</div>
+    <p>Every one of them asks the same question in a different place: <b>a model gets some number
+    wrong — is that number recoverable from information the model already has?</b></p>
+    <p>If yes, the fix is small and you ship a tool. If no, you have found a real limit and that is
+    publishable too. <b>There is no version of any of these where you end up with nothing to
+    report</b>, which is the single best property a school-year project can have.</p>
+  </div>
+
+  <p>Start with <a href="#science" data-p="science">the science</a> if none of the above means anything
+  yet — it builds up from "what is a gene" in nine steps, and takes about ten minutes.</p>
+</div>
+
+<!-- ===== SCIENCE ===== -->
+<div class="panel" id="science">
+  <h2>The science, built up from nothing</h2>
+  <p>Nine steps. Each one only uses words the step before it explained. Everything in the projects
+  rests on this, so it is worth the ten minutes.</p>
+
+  <ol class="fp">
+    <li><b>A gene has switches, and some are far away.</b> A gene is a stretch of DNA that tells a
+    cell to make a protein. It doesn't decide when to turn on — other stretches of DNA do. Some sit
+    right beside it; others sit tens or hundreds of thousands of letters away and still reach over and
+    turn it up. The far ones are called <b>enhancers</b>. That's the only jargon you need.</li>
+    <li><b>You can measure what a switch is worth.</b> Take a living cell, use CRISPR to switch off
+    one enhancer, measure how much less of the gene's product the cell makes. Drops by 30%? That
+    switch was worth 30%. Two 2019 studies did this thousands of times in a leukaemia cell line called
+    K562 — the <b>Fulco</b> and <b>Gasperini</b> datasets. Fulco tested 4,662 pairs and found 109
+    clear hits; Gasperini found 664, of which 470 are high-confidence. This is the ground truth.</li>
+    <li><b>Doing that everywhere is impossible, so people built AI models.</b> The experiment is slow,
+    expensive, and only works in cells you can grow in a dish — while human DNA is three billion
+    letters with millions of possible switches. So models were trained to read raw DNA and predict
+    what a cell does with it: <b>Enformer</b> (2021), <b>Borzoi</b> (2024),
+    <a href="https://doi.org/10.1038/s41586-025-10014-0">AlphaGenome</a> (Jan 2026) and
+    <a href="https://doi.org/10.64898/2026.11.11.765857">AlphaGenome 2</a> (Nov 2026).</li>
+    <li><b>There are two different questions you can ask one — and this is the whole thing.</b>
+    <i>Question A, yes or no:</i> does this switch control that gene at all? <i>Question B, how much:</i>
+    if I break it, how far does the gene drop? They feel identical. They are not.</li>
+    <li><b>On Question B every model guesses too low, and worse the further out you go.</b> Two
+    researchers at Cold Spring Harbor
+    <a href="https://genomicsxai.github.io/blogs/2026-007/">tested six models</a> against the real
+    measurements. All six underestimate. The best, AlphaGenome 2, recovers about <b>90%</b> of the
+    real effect within 100,000 letters and <b>less than half</b> beyond that. This was first shown for
+    Enformer in 2023 by <a href="https://doi.org/10.1186/s13059-023-02899-9">Karollus, Mauermeier and
+    Gagneur</a>: real drop about 20%, predicted about 4%. Five times too small, peer-reviewed.</li>
+    <li><b>But on Question A the newest model got <i>better</i> at exactly those far switches.</b> So
+    it knows <i>that</i> a distant switch matters better than ever, while staying bad at <i>how
+    much</i>. People treat that as a real discovery about what these models understand.</li>
+    <li><b>Here's why that might not be a discovery at all.</b> The yes/no question is scored by a
+    measure that only looks at <b>order</b> — which switches ranked above which. Not sizes. So if
+    every prediction is in the right order but ten times too small, the order is perfect and the sizes
+    are all wrong. You get "great at A, awful at B" <b>automatically, from arithmetic</b>, with
+    nothing interesting happening inside the model.</li>
+    <li><b>Nobody has checked.</b> To know, you'd compute both scores on the <i>same</i> predictions,
+    <i>same</i> switches, <i>same</i> distance groups. No published study does. The yes/no numbers come
+    from one piece of work and the how-much numbers from another, with different software and different
+    distance groupings.</li>
+    <li><b>And it matters, because this is used on real patients' DNA.</b> Researchers use these models
+    to guess which DNA changes cause disease. If a model is systematically too small and worse further
+    out, then <b>genuinely disease-causing switches far from their gene get waved away</b>. A 2026
+    paper by Drusinsky and Pollard found exactly that: the variants AlphaGenome underestimates are the
+    far-away ones.</li>
+  </ol>
+
+  <figure>
+    <div class="fw">
+      <svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five switches ranked identically but ten times smaller: order score perfect, size score terrible">
+        <text x="12" y="18" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1a1d23">What really happened</text>
+        <line x1="12" y1="118" x2="300" y2="118" stroke="#e5e2db"/>
+        <g fill="#2f5fa8"><rect x="30" y="38" width="30" height="80" rx="3"/><rect x="78" y="58" width="30" height="60" rx="3"/><rect x="126" y="48" width="30" height="70" rx="3"/><rect x="174" y="88" width="30" height="30" rx="3"/><rect x="222" y="73" width="30" height="45" rx="3"/></g>
+        <g font-family="Inter,sans-serif" font-size="11" fill="#717886"><text x="45" y="134" text-anchor="middle">1st</text><text x="93" y="134" text-anchor="middle">3rd</text><text x="141" y="134" text-anchor="middle">2nd</text><text x="189" y="134" text-anchor="middle">5th</text><text x="237" y="134" text-anchor="middle">4th</text></g>
+        <text x="12" y="178" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1a1d23">The model's guess — same order, 10x too small</text>
+        <line x1="12" y1="268" x2="300" y2="268" stroke="#e5e2db"/>
+        <g fill="#96590a"><rect x="30" y="260" width="30" height="8" rx="2"/><rect x="78" y="262" width="30" height="6" rx="2"/><rect x="126" y="261" width="30" height="7" rx="2"/><rect x="174" y="265" width="30" height="3" rx="2"/><rect x="222" y="263.5" width="30" height="4.5" rx="2"/></g>
+        <g font-family="Inter,sans-serif" font-size="11" fill="#717886"><text x="45" y="284" text-anchor="middle">1st</text><text x="93" y="284" text-anchor="middle">3rd</text><text x="141" y="284" text-anchor="middle">2nd</text><text x="189" y="284" text-anchor="middle">5th</text><text x="237" y="284" text-anchor="middle">4th</text></g>
+        <rect x="336" y="38" width="310" height="96" rx="9" fill="#ecf7f0" stroke="#c6e3d1"/>
+        <text x="352" y="66" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#116b43">Question A — yes/no score</text>
+        <text x="352" y="92" font-family="'Source Serif 4',Georgia,serif" font-size="22" font-weight="700" fill="#116b43">Perfect</text>
+        <text x="352" y="116" font-family="Inter,sans-serif" font-size="12.5" fill="#424954">The order never changed</text>
+        <rect x="336" y="172" width="310" height="96" rx="9" fill="#fdf0f0" stroke="#f2cdcd"/>
+        <text x="352" y="200" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#b31f28">Question B — how-much score</text>
+        <text x="352" y="226" font-family="'Source Serif 4',Georgia,serif" font-size="22" font-weight="700" fill="#b31f28">Terrible</text>
+        <text x="352" y="250" font-family="Inter,sans-serif" font-size="12.5" fill="#424954">Every size is 10x off</text>
+      </svg>
+    </div>
+    <figcaption>The same five switches, twice. Nothing about the model's understanding changed between
+    the rows — only the scale. Yet one score stays perfect and the other falls apart.
+    <b>That is why the "discovery" in step 6 might be arithmetic.</b></figcaption>
+  </figure>
+
+  <div class="box blue">
+    <div class="bh">Four rules that keep any of these projects honest</div>
+    <ul class="plain">
+      <li><b>Always compare to something.</b> A score alone means nothing. Compare to the dumbest
+      possible guess and say by how much you beat it.</li>
+      <li><b>Bigger models are not a contribution.</b> Two years of competition results say size isn't
+      the bottleneck. "I made it bigger" is the most punished move available.</li>
+      <li><b>Check against a different experiment.</b> Not a different slice of the same data — a
+      genuinely different measurement.</li>
+      <li><b>A "no" is a real answer, but only if your test could have found a "yes".</b> Say in
+      advance how big an effect you could have detected.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== P1 ===== -->
+<div class="panel" id="p1">
+  <span class="ptag lead">Project 1 · lead · register this one</span>
+  <h2>Fix the shrinking</h2>
+
+  <div class="box green">
+    <div class="bh">Punchline</div>
+    <p class="big">These DNA models are not blind to far-away switches — they rank them correctly and
+    then systematically shrink them. I measure the shrinking, build the correction, and show it
+    transfers between two completely separate CRISPR experiments.</p>
+  </div>
+
+  <p>Said as a question, which is the better opening line in conversation: <i>scientists say an AI
+  model is good at one question about DNA and bad at another, and I think the comparison is broken
+  because of how the two questions are scored — I can test that in one graph.</i> Keep both. The
+  question is what you're curious about; the claim is what you found.</p>
+
+  <div class="sect">If the data is already published, what is the work?</div>
+  <p>This is the first thing a judge will ask, so here is the honest answer as an inventory of what
+  exists and what doesn't.</p>
+  <div class="facts">
+    <div class="fr"><div class="fl">What the Zenodo file gives you</div><p>For every switch–gene pair: the <b>real measured drop</b> from the CRISPR experiment, and each of six models' <b>predicted drop</b>, plus the code that produced them. What it <i>reports</i> is overall correlations, and the statement that AlphaGenome 2 recovers about 90% of the real effect within 100,000 letters and under half beyond.</p></div>
+    <div class="fr no"><div class="fl">What is missing — the other half of the comparison</div><p>The yes/no score was <b>never computed on these pairs</b>. The numbers people cite when they say AlphaGenome 2 got better at distant switches come from DeepMind's own papers, on a <b>different benchmark</b>, with a different pair list, different distance groupings, a different way of asking the model, and different software.</p></div>
+    <div class="fr no"><div class="fl">So where does the famous claim actually live?</div><p><b>Nowhere.</b> It lives in the gap between two documents — in the reader's head. Nobody has ever put the two scores on the same rows. That absence is the opening, and it costs nothing to walk through.</p></div>
+  </div>
+
+  <div class="box blue">
+    <div class="bh">The three things you compute that do not currently exist</div>
+    <p><b>One.</b> The yes/no score, on the Zenodo pairs, by distance. The screens already tell you which pairs are real, so you have the labels. <b>That number does not exist anywhere today.</b></p>
+    <p><b>Two.</b> The scaling test — proving on the actual numbers that the two scores cannot be compared the way people are comparing them.</p>
+    <p><b>Three.</b> The one that matters most: <b>for each distance band, the size error and the ranking quality side by side.</b> The file gives you overall correlations and a size-error-by-distance statement. It does not give you both together, band by band.</p>
+  </div>
+
+  <div class="sect">First principles</div>
+  <ol class="fp">
+    <li>A switch's worth is a <b>measurable quantity</b> — switch it off, watch the gene drop, record
+    the number. That measurement exists for thousands of pairs already.</li>
+    <li>A model's prediction of that quantity can be wrong in <b>two independent ways</b>: wrong
+    order (it can't tell which switches matter more) or wrong scale (right order, all too small).</li>
+    <li>These are not the same failure and they do not have the same fix. Wrong order means the model
+    doesn't know. Wrong scale means it knows and is miscalibrated.</li>
+    <li>The yes/no score reads <b>order only</b>. Multiply every prediction by a constant and that
+    score cannot move, by construction.</li>
+    <li>So a model that is right-order and too-small scores <b>perfectly on yes/no and terribly on
+    how-much, automatically</b> — no interesting property of the model required.</li>
+    <li>The field is currently reading that automatic pattern as a discovery about distant switches.</li>
+    <li>Nobody has computed both scores on one aligned set of rows, so nobody has separated the two
+    failures. <b>That is the hole.</b></li>
+  </ol>
+
+  <div class="sect">Assembly — what you actually do</div>
+  <ol class="asm">
+    <li><b>Download the published numbers, and check their shape.</b> The Cold Spring Harbor team put
+    their predictions and the real measurements on
+    <a href="https://zenodo.org/records/24198935">Zenodo</a> with
+    <a href="https://github.com/Al-Murphy/seq2func_crispri_eval">code on GitHub</a>. Use version 6 —
+    it has all six models. Confirm it holds <b>one row per switch–gene pair</b> rather than only
+    summary statistics; five minutes, and it decides the shape of everything below. You are not
+    running any AI model in this step. It is a spreadsheet.</li>
+    <li><b>Compute both scores on the same rows.</b> One model, one set of pairs, one set of distance
+    groups. The screens already tell you which pairs are real, so you have the labels — rank every
+    pair by predicted effect and measure how well that ranking recovers the real ones.
+    <b>Nobody has done this on a single aligned set, and doing it is the entire contribution.</b></li>
+    <li><b>Run the scaling test.</b> Multiply every prediction by 0.1, then 0.5, then 2, then 10, and
+    plot both scores against the multiplier. <b>If the yes/no line is flat and the how-much line
+    slides, you have proved the gap is arithmetic.</b> If the yes/no line moves too, something real is
+    going on and you have found it.</li>
+    <li><b>Split "wrong size" from "wrong order", band by band.</b> If the ordering holds while the
+    sizes shrink, the model is badly <i>calibrated</i>, not blind — a completely different headline
+    from the one in circulation. This is the measurement the whole project turns on.</li>
+    <li><b>Check whether the two tests even used different data.</b> The yes/no benchmark may be built
+    from the same K562 experiments as the how-much benchmark. If so the two aren't independent at all,
+    which is a separate problem worth reporting.</li>
+    <li><b>If it's the scaling branch — build the correction.</b> One factor per distance band, fitted
+    on the Gasperini screen. This is the step that turns a finding into a tool someone else can
+    use.</li>
+    <li><b>Test the correction on data it has never seen.</b> Apply it untouched to the Fulco screen —
+    different lab, different method, years apart. If it still works, it's a property of the models
+    rather than of one dataset.</li>
+    <li><b>Add the honesty checks.</b> Re-run leaving out one gene at a time so you can put error bars
+    on everything. Then shuffle the labels <i>within</i> each distance band — if your result survives
+    shuffling you measured distance, not switch strength, and you caught your own mistake before a
+    judge did.</li>
+  </ol>
+
+  <figure>
+    <div class="fw">
+      <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fork: does the ranking hold at distance">
+        <rect x="150" y="12" width="380" height="58" rx="10" fill="#eef3fb" stroke="#cfdcf1"/>
+        <text x="340" y="38" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#2f5fa8">Far-away switches: does the model still</text>
+        <text x="340" y="57" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#2f5fa8">rank them in the right order?</text>
+        <path d="M250,70 L250,96 L150,96 L150,120" fill="none" stroke="#424954" stroke-width="1.5"/>
+        <path d="M430,70 L430,96 L530,96 L530,120" fill="none" stroke="#424954" stroke-width="1.5"/>
+        <text x="186" y="112" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#116b43">YES</text>
+        <text x="482" y="112" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#b31f28">NO</text>
+        <rect x="18" y="120" width="264" height="196" rx="10" fill="#ecf7f0" stroke="#c6e3d1"/>
+        <text x="36" y="146" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#116b43">It is only badly scaled</text>
+        <text x="36" y="172" font-family="Inter,sans-serif" font-size="12.5" fill="#424954">The model knows which distant</text>
+        <text x="36" y="190" font-family="Inter,sans-serif" font-size="12.5" fill="#424954">switches matter. It just shrinks</text>
+        <text x="36" y="208" font-family="Inter,sans-serif" font-size="12.5" fill="#424954">all of them by about the same</text>
+        <text x="36" y="226" font-family="Inter,sans-serif" font-size="12.5" fill="#424954">amount.</text>
+        <text x="36" y="256" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#116b43">So: one correction number per</text>
+        <text x="36" y="274" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#116b43">distance band fixes it.</text>
+        <text x="36" y="298" font-family="Inter,sans-serif" font-size="12.5" fill="#424954">You ship a tool.</text>
+        <rect x="398" y="120" width="264" height="196" rx="10" fill="#fdf0f0" stroke="#f2cdcd"/>
+        <text x="416" y="146" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#b31f28">It is genuinely blind</text>
+        <text x="416" y="172" font-family="Inter,sans-serif" font-size="12.5" fill="#424954">The model cannot tell which</text>
+        <text x="416" y="190" font-family="Inter,sans-serif" font-size="12.5" fill="#424954">distant switches matter at all.</text>
+        <text x="416" y="214" font-family="Inter,sans-serif" font-size="12.5" fill="#424954">Which clashes with the published</text>
+        <text x="416" y="232" font-family="Inter,sans-serif" font-size="12.5" fill="#424954">claim that it got better at exactly</text>
+        <text x="416" y="250" font-family="Inter,sans-serif" font-size="12.5" fill="#424954">those switches.</text>
+        <text x="416" y="280" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#b31f28">So: a real contradiction to chase</text>
+        <text x="416" y="298" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#b31f28">inside the model — see P2.</text>
+      </svg>
+    </div>
+    <figcaption>Both branches give you something. <b>There is no outcome where you have nothing to
+    report</b> — which is why this is the safe one to register on Tuesday.</figcaption>
+  </figure>
+
+  <div class="sect">What you physically hand in</div>
+  <div class="facts">
+    <div class="fr"><div class="fl">Figure 1</div><p>Size error and ranking quality, by distance band, for all six models. The plot nobody has made.</p></div>
+    <div class="fr"><div class="fl">Figure 2</div><p>The scaling test — one flat line, one sliding line. This is the figure that explains why the published comparison misled people.</p></div>
+    <div class="fr"><div class="fl">Figure 3</div><p>The correction, fitted on one screen and tested on the other, with error bars.</p></div>
+    <div class="fr"><div class="fl">The artifact</div><p>A small public repository: your code, the correction factors, and a one-line example of how to apply them to any of the six models' output.</p></div>
+    <div class="fr"><div class="fl">The abstract</div><p>Problem, the three measurements, the fix, the cross-screen test, and one sentence on what the field should stop saying.</p></div>
+  </div>
+
+  <div class="box green">
+    <div class="bh">The sentence to build the poster around</div>
+    <p class="big">If the ordering survives at distance and only the sizes shrink, then these models
+    were never blind — they were miscalibrated. And miscalibration has a fix you can write down, hand
+    to someone else, and watch work on data it has never seen.</p>
+  </div>
+
+  <div class="sect">Insights from the stress test</div>
+  <ul class="ins">
+    <li>The "dissociation" that motivated this project is <b>probably artifactual</b>, and realising
+    that is what produced the project. A yes/no score built on ranking cannot respond to a scale
+    error, so the pattern is close to definitional.</li>
+    <li><b>The 100,000-letter line is not biological.</b> It is roughly the benchmark's own
+    "receptive-field-matched" subset boundary — set by how much DNA the older models can see at once.
+    The two claims are being read off opposite sides of a line drawn by software.</li>
+    <li>The two scores also come from <b>different attribution methods and different software
+    stacks</b> — one a community code port, one a hosted service. A preprint from 24 November finds
+    the choice of readout dominates, so part of the "collapse" may be the harness.</li>
+    <li><b>The premise is shrinking.</b> The scale error has gone from 0.12–0.26 to 0.53–0.57 to
+    0.81–0.89 across model generations. Only the beyond-100kb gap survives. Do the narrow version
+    now rather than the grand version later.</li>
+    <li><b>Don't claim AlphaGenome 2 "leads" on the Fulco screen.</b> It is third of six by rank
+    correlation there, and the authors call the other values statistically tied.</li>
+    <li>Reframing from <i>critique</i> to <i>tool</i> is the single biggest improvement available.
+    "I found a problem" places badly; "I measured it and built the fix" does not.</li>
+  </ul>
+
+  <div class="bars">
+    <div class="bar"><span class="bn">NTv3 / Cerberus</span><span class="bt"><span class="bf lo" style="width:19%"></span></span><span class="bv">0.12–0.26</span></div>
+    <div class="bar"><span class="bn">Enformer / Borzoi</span><span class="bt"><span class="bf lo" style="width:23%"></span></span><span class="bv">0.12–0.26</span></div>
+    <div class="bar"><span class="bn">AlphaGenome</span><span class="bt"><span class="bf" style="width:55%"></span></span><span class="bv">0.53–0.57</span></div>
+    <div class="bar"><span class="bn">AlphaGenome 2</span><span class="bt"><span class="bf hi" style="width:85%"></span></span><span class="bv">0.81–0.89</span></div>
+  </div>
+  <p style="font-size:14.5px;color:var(--ink-3)">How much of the real effect each model generation
+  recovers on the Gasperini screen. Two generations closed most of the gap — which is the clock on
+  this project.</p>
+
+  <div class="sect">Feasibility</div>
+  <div class="facts">
+    <div class="fr ok"><div class="fl">Cost</div><p>Zero. The data is free and the first pass is a spreadsheet plus a scripting language. No lab, no GPU, no institutional access.</p></div>
+    <div class="fr ok"><div class="fl">Time</div><p>Pass one is days, not months. The correction and the cross-screen test are a few more weeks.</p></div>
+    <div class="fr no"><div class="fl">The one real blocker</div><p>The Zenodo file may publish only summary statistics rather than one row per pair. Then step 2 is impossible as written and the project narrows to Borzoi, whose weights are free and which runs on a free GPU. Still a real project — you lose the newest-model headline. <b>Check this first.</b></p></div>
+    <div class="fr"><div class="fl">Open unknown</div><p>Nobody has established whether the yes/no benchmark is built from these same two screens. If it is, the literature's "independent confirmation" framing is wrong — also a finding, but it changes your abstract.</p></div>
+    <div class="fr"><div class="fl">Honest weakness</div><p>This is a <b>re-analysis</b> — you did not generate data, and some judges discount that. And a ranking score ignoring sizes is not news to an expert. What carries you past both: the correction is <i>usable</i>, and it is validated across two independent experiments rather than two halves of one.</p></div>
+  </div>
+
+  <div class="sect">References</div>
+  <ul class="plain">
+    <li><a href="https://zenodo.org/records/24198935">Zenodo v6</a> — the predictions and measurements. The dataset you work on.</li>
+    <li><a href="https://github.com/Al-Murphy/seq2func_crispri_eval">seq2func_crispri_eval</a> — the evaluation code.</li>
+    <li><a href="https://genomicsxai.github.io/blogs/2026-007/">The six-model write-up</a> — note: a lab blog, not peer-reviewed. Cite it as such.</li>
+    <li><a href="https://doi.org/10.1186/s13059-023-02899-9">Karollus, Mauermeier &amp; Gagneur 2023, <i>Genome Biology</i></a> — the peer-reviewed original finding. <b>Read the methods twice; you reimplement them.</b></li>
+    <li><a href="https://doi.org/10.64898/2026.11.11.765857">AlphaGenome 2 preprint</a> — blocked to automated readers; open it in a browser.</li>
+    <li><a href="https://doi.org/10.1038/s41586-025-10014-0">AlphaGenome, <i>Nature</i>, Jan 2026</a></li>
+  </ul>
+</div>
+
+<!-- ===== P1.5 ===== -->
+<div class="panel" id="p15">
+  <span class="ptag lead">Project 1.5 · new in V6 · the one that builds something</span>
+  <h2>Learn the correction from the model's insides</h2>
+
+  <div class="box green">
+    <div class="bh">Punchline</div>
+    <p class="big">Everyone who has tried to fix these predictions has worked on what comes
+    <i>out</i> of the model. Nobody has reached into its middle. I do that — and show that a
+    corrector built from the model's internal numbers beats one built from its output alone.</p>
+  </div>
+
+  <p>P1 and P2 are both still here and both still good. <b>This is what you get when you weld them
+  together</b>: P1's measurement becomes a tool, and P2's question gets answered as a side effect of
+  building it. If you only do one project, do this one.</p>
+
+  <div class="sect">Why this shape, and not the others</div>
+  <p>You pointed at two projects that worked, and they share a shape. <b>ICOR</b> didn't invent
+  recurrent neural networks — it took a known problem (choosing codons so a gene expresses well), a
+  known technology, and <b>re-posed the problem</b>: instead of looking up the most frequent codon,
+  learn codon choice <i>in context</i> from genes that are naturally highly expressed. Then it beat
+  the standard tools on their own benchmarks. <b>Saathvik Kannan</b> didn't invent structure
+  prediction — he connected public outbreak sequences to structural consequences to answer a real
+  "why".</p>
+  <p>Both: known problem, existing technology as a component, <b>a new way of posing it</b>,
+  benchmarked against the incumbent, and a thing that exists at the end. Neither audited anybody.
+  P1 through P5 are audits. This one isn't.</p>
+
+  <div class="sect">First principles — built from "what is a model, physically"</div>
+  <ol class="fp">
+    <li><b>A model is a pipeline, not a box with one number in it.</b> DNA goes in at one end. It
+    passes through a long series of layers, and each layer turns a big list of numbers into another
+    big list of numbers. At the very end, one last layer squeezes everything down into the prediction
+    you actually see.</li>
+    <li><b>Those middle numbers exist, and you can read them.</b> They are not hidden or secret —
+    they're just arrays sitting in memory while the model runs. If you have the model file, you can
+    record them. Borzoi's weights are free to download, so you can.</li>
+    <li><b>The last layer has to throw information away.</b> The middle of the model holds thousands
+    of numbers for every position along the DNA. The output holds a handful. Squeezing thousands into
+    a handful <i>necessarily</i> loses things. That isn't a flaw — it's what a final layer is for.</li>
+    <li><b>So "the model is wrong" and "the model doesn't know" are two different statements.</b> If
+    the answer was present in the middle and got squeezed out, the model knew and the output lost it.
+    If it was never in the middle, the model never knew. <b>Nobody has checked which.</b></li>
+    <li><b>Every existing attempt to fix these predictions works on the output.</b> The ABC model and
+    ENCODE-rE2G predict enhancer–gene relationships from chromatin data, from the outside. Any
+    recalibration adjusts the final number. <b>Not one of them reaches into the middle layers.</b></li>
+    <li><b>Reaching in is easy, and it's the whole idea.</b> Freeze the model — you change nothing and
+    retrain nothing. Run each piece of DNA through it. Record not just the final prediction but also
+    the middle numbers at two specific places: <b>where the switch is</b>, and <b>where the gene
+    starts</b>. A few hundred numbers per switch–gene pair. The result is a table.</li>
+    <li><b>Now you have a table and a known right answer, which makes it an ordinary learning
+    problem.</b> For roughly 580 switch–gene pairs you have the model's guess, the middle numbers, the
+    distance, chromatin data from ENCODE — and the <b>real measured answer</b> from the CRISPR
+    experiments. That's supervised learning, the most standard setup there is.</li>
+    <li><b>Train two correctors and compare them. This is the experiment.</b>
+    <br><b>Corrector A</b> sees only the model's output and the distance — that's what everyone else
+    does.
+    <br><b>Corrector B</b> also sees the middle numbers.
+    <br>If <b>B beats A</b>, the information was inside the model and the output layer was throwing it
+    away. If <b>B ties A</b>, the middle held nothing extra and the limit is real.</li>
+    <li><b>Both answers are results, and either way you end up holding a tool.</b> You keep the better
+    corrector, and you've answered "where did the information go" <b>by building the thing that uses
+    it</b> rather than by arguing about it. That is the ICOR move, applied here.</li>
+  </ol>
+
+  <figure>
+    <div class="fw">
+      <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: DNA enters a frozen model, middle layers are tapped, two correctors compared">
+        <defs><marker id="ar6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#424954"/></marker></defs>
+        <text x="8" y="16" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#717886">THE MODEL, FROZEN — YOU CHANGE NOTHING</text>
+        <rect x="8" y="30" width="72" height="46" rx="7" fill="#f1efe9" stroke="#e5e2db"/>
+        <text x="44" y="51" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#1a1d23">DNA</text>
+        <text x="44" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#1a1d23">in</text>
+        <line x1="82" y1="53" x2="104" y2="53" stroke="#424954" stroke-width="1.4" marker-end="url(#ar6)"/>
+        <rect x="108" y="30" width="86" height="46" rx="7" fill="#eef3fb" stroke="#cfdcf1"/>
+        <text x="151" y="51" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#2f5fa8">early</text>
+        <text x="151" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#2f5fa8">layers</text>
+        <line x1="196" y1="53" x2="218" y2="53" stroke="#424954" stroke-width="1.4" marker-end="url(#ar6)"/>
+        <rect x="222" y="24" width="110" height="58" rx="7" fill="#2f5fa8" stroke="#2f5fa8"/>
+        <text x="277" y="46" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#fff">middle layers</text>
+        <text x="277" y="63" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#cfdcf1">thousands of numbers</text>
+        <line x1="334" y1="53" x2="356" y2="53" stroke="#424954" stroke-width="1.4" marker-end="url(#ar6)"/>
+        <rect x="360" y="30" width="96" height="46" rx="7" fill="#fdf0f0" stroke="#f2cdcd"/>
+        <text x="408" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#b31f28">last layer</text>
+        <text x="408" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#b31f28">squeezes it down</text>
+        <line x1="458" y1="53" x2="480" y2="53" stroke="#424954" stroke-width="1.4" marker-end="url(#ar6)"/>
+        <rect x="484" y="30" width="96" height="46" rx="7" fill="#f1efe9" stroke="#e5e2db"/>
+        <text x="532" y="51" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#1a1d23">prediction</text>
+        <text x="532" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#1a1d23">out</text>
+
+        <path d="M277,82 L277,126" fill="none" stroke="#116b43" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ar6)"/>
+        <text x="292" y="108" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#116b43">tap this — nobody has</text>
+        <path d="M532,82 L532,126 L420,126 L420,150" fill="none" stroke="#424954" stroke-width="1.4"/>
+        <path d="M277,130 L277,150" fill="none" stroke="#116b43" stroke-width="2" stroke-dasharray="5 3"/>
+
+        <rect x="8" y="152" width="320" height="110" rx="9" fill="#fff" stroke="#e5e2db"/>
+        <text x="24" y="176" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#1a1d23">CORRECTOR A — what everyone does</text>
+        <text x="24" y="200" font-family="Inter,sans-serif" font-size="12" fill="#424954">sees: the prediction + the distance</text>
+        <text x="24" y="222" font-family="Inter,sans-serif" font-size="12" fill="#424954">+ chromatin data from ENCODE</text>
+        <text x="24" y="248" font-family="Inter,sans-serif" font-size="12" font-style="italic" fill="#717886">this is your control</text>
+
+        <rect x="352" y="152" width="320" height="110" rx="9" fill="#ecf7f0" stroke="#c6e3d1"/>
+        <text x="368" y="176" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#116b43">CORRECTOR B — nobody has tried</text>
+        <text x="368" y="200" font-family="Inter,sans-serif" font-size="12" fill="#424954">sees all of that, <tspan font-weight="700">plus the middle</tspan></text>
+        <text x="368" y="222" font-family="Inter,sans-serif" font-size="12" fill="#424954"><tspan font-weight="700">numbers</tspan> at the switch and the gene</text>
+        <text x="368" y="248" font-family="Inter,sans-serif" font-size="12" font-style="italic" fill="#116b43">this is your experiment</text>
+
+        <rect x="8" y="282" width="664" height="106" rx="9" fill="#eef3fb" stroke="#cfdcf1"/>
+        <text x="28" y="306" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#2f5fa8">Both are trained to predict the REAL measured drop from the CRISPR experiment.</text>
+        <text x="28" y="334" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23"><tspan font-weight="700">B beats A</tspan>  →  the information was inside, and the last layer threw it away.</text>
+        <text x="28" y="356" font-family="Inter,sans-serif" font-size="12.5" fill="#1a1d23"><tspan font-weight="700">B ties A</tspan>  →  it was never in there. A real limit on this kind of model.</text>
+        <text x="28" y="378" font-family="Inter,sans-serif" font-size="12" font-style="italic" fill="#717886">Either way you keep the better corrector. You built a thing.</text>
+      </svg>
+    </div>
+    <figcaption>The entire project in one picture. The dashed green line is the tap.
+    <b>Correction from V6:</b> reading the hidden layers of an Enformer-class model is <i>not</i> new —
+    two 2026 preprints already do it. What is unclaimed is the <b>target</b>: fitting a correction to
+    the model's own error and actually adjusting the prediction.
+    <a href="#novelty" data-p="novelty">The full review is here.</a></figcaption>
+  </figure>
+
+  <div class="sect">The five data sources, and what each one is for</div>
+  <p>Each has a job. None of them is here to sound impressive — if you can't say what a dataset does,
+  it shouldn't be in the project.</p>
+  <div class="facts">
+    <div class="fr"><div class="fl">1 · The CRISPRi screens (Fulco + Gasperini)</div><p><b>The right answers.</b> Roughly 580 switch–gene pairs where somebody actually switched the enhancer off and measured the drop. This is what both correctors are trained to predict. Reachable through the benchmark's <a href="https://zenodo.org/records/24198935">Zenodo deposit</a>.</p></div>
+    <div class="fr"><div class="fl">2 · ENCODE (K562 accessibility and ChIP-seq)</div><p><b>The fair-comparison features.</b> The ABC model and ENCODE-rE2G use chromatin data, so Corrector A has to have it too — otherwise you'd be beating them by giving yourself information they didn't get. This is what makes the benchmark honest.</p></div>
+    <div class="fr"><div class="fl">3 · hg38 from NCBI / UCSC</div><p><b>The model's input.</b> You can't run Borzoi without the reference sequence. This is the legitimate NCBI use — load-bearing, not name-dropped.</p></div>
+    <div class="fr ok"><div class="fl">4 · GTEx eQTL effect sizes</div><p><b>The hard test, and the best idea in the project.</b> These are measurements of a completely different kind — natural genetic variation across hundreds of people, not a lab perturbation. Train the corrector only on CRISPR data, then ask whether it <i>also</i> improves agreement with GTEx. If it does, it learned something about regulatory biology rather than something about one lab's assay. This is far harder than testing on a second CRISPR screen, and it is the thing a judge would remember.</p></div>
+    <div class="fr"><div class="fl">5 · DepMap (already on your disk)</div><p><b>Optional fourth signal.</b> Do corrected predictions better match which genes are actually essential in those cells? A different assay again, and it costs nothing because you already have the file.</p></div>
+  </div>
+
+  <div class="sect">What you benchmark against</div>
+  <p>ICOR beat the standard codon tools on their own ground. Here are the incumbents, and the honest
+  note about which comparisons are fair.</p>
+  <div class="facts">
+    <div class="fr"><div class="fl">Raw Borzoi output</div><p>The model as shipped. The floor you have to beat, and the comparison that proves the correction does anything at all.</p></div>
+    <div class="fr"><div class="fl">Distance only</div><p>Predict the effect from how far away the switch is, and nothing else. If you can't beat this, you have measured distance rather than biology. <b>The cheapest and most important baseline.</b></p></div>
+    <div class="fr"><div class="fl">The ABC model</div><p>Activity times contact — the field's workhorse since 2019, and it does predict a magnitude, so this is a fair head-to-head.</p></div>
+    <div class="fr"><div class="fl">ENCODE-rE2G</div><p>The current standard for enhancer–gene links. <b>Honest caveat:</b> it's a <i>classifier</i> — it outputs a probability that a link exists, not a size. So compare against it on <b>ranking</b> only, and never claim you beat it on magnitude, because it isn't playing that game.</p></div>
+    <div class="fr ok"><div class="fl">Corrector A — your own control</div><p>The output-only correction. This is the baseline nobody has published and the one your whole claim rests on. <b>Beating raw Borzoi is easy; beating Corrector A is the result.</b></p></div>
+  </div>
+
+  <div class="sect">Assembly — phased to the March fair</div>
+  <ol class="asm">
+    <li><b>December — reproduce, then extract.</b> First reproduce the published shortfall on Fulco so
+    you know your setup is right. Then run every pair through frozen Borzoi and record both the output
+    and the middle numbers at the switch and at the gene start. Roughly 600 forward passes for the
+    activations; a couple of hours on a free GPU for the shuffled baseline.</li>
+    <li><b>January — train both correctors and compare.</b> A first, then B. <b>This comparison is the
+    result</b>, so do it before anything decorative. Add the ABC and distance-only baselines.</li>
+    <li><b>February — the hard test and the honesty checks.</b> Does the CRISPR-trained corrector
+    improve agreement with GTEx? Error bars by leaving out one gene at a time. Label permutation
+    inside each distance band. Then write up.</li>
+    <li><b>March — CSEF.</b> Phases one and two alone are a complete project. Phase three is what
+    turns a good one into a strong one.</li>
+  </ol>
+
+  <div class="sect">How novel is this, honestly</div>
+  <ul class="ins">
+    <li><b>Not novel:</b> using a frozen model's internal numbers as input to a small downstream
+    model. That is standard practice in machine learning, and the correctors themselves would be
+    off-the-shelf.</li>
+    <li><b>Not novel either — corrected since V6:</b> reading the hidden layers of an Enformer-class
+    model. <b>Puget</b> (bioRxiv 2025.11.19.689320) freezes an Enformer trunk as a sequence encoder,
+    and <b>DeepSCENIC</b> (<a href="https://doi.org/10.64898/2026.09.18.752607">doi 10.64898/2026.09.18.752607</a>)
+    extracts Enformer and Borzoi embeddings into a shallow head <i>and validates against K562
+    CRISPRi</i>. Cite both unprompted.</li>
+    <li><b>Novel:</b> the <b>target</b>. No published work fits a correction to the <i>magnitude</i>
+    of these models' effect-size error and then <b>adjusts the prediction</b>. The closest paper,
+    <a href="https://doi.org/10.64898/2026.05.23.727431">gRely</a>, predicts whether the <i>sign</i> is
+    right and says explicitly that it does not predict the size of the error and does not adjust the
+    values. <a href="#novelty" data-p="novelty">Full review, with everything that is taken.</a></li>
+    <li><b>That is exactly ICOR's level of novelty.</b> Known technology, new framing, beaten
+    benchmarks. ICOR did not invent new mathematics either.</li>
+    <li><b>Done — this was verified.</b> Five research runs went looking for a learned correction for
+    seq2func enhancer-effect magnitude. It does not exist. What does exist, what it declines to do,
+    and the one search surface still unswept are all in the
+    <a href="#novelty" data-p="novelty">novelty review</a>.</li>
+  </ul>
+
+  <div class="sect">Feasibility</div>
+  <div class="facts">
+    <div class="fr ok"><div class="fl">Compute — comfortably free</div><p>Borzoi needs about 1.9 GB at 262,000 letters and runs in roughly 90 milliseconds per pass. Activations are one pass per locus — about 600 passes, minutes. The shuffled baseline is around 11,000 passes, an hour or two on a free Colab session. <b>Nothing here needs hardware you don't have.</b></p></div>
+    <div class="fr ok"><div class="fl">Statistical power — much better than P1</div><p>P1-as-an-audit was stuck on the beyond-100kb slice of 109 Fulco positives across only 30 genes. As a prediction problem you use <b>all ~580 pairs</b>, and the GTEx test adds thousands more points. This is the main reason to prefer this version.</p></div>
+    <div class="fr"><div class="fl">Data</div><p>All public, all free, no application or approval needed. DepMap is already on your disk.</p></div>
+    <div class="fr no"><div class="fl">The real risk</div><p><b>Corrector B might tie Corrector A.</b> Then the honest finding is "the information isn't in the middle either", which is a genuine limit worth reporting but a quieter paper. Decide now that you'll write that up, and pre-state how big a difference you could have detected — otherwise a tie is uninterpretable.</p></div>
+    <div class="fr"><div class="fl">Scope discipline</div><p>Resist adding sparse autoencoders, more models, or more cell types. Two correctors, one model, two screens, one transfer test. <b>One finished project beats three started ones</b>, and the fair is in March.</p></div>
+  </div>
+
+  <div class="sect">For Tuesday's registration form</div>
+  <div class="box blue">
+    <div class="bh">The question, as you'd write it</div>
+    <p class="big">Can a model's internal representations be used to correct its systematic
+    underestimation of distal enhancer effects — better than correcting its output alone?</p>
+  </div>
+  <p>Name it something that describes the method rather than the ambition, the way ICOR does.
+  Something like <b>CARE</b> — Calibrated Activation-based Regulatory-effect Estimation — works, but
+  pick your own; you'll be living with it for two years.</p>
+
+  <div class="sect">References</div>
+  <ul class="plain">
+    <li><a href="https://zenodo.org/records/24198935">Zenodo v6</a> — the measured effect sizes and the six models' predictions · <a href="https://github.com/Al-Murphy/seq2func_crispri_eval">evaluation code</a></li>
+    <li><a href="https://github.com/calico/borzoi">Borzoi</a> — the model. Free weights, free-tier memory, the only viable choice.</li>
+    <li><a href="https://doi.org/10.1186/s13059-023-02899-9">Karollus, Mauermeier &amp; Gagneur 2023</a> — the shortfall you reproduce in phase one. <b>Read the methods twice.</b></li>
+    <li><a href="https://genomicsxai.github.io/blogs/2026-007/">The six-model benchmark</a> — a lab blog, not peer-reviewed; cite it as such.</li>
+    <li><a href="https://www.codehelix.ai/blog/sae-neurips">The one Borzoi interpretability study</a> — layers 1–4 only, no prediction task. Read it to know precisely what is and isn't done.</li>
+    <li><a href="https://depmap.org/portal">DepMap</a> — the optional fourth signal, already on your disk.</li>
+    <li><a href="https://www.societyforscience.org/regeneron-sts/2024-student-finalists/achyuta-rajaram/">Rajaram, STS 2024 first place</a> — different domain, same instinct: look inside the model and build from what's in there.</li>
+  </ul>
+</div>
+
+<!-- ===== P2 ===== -->
+<div class="panel" id="p2">
+  <span class="ptag next">Project 2 · the follow-on · senior year</span>
+  <h2>Look inside the model</h2>
+
+  <div class="box blue">
+    <div class="bh">Punchline</div>
+    <p class="big">If the knowledge about far-away switches is in there and being thrown away, a small
+    correction fixes it. If it was never learned, the whole architecture has a ceiling. Those cost
+    wildly different amounts to fix — and right now nobody can tell you which it is.</p>
+  </div>
+
+  <div class="sect">First principles</div>
+  <ol class="fp">
+    <li>A model's final answer is <b>computed from internal numbers</b>. Those numbers exist and can
+    be read out.</li>
+    <li>Information can be present in those internals and still <b>never reach the output</b> — the
+    last step can discard it.</li>
+    <li>So "the model is wrong" splits into two claims: <b>never learned</b> (fix = retrain, months,
+    new data) or <b>learned and discarded</b> (fix = a small layer, days).</li>
+    <li>You can tell which. Freeze the model, take the internal numbers, and ask whether a
+    <b>simple</b> fit on them predicts the real measured answer. If yes, the information was in
+    there.</li>
+    <li>Finding the information is <b>not</b> the same as showing the model uses it. To claim cause
+    you must switch the relevant internal parts off and show the model's own answer gets worse.</li>
+    <li>A single neuron is the wrong unit. One neuron carries many unrelated concepts at once — that's
+    called <b>superposition</b> — so the unit is a <b>sparse feature</b>, recovered by a tool built for
+    the purpose. Saying "feature-level" rather than "neuron-level" signals you read the field.</li>
+  </ol>
+
+  <div class="sect">Assembly — what you actually do</div>
+  <ol class="asm">
+    <li><b>The model choice is forced, and three constraints agree.</b> <b>Borzoi</b> is the only one
+    with free weights, memory small enough for a free GPU (~1.9 GB at 262,000 letters), <i>and</i> an
+    existing free toolkit for looking inside it — <a href="https://github.com/calico/sae-borzoi">sae-borzoi</a>,
+    already built to cut the model at any chosen layer.</li>
+    <li><b>Reproduce the known failure first.</b> Follow the 2023 recipe: scramble 2,000 letters
+    centred on the enhancer, 25 times, and read the model's predicted gene activity at the gene's
+    start. Aim to reproduce the roughly five-fold shortfall. If you can't reproduce a published number
+    on a small set, nothing built on top is trustworthy — and you learn that in days.</li>
+    <li><b>Probe before decomposing.</b> A straight-line fit on the frozen internal numbers,
+    predicting the real measured drop. Train on the Gasperini experiment, test on Fulco — two
+    genuinely different lab methods, not two halves of one dataset.</li>
+    <li><b>Read the fork.</b> Fit works → the information was in there and the output threw it away.
+    Fit fails → it was never learned, and that is a published limit on the architecture. Both are
+    results.</li>
+    <li><b>Only then the fancy tool.</b> Extend the existing toolkit <b>into the transformer layers
+    its author skipped</b>. She applied it to the first four layers — the early, simple ones. The
+    layers that handle long-distance effects were never examined.</li>
+    <li><b>Prove cause, not coincidence.</b> Switch off the specific internal parts you think carry
+    the information and show the model's own prediction degrades. The existing study has no such step,
+    which is part of your opening.</li>
+    <li><b>Report sensitivity, not just interpretability.</b> Among features scoring above 0.9 on
+    "looks interpretable", 82 had sensitivity at or below 0.5 — they look like a concept on their top
+    examples and fire on almost no real instances of it. Without this number the result is
+    worthless.</li>
+  </ol>
+
+  <div class="sect">Insights from the stress test</div>
+  <ul class="ins">
+    <li><b>The gap is narrowly breached, not open.</b> One NeurIPS 2025 workshop paper did train
+    sparse autoencoders on Borzoi, recovering 2,173 features — motifs, transposable elements,
+    regulatory elements. So "nobody has done interpretability on these models" is false and must not
+    be claimed.</li>
+    <li><b>But it covers the convolutional front end only — layers 1 to 4.</b> The transformer trunk,
+    where long-range integration actually happens, is untouched, and validation is annotation-matching
+    with <b>no causal step</b>. A 2026 review of biological sparse autoencoders inventories eight
+    model families and <b>does not cite this work at all</b> — the field hasn't registered it.</li>
+    <li><b>Everything else came back a hard zero.</b> No probing of hidden layers on any model in this
+    class, no internal ablation, nothing on Enformer, AlphaGenome, Cerberus, NTv3, Scooby or Decima.
+    Borzoi is the sole exception.</li>
+    <li><b>The real risk is a race, not a wall.</b> The toolkit's author works in the lab that built
+    Borzoi, and her pipeline already truncates at any layer. Extending it deeper is her obvious next
+    paper. Unclaimed today is not unclaimed in May — so take the <b>narrowest</b> useful version.</li>
+    <li><b>I was wrong about the licence.</b> AlphaGenome's terms never mention fine-tuning and
+    expressly permit modification; publicly posted fine-tuned checkpoints exist. AlphaGenome 2 is
+    blocked by <b>having no downloadable weights</b>, not by a rule — and black-box behavioural
+    interpretability on it is still possible.</li>
+    <li><b>The precedent is excellent and it is not in biology.</b> First place at the 2024 Science
+    Talent Search, $250,000, went to exactly this shape of project on an image model — entered in
+    <b>computer science</b>. <a href="#past">See the comparison</a>.</li>
+    <li><b>It could come back empty.</b> A 2026 study found that looking inside a related class of
+    model added nothing over simple measurements. Survivable only if you pre-state how big an effect
+    you could have detected.</li>
+  </ul>
+
+  <div class="sect">Feasibility</div>
+  <div class="facts">
+    <div class="fr ok"><div class="fl">Borzoi — use this</div><p>About 1.9 GB of GPU memory at 262,000 letters, 3.0 GB at 524,000. Comfortably inside a free Colab or Kaggle session, and 3–5× faster than AlphaGenome at the same length.</p></div>
+    <div class="fr"><div class="fl">Enformer — partly</div><p>Works at 131,072 letters on an 8 GB GPU. Its native 196,608 ran out of memory even on 32 GB, so the maintainer advises staying at or below 131,072.</p></div>
+    <div class="fr no"><div class="fl">AlphaGenome — not feasible</div><p>Needs at least 48 GB for a million letters, and its own repository recommends an H100 while steering users to the hosted service instead. A 24 GB card cannot reach a million letters at all.</p></div>
+    <div class="fr no"><div class="fl">AlphaGenome 2 — impossible for this</div><p>No downloadable weights, so internal numbers cannot be read. Black-box behaviour studies only.</p></div>
+    <div class="fr"><div class="fl">Storage — measure, don't guess</div><p>No published figure exists for storing internal numbers across a few hundred locations; it depends on which layers you keep and at what precision. Measure one location and multiply.</p></div>
+  </div>
+
+  <div class="sect">References</div>
+  <ul class="plain">
+    <li><a href="https://github.com/calico/sae-borzoi">sae-borzoi</a> — the free toolkit, MIT-licensed, in Borzoi's own lab organisation.</li>
+    <li><a href="https://www.codehelix.ai/blog/sae-neurips">Its author's write-up</a> — covers layers 1–4 only. Read this closely; it defines your opening.</li>
+    <li><a href="https://github.com/calico/borzoi">Borzoi</a> · <a href="https://github.com/lucidrains/enformer-pytorch">Enformer in PyTorch</a></li>
+    <li><a href="https://doi.org/10.1186/s13059-023-02899-9">Karollus, Mauermeier &amp; Gagneur 2023</a> — the failure you reproduce in step 2.</li>
+    <li><a href="https://www.societyforscience.org/regeneron-sts/2024-student-finalists/achyuta-rajaram/">Achyuta Rajaram, STS 2024 first place</a> — the closest thing to this project that has won anything.</li>
+  </ul>
+</div>
+
+<!-- ===== P3 ===== -->
+<div class="panel" id="p3">
+  <span class="ptag lead">Project 3 · Virtual Cell lead</span>
+  <h2>The ablations nobody ran</h2>
+
+  <div class="box green">
+    <div class="bh">Punchline</div>
+    <p class="big">The organisers of the world's main virtual-cell contest published their own
+    post-mortem saying someone needs to work out which part of the winning pipelines actually
+    mattered. Nobody has — and the winners scored worse than simply copying the answer from a
+    different cell type.</p>
+  </div>
+
+  <div class="sect">First principles</div>
+  <ol class="fp">
+    <li>The contest task: predict how cells react to having a gene switched off, <b>in cell types the
+    model has never seen</b>. You get 18,400 untouched cells of the new type and a list of 300 genes
+    to knock down.</li>
+    <li>The score is anchored at both ends: <b>0 means you did no better than that cell type's
+    average</b> while ignoring the gene entirely, and <b>1 means you matched a repeat of the real
+    experiment</b>. So the number has a meaning, not just a rank.</li>
+    <li>All three 2026 winners were <b>modular</b> — and this is the organisers' own explicit
+    statement, not an inference. Each one: take effects measured in other cell types, adapt them to
+    the new type using its untouched cells, then build the predicted cells from those.</li>
+    <li>If a pipeline is made of parts, you can <b>remove one part at a time and measure what each
+    part was worth</b>. That is an ablation, and it is the standard way to find out whether a
+    complicated thing earns its complexity.</li>
+    <li>A result only means something against a reference, and here <b>two</b> free references exist:
+    the cell-type average, and simply reusing the same gene's measured effect from a different cell
+    type.</li>
+    <li>That second reference is the uncomfortable one. The models scored <b>0.38 to 0.52</b>. Reusing
+    another cell type's measurement scored <b>0.55</b>.</li>
+  </ol>
+
+  <div class="box red">
+    <div class="bh">The number this project is built on</div>
+    <p class="big">The best models in the world did worse than copying an answer from next door.</p>
+  </div>
+
+  <div class="sect">Assembly — what you actually do</div>
+  <ol class="asm">
+    <li><b>Rebuild a stripped-down version of the winning approach, from public data only.</b>
+    Feasibility is already proven — the second-place team used no pretrained model at all.</li>
+    <li><b>Name the parts</b> so each can be removed independently: transferring effects from other
+    cell types; adapting them using the new type's untouched cells; generating the predicted cells;
+    and the calibration step that anchors the output.</li>
+    <li><b>Remove one part at a time</b> and score every variant against <i>both</i> free references.</li>
+    <li><b>Report each part's contribution as a difference with an error bar</b>, computed by leaving
+    out whole cell types rather than individual cells — the cell type is the unit that matters.</li>
+    <li><b>Run the headline test plainly: does any part beat simply copying from another cell
+    type?</b> If none does, that is the finding, and it is sharper than a leaderboard place.</li>
+  </ol>
+
+  <div class="sect">Insights from the stress test</div>
+  <ul class="ins">
+    <li><b>"All three were modular" is quotable</b> — the organisers say it verbatim in their own
+    conclusions section. But the three cases aren't equal evidence: only one team is documented to
+    have had an end-to-end model and declined to submit its raw output; another never built one.</li>
+    <li><b>Second place proves the route.</b> Two independent researchers, public data only, no
+    pretrained model, $50,000. First place was a sequencing company using a private dataset of over
+    half a billion cells — and its own team lead said the data was the story, not the algorithm.</li>
+    <li><b>Third and fourth place are inside the noise</b> — 0.3263 against 0.3243, when the score
+    moves by up to 0.004 just from redrawing which cells you look at. Any claim you make has to clear
+    that floor.</li>
+    <li><b>The real overfitting signal isn't the one usually quoted.</b> Agreement between the
+    practice and final rounds was 0.78 overall but <b>0.49 among the top 20 teams</b> — that's the
+    leaderboard-chasing story. The per-gene drop usually cited actually points the other way.</li>
+    <li><b>Nothing is announced for 2027.</b> The site contains no mention of it and has no mailing
+    list, so there is nothing to sign up for yet. The 2026 calendar is the only template: practice
+    data late August, final data late October, submissions close early November.</li>
+  </ul>
+
+  <div class="sect">Feasibility</div>
+  <div class="facts">
+    <div class="fr ok"><div class="fl">Data and compute</div><p>Public throughout, modest compute. This is the cleanest "a named institute said this work is missing" opening on the board.</p></div>
+    <div class="fr no"><div class="fl">Blocker — count before you build</div><p>The 2026 test had only <b>three</b> unseen cell types. Leaving out whole cell types is the right way to get error bars, but with three of them the bars will be wide — and a wide bar that includes zero means "unresolved", not "no". <b>Count how many usable cell types and shared genes exist in the public datasets first.</b> That count, not the modelling, decides whether this can conclude anything.</p></div>
+    <div class="fr"><div class="fl">Friction</div><p>The winners never published their own method write-ups, so every detail comes from the organisers' summary. Your rebuild is an approximation and the write-up must say so.</p></div>
+  </div>
+
+  <div class="sect">References</div>
+  <ul class="plain">
+    <li><a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up">The 2026 post-mortem</a> — the most important single source for this project. The sentence about missing ablations is in its conclusions.</li>
+    <li><a href="https://virtualcellchallenge.org">virtualcellchallenge.org</a> · <a href="https://arcinstitute.org/virtual-cell-initiative">What the initiative is</a></li>
+    <li><a href="https://arxiv.org/abs/2609.32527">AmbiModBench</a> — how to score a predictor against a trivial baseline properly, including the error-bar method.</li>
+  </ul>
+</div>
+
+<!-- ===== P4 ===== -->
+<div class="panel" id="p4">
+  <span class="ptag next">Project 4 · pairs with P3</span>
+  <h2>How many genes actually respond</h2>
+
+  <div class="box blue">
+    <div class="bh">Punchline</div>
+    <p class="big">Everyone over-predicts how many genes react to switching one gene off — by ten to a
+    hundred times. Predict the <i>count</i> from the untouched cells, and you turn a model's output
+    into a list a lab would actually order.</p>
+  </div>
+
+  <div class="sect">First principles</div>
+  <ol class="fp">
+    <li>Switch off one gene and some <i>other</i> genes change their activity. The real number, across
+    the 2026 contest data, has a median of <b>22 to 44</b> genes per target.</li>
+    <li>Models predicted <b>122–136</b>, about <b>500</b>, and across the rest of the top ten
+    <b>340 to 4,200</b>. Over-calling by one to two orders of magnitude.</li>
+    <li>There is a score that measures how well the <i>set</i> of responding genes overlaps the real
+    set. It has quietly collapsed: only about <b>one in three</b> entries beat the trivial baseline on
+    it, and the best reached <b>0.07</b>.</li>
+    <li>Third place kept their model, withheld its raw output, and fixed it afterwards with a
+    calibration step. That is an <b>existence proof that this is a readout problem</b>, not a
+    knowledge problem.</li>
+    <li>So: predict <i>how many</i> separately, then use that to decide where to cut the list.</li>
+  </ol>
+
+  <div class="sect">Assembly — what you actually do</div>
+  <ol class="asm">
+    <li><b>Predict the count from the untouched cells alone.</b> This is the part nobody has done.</li>
+    <li><b>Build it as an add-on</b>: in goes any model's predicted change for every gene, plus
+    features of the untouched cells; out comes a shortlist <b>whose length was itself predicted</b>.</li>
+    <li><b>Publish the trade-off curve, not a single number.</b> Does trimming the list improve the
+    set overlap without hurting the other score? Show the whole curve.</li>
+    <li><b>Validate on experiments not used in fitting</b> — a different screen, not a held-out slice
+    of the same one.</li>
+  </ol>
+
+  <div class="sect">Insights from the stress test</div>
+  <ul class="ins">
+    <li><b>State your novelty boundary before a judge finds it.</b> Calibration is what third place
+    already did. Your contribution is predicting the <i>count</i> from the untouched cells and
+    publishing the curve as a reusable function — say so plainly.</li>
+    <li><b>You have a free fallback.</b> You need one reproducible model to recalibrate. The main
+    public one may not run on available hardware — but the cell-type average is trivially
+    reproducible, and by the model's own preprint it was the comparable baseline on one dataset. If the
+    big model won't run, <b>the trivial baseline alone still carries the paper.</b></li>
+    <li><b>Because it is model-agnostic, it improves other people's entries too</b> — the kind of
+    contribution that gets cited rather than merely scored.</li>
+    <li><b>The curve may be flat.</b> Then the finding is "trimming is free but doesn't help" — a
+    genuine note about how the metrics behave, but thinner. Pre-register both branches.</li>
+  </ul>
+
+  <div class="sect">Feasibility</div>
+  <div class="facts">
+    <div class="fr ok"><div class="fl">Compute</div><p>Laptop. The work is statistics on summarised data, not deep learning.</p></div>
+    <div class="fr"><div class="fl">Data</div><p>Public perturbation datasets. One large optional download (over 100 million cells, freely licensed) would strengthen it but is not required.</p></div>
+    <div class="fr"><div class="fl">Pairing</div><p>Strongest as the second half of <a href="#p3">P3</a> — same contest, same data, same harness, and together they make one coherent entry.</p></div>
+  </div>
+
+  <div class="sect">References</div>
+  <ul class="plain">
+    <li><a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up">The 2026 post-mortem</a> — all five published failure findings, including the over-calling numbers and the collapsed overlap score.</li>
+    <li><a href="https://arxiv.org/abs/2611.10658">"The Delta Gap"</a> — cite it for its diagnosis, not its proposed fix; its own trivial baseline still beats the methods it suggests.</li>
+  </ul>
+</div>
+
+<!-- ===== P5 ===== -->
+<div class="panel" id="p5">
+  <span class="ptag risk">Project 5 · verify before you commit</span>
+  <h2>The three missing numbers</h2>
+
+  <div class="box amber">
+    <div class="bh">Punchline</div>
+    <p class="big">A preprint from July already did the analysis everyone thought was open — but it
+    never compared its results against the dumbest possible guess. Three numbers are still missing,
+    and one of them decides whether any of that work beats guessing.</p>
+  </div>
+
+  <div class="sect">First principles</div>
+  <ol class="fp">
+    <li>A measured response splits into <b>what happens in every cell type</b> plus <b>what is
+    specific to this one</b>.</li>
+    <li>The contest organisers measured how much of each models capture: predictions were
+    <b>0.77–0.89</b> alike across cell types, where real responses were only <b>0.55</b> alike and two
+    repeats of the same experiment were <b>0.91–0.95</b> alike.</li>
+    <li>The slope on the cell-type-specific part was <b>0.02 to 0.13</b>, against <b>1.02</b> for a
+    repeat experiment. In plain words: <b>the models recover the average and almost none of the
+    specific.</b></li>
+    <li>A July 2026 preprint decomposed exactly this, held out whole cell types, and tested how much
+    of the specific part is recoverable from the untouched cells — finding the top 100 summary
+    components explain <b>under 40%</b>.</li>
+    <li>But it compared itself against five sophisticated methods and <b>no trivial baseline at
+    all</b> — no cell-type average, no cross-type copy.</li>
+    <li>A comparison without the trivial baseline <b>cannot tell you whether any of it beats
+    guessing</b>. That is rule one from the science section, and it is the gap.</li>
+  </ol>
+
+  <div class="sect">Assembly — what you actually do</div>
+  <ol class="asm">
+    <li><b>Check for a newer version of that preprint first.</b> This is the gate on the whole project
+    and it takes half an hour. Only about a third of it was read during the stress test, so the
+    "already done" verdict is provisional.</li>
+    <li><b>Fit the direct regression the authors say they did not fit</b> — the specific part predicted
+    straight from the untouched cells' state.</li>
+    <li><b>Add the two trivial baselines</b> and re-report every published method as a difference
+    against them.</li>
+    <li><b>Publish the cell-type-specific slope with an error bar</b> — turning a number the
+    organisers assert into one someone has actually measured.</li>
+  </ol>
+
+  <div class="sect">Insights from the stress test</div>
+  <ul class="ins">
+    <li>This was the <b>lead recommendation</b> on file before the stress test, scored 27 out of 30.
+    It is now the most likely of the five to die on inspection. That is exactly what a stress test is
+    for.</li>
+    <li>The three surviving slices share a shape worth recognising: <b>produce the number somebody has
+    only stated qualitatively.</b> That is a legitimate and often underrated kind of contribution.</li>
+    <li>A related benchmark holds out <b>targets</b> rather than cell types, and its own authors never
+    flag that they don't test cell-type transfer — so pointing out that boundary is real work, not
+    restating a caveat.</li>
+  </ul>
+
+  <div class="sect">Feasibility</div>
+  <div class="facts">
+    <div class="fr ok"><div class="fl">Compute</div><p>Laptop. Linear models on summarised data.</p></div>
+    <div class="fr no"><div class="fl">Blocker — verify first</div><p>If a journal version has added the trivial baselines or the direct regression, all three slices close and this project is dead. <b>Thirty minutes of checking decides it, and that check comes before anything else.</b></p></div>
+  </div>
+
+  <div class="sect">References</div>
+  <ul class="plain">
+    <li><a href="https://www.biorxiv.org/content/10.64898/2026.07.24.740459v1.full">The July 2026 decomposition preprint</a> · <a href="https://github.com/xinyizhanglab/perturbation-decomposition">its code</a> — read this before anything else.</li>
+    <li><a href="https://arxiv.org/abs/2609.32527">AmbiModBench</a> — holds out targets, not cell types; the boundary worth citing.</li>
+    <li><a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up">The 2026 post-mortem</a> — source of the similarity and slope numbers above.</li>
+  </ul>
+</div>
+
+<!-- ===== C-ISEF ===== -->
+<div class="panel" id="c-isef">
+  <span class="ptag risk">Registration closes Tue 1 Dec 2026, 11:59 pm</span>
+  <h2>CSEF → ISEF 2027</h2>
+
+  <div class="box red">
+    <div class="bh">Do this first</div>
+    <p>Register the project through <b>Newington High School</b> before 11:59 pm on Tuesday. You do
+    <b>not</b> need a finished project — you need a registered one. Use <a href="#p1" data-p="p1">P1</a>;
+    its one-sentence statement is specific enough to register with today.</p>
+    <p>The <b>independent-student route is already closed</b> — its 15 October, 31 October and
+    15 November deadlines have all passed. And "independent" there only ever meant "not registered
+    through a school"; it never meant "I worked alone".</p>
+    <p><b>You'll know it worked when:</b> the science teacher or fair coordinator confirms the project
+    is registered. You can refine the title later; you cannot register later. Tell me when that is
+    done and I'll give you <b>step 2</b>, which is the single email that settles whether you are
+    allowed to build on summer-program work.</p>
+    <p><b>Then, in order:</b> download the Zenodo file and check whether it has one row per
+    switch–gene pair — five minutes, and it decides P1's shape. Then read the 2023
+    <i>Genome Biology</i> paper's methods section <b>twice</b>, because you will be reimplementing it.
+    Then make the first plot.</p>
+  </div>
+
+  <div class="sect">Which projects fit</div>
+  <div class="idx">
+    <a class="idxc" href="#p1" data-p="p1"><div class="in1">P1 · submit this</div><div class="in2">Fix the shrinking</div><div class="in3">Free, laptop, finishable this winter, and there is no outcome where you have nothing to report.</div></a>
+    <a class="idxc" href="#p2" data-p="p2"><div class="in1">P2 · next year's entry</div><div class="in2">Look inside the model</div><div class="in3">Needs P1's harness first. Also the one with a genuine category question — see below.</div></a>
+  </div>
+
+  <div class="sect">The dates after Tuesday</div>
+  <div class="facts">
+    <div class="fr"><div class="fl">By 15 Feb 2027</div><p>Forms, research plan and releases — and your school's own fair must happen before this date.</p></div>
+    <div class="fr"><div class="fl">1 Mar 2027</div><p>Abstract. Two official pages disagree on the time; assume <b>8:00 pm</b>, not 11:59.</p></div>
+    <div class="fr"><div class="fl">11 and 17 Mar 2027</div><p>Virtual preliminary judging for life sciences on the 11th; finalist judging in person on the 17th at Quinnipiac. Awards the 20th.</p></div>
+    <div class="fr"><div class="fl">8–14 May 2027</div><p>ISEF, Los Angeles. Seven CT high-school projects advance. Affiliated-fair cutoff 12 April.</p></div>
+  </div>
+
+  <div class="sect">Rules that change what you can enter</div>
+  <ul class="ins">
+    <li><b>No research performed before January 2026</b> may be included, and continuing earlier work
+    requires it to be a substantive expansion.</li>
+    <li><b>A project cannot switch between solo and team.</b> This — not the fact that something
+    happened at a camp — is the real constraint on building from summer-program work. CSEF never
+    mentions camps in any published document, which is why the question has stayed open for four
+    months. It needs one email to the registration chair.</li>
+    <li><b>One project per student</b>, and teams are capped at three.</li>
+  </ul>
+
+  <div class="sect">What this competition actually rewards</div>
+  <p>Computation paired with a biological validation or decision layer. Realistic target is a
+  category First Award plus special awards: across 2024–2026 <b>no genomics, protein-folding or
+  gene-editing computational-biology project won a top ISEF award</b>, and all fifteen top awards went
+  to instrumentation, materials, devices or pure mathematics.
+  <a href="#past" data-p="past">The full comparison</a> is worth reading before you choose a
+  category.</p>
+
+  <div class="sect">References</div>
+  <ul class="plain">
+    <li><a href="https://ctsciencefair.org/important-dates/">CSEF important dates</a> · <a href="https://ctsciencefair.org">CSEF home</a></li>
+    <li><a href="https://www.societyforscience.org/isef/">Regeneron ISEF</a></li>
+  </ul>
+</div>
+
+<!-- ===== C-VCC ===== -->
+<div class="panel" id="c-vcc">
+  <span class="ptag next">Returns summer 2027 · nothing announced yet</span>
+  <h2>Arc Virtual Cell Challenge</h2>
+
+  <p>A free, scored, annual contest: predict how cells react to having genes switched off, in cell
+  types the model has never seen. No affiliation needed, no entry cost. Checked this week — the site
+  contains <b>no mention of 2027 and has no mailing list</b>, so there is nothing to sign up for yet.
+  Start watching it around June.</p>
+
+  <div class="box green">
+    <div class="bh">Why it's worth entering</div>
+    <p>Second place and <b>$50,000</b> went to <b>two independent researchers using public data
+    only</b>, with no pretrained model. First place was a sequencing company with a private dataset of
+    over half a billion cells, whose own team lead said the data was the story rather than the
+    algorithm. You cannot win on data, and you do not have to.</p>
+  </div>
+
+  <div class="sect">Which projects fit</div>
+  <div class="idx">
+    <a class="idxc" href="#p3" data-p="p3"><div class="in1">P3 · lead for this venue</div><div class="in2">The ablations nobody ran</div><div class="in3">The organisers said in print that this work is missing. Cleanest open problem on the board.</div></a>
+    <a class="idxc" href="#p4" data-p="p4"><div class="in1">P4 · the second half</div><div class="in2">How many genes actually respond</div><div class="in3">Same data, same harness. Together with P3 it makes one coherent entry.</div></a>
+    <a class="idxc" href="#p5" data-p="p5"><div class="in1">P5 · check first</div><div class="in2">The three missing numbers</div><div class="in3">Probably mostly done by someone else in July. Verify before committing a month.</div></a>
+  </div>
+
+  <div class="sect">The 2026 shape, as the only guide to 2027</div>
+  <div class="facts">
+    <div class="fr"><div class="fl">The task</div><p>Given 18,400 untouched cells of an unseen cell type, predict the profiles of 400 cells for each of 300 gene knockdowns. Three unseen cell types in the final test.</p></div>
+    <div class="fr"><div class="fl">The score</div><p>0 = no better than that cell type's average while ignoring the gene. 1 = matching a repeat of the real experiment. The best model on Earth reached <b>0.4399</b>.</p></div>
+    <div class="fr"><div class="fl">Calendar</div><p>Practice data late August, final data late October, submissions close early November, winners mid-to-late November.</p></div>
+    <div class="fr no"><div class="fl">The number to build on</div><p>Models scored 0.38–0.52 while <b>reusing another cell type's measurement scored 0.55</b>.</p></div>
+  </div>
+
+  <div class="sect">References</div>
+  <ul class="plain">
+    <li><a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up">The 2026 post-mortem</a> — read in full; it is the most useful published artifact in this field.</li>
+    <li><a href="https://virtualcellchallenge.org">virtualcellchallenge.org</a> · <a href="https://arcinstitute.org/virtual-cell-initiative">The initiative</a></li>
+  </ul>
+</div>
+
+<!-- ===== C-STS ===== -->
+<div class="panel" id="c-sts">
+  <span class="ptag next">Opens 1 Jun 2027 · closes early Nov 2027</span>
+  <h2>Regeneron Science Talent Search 2028</h2>
+
+  <div class="box blue">
+    <div class="bh">The cycle question, settled</div>
+    <p>Entrants must be <b>in their last year of secondary school</b>, and <b>only independent,
+    individual research is eligible</b>. As class of 2028, the cycle is <b>STS 2028</b> — opening
+    1 June 2027. The application that closed on 5 November 2026 was never yours. An earlier session
+    got this wrong and it cost planning time.</p>
+  </div>
+
+  <div class="sect">What you submit</div>
+  <p><b>Not a new project.</b> Whichever of <a href="#p1" data-p="p1">P1</a> then
+  <a href="#p2" data-p="p2">P2</a> has actually landed by autumn 2027, written up as one story:
+  <i>I found the comparison was broken, so I went inside the model to find out where the information
+  goes.</i> A year of work with two results beats one rushed project, and the sequencing is the whole
+  reason P1 comes first.</p>
+
+  <div class="box amber">
+    <div class="bh">One rule that reaches backwards</div>
+    <p>"Only independent, individual research is eligible." Combined with CSEF's rule that a project
+    cannot switch between solo and team, and ISEF's rule that your project must be only your own
+    portion when it sits inside a larger study — <b>anything done as a group now limits what can be
+    entered in 2027.</b> It is also why the Stanford RNA work must be cited with your actual
+    contribution and the actual score rather than as a solo result.</p>
+  </div>
+
+  <div class="sect">What it rewards — and the uncomfortable part</div>
+  <p>Realistic target is Top-40 or Top-10. Computational biology took <b>3 of 30</b> top-ten slots
+  across 2024–2026. Over the same period, <b>first place and $250,000</b> went to a project that
+  looked inside a trained AI model — entered in <b>computer science</b>.
+  <a href="#past" data-p="past">See the side-by-side.</a></p>
+
+  <div class="sect">References</div>
+  <ul class="plain">
+    <li><a href="https://www.societyforscience.org/regeneron-sts/frequently-asked-questions/">STS eligibility and FAQ</a></li>
+    <li><a href="https://www.societyforscience.org/regeneron-sts/2024-student-finalists/achyuta-rajaram/">Achyuta Rajaram, 2024 first place</a></li>
+  </ul>
+</div>
+
+<!-- ===== C-SHOPS ===== -->
+<div class="panel" id="c-shops">
+  <span class="ptag maybe">Low cost · 2027 cycles unannounced</span>
+  <h2>Workshops and proposal venues</h2>
+  <p>These are where a result that didn't go your way still counts, and where a proposal counts
+  instead of a finished project. Both are unusually good fits for a student.</p>
+
+  <div class="facts">
+    <div class="fr ok"><div class="fl">ISCB Student Challenge — do this one</div><p>Part of the Youth Bioinformatics Symposium, and <b>high-schoolers are explicitly included</b>. You submit a research <b>proposal</b> plus a 3–5 minute recorded video — not a finished project. <b>P1's proposal will already exist</b> because you wrote it for the science fair. Almost free to enter. 2026 cycle only so far; watch for 2027.</p></div>
+    <div class="fr ok"><div class="fl">The failure-modes workshop (ICBINB-BIO)</div><p>A workshop at a major AI conference devoted entirely to <b>things that didn't work in AI for biology</b>. 2026 edition is 11 December in Sydney; no 2027 edition announced. <b>This is the only venue on this page that rewards a "no"</b> — which is exactly why P1 is a safe bet. <a href="https://icbinb-bio.github.io">Site</a></p></div>
+    <div class="fr"><div class="fl">CT HSSHS</div><p>Registration is <b>closed</b> with no 2027 cycle posted. The 2026 pattern — opened mid-November, symposium late February at UConn Health — is the only guide. Top five oral winners attend the CT Academy of Science and Engineering meeting. <a href="https://health.uconn.edu/connecticut-area-health-education-center-network/ct-high-school-science-and-humanities-symposium/">Page</a></p></div>
+    <div class="fr"><div class="fl">Kaggle</div><p>A <b>credential, not a project</b> — a real rank on a hard public leaderboard opens a cold email in a way a plan cannot. The specific competition we looked for returned a 404 and its dates are <b>unconfirmed</b>; this needs the right link or a browser.</p></div>
+  </div>
+
+  <div class="box amber">
+    <div class="bh">Stop counting on this one</div>
+    <p>The Connecticut symposium's "Potential Research Mentors in Connecticut" resource sounds like a
+    directory. It is <b>one page, dated October 2025, with exactly two names</b> — one in ecology, one
+    in genetics at UConn Farmington — and <b>neither does computational biology</b>. It is far thinner
+    than its title suggests.</p>
+  </div>
+</div>
+
+<!-- ===== C-OUT ===== -->
+<div class="panel" id="c-out">
+  <span class="ptag maybe">Checked and closed</span>
+  <h2>Ruled out, with the reason</h2>
+  <p>Three things that looked available and are not. Each was checked on the organiser's own page on
+  28 November 2026 — recorded here so nobody spends an evening rediscovering it.</p>
+
+  <div class="facts">
+    <div class="fr no"><div class="fl">The CSEF independent route</div><p>Closed for 2027. The 15 October approval deadline, the 31 October fee-and-permission deadline, and the 15 November independent registration have all passed. Your route is through the school, by <b>1 December</b>.</p></div>
+    <div class="fr no"><div class="fl">The GEM seed grant</div><p>$1,000, but it requires being <b>physically in Atlanta on 13 December 2026</b>, on a team of 2–4 people from <b>at least two different institutions</b>, submitting a proposal after lunch on the day and pitching for three minutes. Existing collaborations generally aren't funded. Structurally out of reach. <a href="https://gembio.ai">Site</a></p></div>
+    <div class="fr no"><div class="fl">Teen Biotech Challenge</div><p>Two independent disqualifiers. The <b>computational biology category no longer exists</b> as its own area — it did in the 2020 contest, and computational biology is now only an example under a broader heading. And its award requires living <b>within 45 miles of UC Davis</b>. <a href="https://biotech.ucdavis.edu/teen-biotech-challenge">Site</a></p></div>
+  </div>
+
+  <p>Also worth knowing: <b>AlphaGenome 2 cannot be used for any project that needs to look inside a
+  model</b>, because its weights are not downloadable. That is a practical limit, not a licensing one
+  — the licence never mentions fine-tuning and expressly permits modification, and I had that wrong in
+  an earlier version. Black-box behaviour studies on it are still possible. See
+  <a href="#p2" data-p="p2">P2's feasibility</a>.</p>
+</div>
+
+<!-- ===== PAST ===== -->
+<div class="panel" id="past">
+  <h2>What actually won, 2024–2026</h2>
+  <p>This is the panel that tells you whether an idea is in the right league. All of it was checked
+  against the Society for Science's own pages this week — real students, real projects, real
+  placements.</p>
+
+  <div class="box blue">
+    <div class="bh">The single most useful comparison here</div>
+    <p><b>First prize at the 2024 Science Talent Search — $250,000</b> — went to a project that looked
+    inside a trained AI model and worked out automatically which internal parts were responsible for
+    recognising which things.</p>
+    <p>That is <b>the same kind of project as <a href="#p2" data-p="p2">P2</a></b>. Different model —
+    his was image recognition, yours would be DNA. Same question: what is going on inside this thing,
+    and which part does what. It was entered in <b>computer science</b>, not biology.</p>
+  </div>
+
+  <div class="facts">
+    <div class="fr"><div class="fl">STS 2024 · 1st · $250,000 · computer science</div>
+      <p><b>Achyuta Rajaram, <i>Automatic Discovery of Visual Circuits</i>.</b> Found an automatic way
+      to identify the sub-networks inside an image-recognition model responsible for detecting
+      particular features, instead of a human hunting by hand. It opened up something everyone uses
+      and nobody understands, with a method others can reuse.
+      <a href="https://www.societyforscience.org/regeneron-sts/2024-student-finalists/achyuta-rajaram/">Finalist page</a></p></div>
+    <div class="fr ok"><div class="fl">How P2 compares</div>
+      <p>Same shape, pointed at a DNA model — with one advantage he didn't have: <b>a specific,
+      published, measured failure to aim at</b> rather than general curiosity.</p></div>
+    <div class="fr"><div class="fl">STS 2024 · 2nd · computational biology</div>
+      <p><b>Thomas Cong.</b> A finding about cancer cell metabolism and gene activity, carried through
+      to what it would mean for developing a drug. It didn't stop at a computed result — it ended at
+      <b>something a scientist would do differently.</b></p></div>
+    <div class="fr ok"><div class="fl">How P1 compares</div>
+      <p>P1 ends at a decision too: whether researchers may trust these models' size estimates for
+      far-away switches when judging disease-causing DNA. <b>Make sure that sentence is in your
+      abstract</b> — it's the one doing the work.</p></div>
+    <div class="fr"><div class="fl">STS 2026 · 2nd · labelled neuroscience</div>
+      <p><b>Edward Kang.</b> Built both living-cell and computer models of retinal development
+      disorders, plus a screening prototype; had already won first in Biomedical Engineering at ISEF
+      2025. He paired a computer model with a real biological measurement — <b>pairing is the
+      pattern.</b> Note also that the Society labelled him <i>neuroscience</i>, not computational
+      biology. Category choice is a real decision.</p></div>
+    <div class="fr ok"><div class="fl">Your version of the pairing</div>
+      <p>Fit on Gasperini, test on Fulco — two different lab methods, measured years apart. That is
+      your independent check, and it costs nothing.</p></div>
+    <div class="fr"><div class="fl">Virtual Cell Challenge 2026 · 2nd · $50,000</div>
+      <p><b>"FlowState" — two independent researchers, public data only</b>, no pretrained model.
+      First place was a sequencing company with a private half-billion-cell dataset whose own team
+      lead said the data was the story. Second place beat three well-funded labs <b>on free
+      data</b>. <a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up">Write-up</a></p></div>
+    <div class="fr ok"><div class="fl">What that tells you</div>
+      <p>You don't need a lab or a budget — and you should not try to compete on data size, because
+      you can't win that and you don't have to.</p></div>
+  </div>
+
+  <div class="box red">
+    <div class="bh">The uncomfortable pattern, stated plainly</div>
+    <p>Across 2024, 2025 and 2026: <b>no genomics, protein-folding or gene-editing computational
+    biology project won a top ISEF award.</b> All fifteen top awards went to instrumentation,
+    materials, devices, or pure mathematics. Computational biology took <b>3 of 30</b> Science Talent
+    Search top-ten slots. Meanwhile AI interpretability won <b>first place and $250,000</b>, in
+    computer science.</p>
+    <p>I am not telling you to abandon biology. I am telling you the evidence does not support
+    <i>assuming</i> biology is the right category for this particular project — and that it is worth
+    one free question to the CSEF registration chair about which way a project like this travels
+    better. ISEF has no interpretability category; the plausible homes would be Systems Software or
+    Robotics &amp; Intelligent Machines. One project per student, so it's a choice, not an
+    addition.</p>
+  </div>
+</div>
+
+<!-- ===== HONEST ===== -->
+<div class="panel" id="honest">
+  <h2>Honest assessment — how novel is this really?</h2>
+  <p>Three things get conflated and shouldn't: <b>novelty</b> (has anyone done it), <b>originality</b>
+  (did you invent anything), and <b>rigor</b> (could your answer survive scrutiny). Graded separately
+  below, and not graded kindly.</p>
+
+  <div class="box red">
+    <div class="bh">The headline to sit with</div>
+    <p class="big">None of P1 through P5 produces a new biological fact. All five audit, calibrate or
+    diagnose <i>other people's</i> models and benchmarks.</p>
+    <p>That is a real and respectable genre — benchmark-correction papers get published and cited —
+    but it is a <b>meta-scientific</b> genre, not a biological one. Both computational-biology
+    projects that reached the STS top three paired computation with biology <i>they produced</i>.
+    None of P1–P5 has that. <b><a href="#p15" data-p="p15">P1.5 exists because of this
+    paragraph.</a></b></p>
+  </div>
+
+  <div class="facts">
+    <div class="fr ok"><div class="fl">P1.5 · build the correction</div>
+      <p><b>Novelty moderate · originality low · rigor high.</b> The method is off the shelf; the
+      target and the comparison are not. Ends with a tool and a measurable win over named incumbents.
+      Best-powered of the six and the only one shaped like the projects that win. <b>The pick.</b></p></div>
+    <div class="fr"><div class="fl">P2 · look inside the model</div>
+      <p><b>Novelty moderate-to-high · originality low · rigor potentially high.</b> The strongest
+      question of the six — the sweep found zero hidden-layer probing on any model in this class. But
+      every method is borrowed, and a sparse-autoencoder study with causal ablation done properly in
+      six part-time months is ambitious. The realistic outcome is the probe result, which is a smaller
+      contribution.</p></div>
+    <div class="fr"><div class="fl">P1 · fix the shrinking</div>
+      <p><b>Novelty low-to-moderate · originality low · rigor threatened.</b> That a ranking metric
+      can't respond to a scale error is <b>not novel to an expert</b> — it's a thirty-second
+      observation. The value is that nobody applied it to <i>this</i> published comparison, which is a
+      lapse in diligence rather than a discovery. Easy plus unpublished means "nobody bothered", the
+      weaker kind of gap.</p></div>
+    <div class="fr"><div class="fl">P3 · the ablations nobody ran</div>
+      <p><b>Novelty moderate · originality low · rigor questionable.</b> I overcalled this earlier.
+      The stated gap is the cleanest on the board, but ablation studies are definitionally unoriginal
+      — the contribution is labour, not insight — and the power problem below is close to
+      disqualifying for the headline claim.</p></div>
+    <div class="fr"><div class="fl">P4 · how many genes respond</div>
+      <p><b>Novelty unverified and probably low · originality low · rigor achievable.</b> The
+      best-powered of the audits and the least interesting. A post-hoc trimmer.</p></div>
+    <div class="fr no"><div class="fl">P5 · the three missing numbers</div>
+      <p><b>Novelty very low · originality very low.</b> "They forgot the trivial baseline" is a
+      referee comment, not a project, and publishing a slope someone else asserted is a footnote.
+      <b>I'd drop it.</b></p></div>
+  </div>
+
+  <div class="sect">Two rigor threats that could sink a headline</div>
+  <ul class="ins">
+    <li><b>P1's power problem.</b> The surviving gap is specifically beyond 100,000 letters. Fulco has
+    <b>109 positives in total, across only 30 genes and 5 loci</b>. Error bars clustered on target
+    gene — the correct unit — give you at most 30 clusters, and the far slice is a minority of those.
+    <b>You may not have the power to say anything defensible about the exact regime the project is
+    about.</b> Count the beyond-100kb positives per gene before writing any code. That number decides
+    whether P1 is a project or a note. <a href="#p15" data-p="p15">P1.5 largely dissolves this</a> by
+    using all ~580 pairs as a prediction problem.</li>
+    <li><b>P3's double problem.</b> Three held-out cell lines means <b>n = 3 clusters</b>, and you
+    cannot put a meaningful interval on that. And because the winners never published their methods,
+    you would be ablating <i>your reconstruction from a prose summary</i>, not their actual system — a
+    validity gap a reviewer goes straight for.</li>
+  </ul>
+
+  <div class="sect">Two novelty claims I have not verified</div>
+  <p>Being straight about the limits of my own checking: I never specifically searched whether anyone
+  has published a <b>learned calibration layer for seq2func enhancer-effect magnitude</b>, nor whether
+  anyone predicts <b>DEG cardinality from control cells</b>. P1's, P1.5's and P4's novelty all rest on
+  unverified absence. And every "nobody has done this" here rests on a few hours of searching in a
+  field producing preprints weekly — the research runs bounded their own negatives and named four
+  search surfaces they never covered: citation graphs, workshop venue listings browsed directly, the
+  interpretability community's own forums, and code search.</p>
+
+  <div class="sect">Where the rigor genuinely is strong</div>
+  <p>Worth saying, because it's the real asset. The <b>protocol discipline</b> across all six is
+  unusually good: paired differences against named baselines, bootstrap clustered on the right unit,
+  permutation inside the confounding bin, coverage measures, cross-assay rather than cross-fold
+  validation, sensitivity reported alongside interpretability. Most undergraduate work doesn't do
+  that. Execute any of these at that standard and <b>the method will be more rigorous than several of
+  the published papers being audited</b> — and that, not the novelty, is the honest selling point.</p>
+
+  <div class="box green">
+    <div class="bh">What would make a contribution genuinely original</div>
+    <p><b>Generate a measurement of your own.</b> Even a small one. Any data you produce moves the work
+    out of the re-analysis genre entirely, and it is the single thing that separated both STS
+    top-three computational-biology projects from the field.</p>
+    <p><b>Or make the methodological step the contribution</b> — which is what P1.5 does. "I built the
+    correction the field is missing, from a place nobody looked" is stronger than "I probed a new
+    model."</p>
+    <p><b>Or accept the genre and pick venues that reward it</b> — the failure-modes workshop, an ML
+    workshop, arXiv — rather than biology categories optimised for something else.</p>
+  </div>
+</div>
+
+<!-- ===== NOVELTY ===== -->
+<div class="panel" id="novelty">
+  <h2>Novelty review — the full sweep</h2>
+  <p>Five independent research runs went after one question: <b>has anyone already done this?</b> Here
+  is what they found, with citations you can read yourself. The verdict is favourable, but only for a
+  claim much narrower than the one V6 made — and V6's version is corrected below.</p>
+
+  <div class="box green">
+    <div class="bh">The verdict, precisely scoped</div>
+    <p class="big">No published work fits a learned correction to the <i>magnitude</i> of a
+    sequence-to-function model's enhancer effect-size error and then <b>adjusts the prediction</b>.
+    Not linear, not ridge, not gradient boosting, not isotonic or Platt calibration. Nobody has done
+    it distance-stratified either.</p>
+  </div>
+
+  <div class="sect">What V6 got wrong</div>
+  <div class="box red">
+    <div class="bh">Correction — reading hidden layers is not new</div>
+    <p>V6 said the sweep found zero studies reading the hidden layers of any model in this class.
+    <b>That is refuted.</b> Two preprints already do it:</p>
+    <p><b>Puget</b> (bioRxiv 2025.11.19.689320) retrains an Enformer backbone, then — its own words —
+    discards the final prediction head and freezes the rest as a sequence encoder, feeding
+    750 × 3072 embeddings into a small transformer and MLP. <i>Authors and date unresolved; the fetched
+    PDF gave neither, so this cannot be cited until confirmed.</i></p>
+    <p><b>DeepSCENIC</b> (Partel, De Winter, Konstantakos, Blaauw, Aerts, 2026 —
+    <a href="https://doi.org/10.64898/2026.09.18.752607">doi 10.64898/2026.09.18.752607</a>) extracts
+    embeddings from Enformer, Borzoi, HyenaDNA and CREsted into a shallow regulatory-element head
+    <b>and validates its element-to-gene links against K562 CRISPRi</b> — the same mechanism and the
+    same validation data as P1.5. It does not claim the embeddings move as novel, because it isn't.</p>
+    <p>So the reviewer's objection is not the generic "embeddings are standard". It is sharper:
+    <b>that group already did this against your exact data.</b> Cite both in the first page.</p>
+  </div>
+
+  <div class="sect">What is already taken</div>
+  <div class="facts">
+    <div class="fr no"><div class="fl">Internals as features, on these models</div>
+      <p>Puget and DeepSCENIC, above. Also note the framing is <b>formalised</b> elsewhere: BEND
+      (ICLR 2024) defines evaluation as a frozen model plus a small head across thirteen embedding
+      sets, and layer-wise probing is already published for genomic language models — one paper finds
+      Nucleotide Transformer's layer 20 beats layer 24 (<a href="https://arxiv.org/abs/2608.05329">arXiv:2608.05329</a>).
+      So "an intermediate layer beats the final one" would be a confirmation, not a discovery.</p></div>
+    <div class="fr no"><div class="fl">Predicting whether a prediction is reliable</div>
+      <p><b>gRely</b> — Rafi, Eraslan &amp; Fletez-Brant, 27 May 2026,
+      <a href="https://doi.org/10.64898/2026.05.23.727431">doi 10.64898/2026.05.23.727431</a>. An
+      XGBoost meta-model over Borzoi outputs, ~1,161 features, trained on GTEx fine-mapped eQTLs,
+      predicting whether the variant-effect <b>sign</b> is right — 97% sign concordance in its top
+      20%, and it generalises to AlphaGenome and Enformer. <b>Read this paper first.</b> It is the
+      closest thing to P1.5 in existence, it is also the method template, and crucially it states
+      explicitly that it <i>does not predict the size of the error</i> and <i>does not adjust the
+      values</i>. It also claims to be the first framework giving per-prediction confidence for these
+      models — which is strong negative evidence that nothing earlier did post-hoc meta-modelling
+      here. <i>Feature count reported as 1,161 in the abstract and 1,121 in the full text; check
+      before quoting.</i></p></div>
+    <div class="fr no"><div class="fl">Uncertainty intervals that leave predictions unchanged</div>
+      <p><b>DEGU</b> — Zhou, Rizzo, Christensen, Tang &amp; Koo, <i>npj Artificial Intelligence</i>
+      2(3), 2026, <a href="https://doi.org/10.1038/s44387-025-00053-3">doi 10.1038/s44387-025-00053-3</a>.
+      Ensemble distillation giving epistemic and aleatoric uncertainty plus conformal intervals.
+      <b>Point predictions are unchanged.</b> This is the precedent to distinguish from most
+      carefully — "I give uncertainty" is taken; "I move the estimate" is not.</p></div>
+    <div class="fr no"><div class="fl">Supervised models trained on CRISPRi — for linking</div>
+      <p><b>ENCODE-rE2G</b> (Gschwind et al., <i>Nature</i>, 15 Jul 2026,
+      <a href="https://doi.org/10.1038/s41586-026-10781-4">doi 10.1038/s41586-026-10781-4</a>) and
+      <b>MPRAbc</b> (DeGroat &amp; Kreimer, <i>NAR</i>, May 2026,
+      <a href="https://doi.org/10.1093/nar/gkag554">doi 10.1093/nar/gkag554</a>). Both supervised on
+      CRISPRi data — but the target is whether a link <i>exists</i>, not how big it is. The
+      linking-versus-magnitude distinction holds throughout this review and is the hinge of the whole
+      novelty argument.</p></div>
+    <div class="fr no"><div class="fl">Benchmarking and protocol standardisation</div>
+      <p><b>E2GScore</b> — The-Tjoean, Alinejad-Rokny &amp; Voineagu, posted 26 Nov 2026,
+      <a href="https://doi.org/10.64898/2026.11.24.769033">doi 10.64898/2026.11.24.769033</a>. Seven
+      seq2func models and three element-gene predictors against CRISPRi in K562 and primary human
+      astrocytes; finds gene-readout normalization matters and in-silico mutagenesis gives no
+      advantage over input gradients; releases 14.7 billion scores across 454 biosamples. Purely
+      linking. Note for your write-up: it finds <b>no significant difference between AlphaGenome 1
+      and 2 after multiple-testing correction</b>, which undercuts any "AlphaGenome 2 is clearly
+      better" framing.</p></div>
+    <div class="fr"><div class="fl">Weaker competition, worth citing as contrast</div>
+      <p><b>RegTrust-XAI</b> (Onawole et al., 24 Aug 2026,
+      <a href="https://doi.org/10.64898/2026.08.20.745945">doi 10.64898/2026.08.20.745945</a>) does
+      far less than its title suggests: it trains <b>its own</b> CNN ensemble on K562 ATAC windows —
+      not Enformer, Borzoi or AlphaGenome — and <b>fits no error model at all</b>, only stratifying
+      error across applicability bands. <i>An earlier claim that it uses a 128-dimensional pre-head
+      embedding is unverified and should not be repeated.</i></p></div>
+  </div>
+
+  <div class="sect">What is genuinely open</div>
+  <ol class="fp">
+    <li><b>Fitting a correction to the size of the error, and adjusting the prediction.</b> gRely
+    declines it in writing. DEGU explicitly does not do it. Nobody else has tried.</li>
+    <li><b>Distance-stratified calibration</b> — and the justification is already published. Beyond
+    100 kb, AlphaGenome 2's mean prediction falls to <b>45%</b> of the measured knockdown;
+    AlphaGenome 1 to <b>28%</b>. The slope ladder across generations: NTv3 0.12–0.13, Cerberus
+    0.17–0.25, Enformer/Borzoi/AlphaGenome ≥0.26, AlphaGenome 0.53/0.57, AlphaGenome 2 0.81/0.89.
+    Nobody corrects it.</li>
+    <li><b>A layer-wise probe of an Enformer/Borzoi-class model.</b> Puget and DeepSCENIC each use
+    one fixed trunk-output representation. Which layer carries the missing magnitude is unasked.</li>
+    <li><b>Training on CRISPRi and transferring to eQTL effect sizes.</b> They are routinely combined
+    as separate <i>linking</i> benchmarks, never as a train/transfer pair for one predictor.</li>
+  </ol>
+
+  <div class="box blue">
+    <div class="bh">Two findings that make the design stronger before you start</div>
+    <p><b>The underprediction is not an accessibility artifact.</b> About 98% of Gasperini enhancers
+    overlap a K562 DNase peak, and the underprediction persists in the more accessible half. That
+    kills the most obvious confound before a reviewer raises it.</p>
+    <p><b>The unit conversion for the GTEx transfer test already exists in print.</b>
+    <a href="https://doi.org/10.1101/2025.05.05.651929">bioRxiv 10.1101/2025.05.05.651929</a> maps a
+    25% CRISPRi expression reduction to an equivalent eQTL effect size via allelic fold-change,
+    giving <b>mean β = 0.27</b>. Its own caveat — that uniform-effect assumptions likely overestimate
+    power for distal genes — predicts transfer will degrade with distance, on the same axis as the
+    miscalibration. <b>Pre-register that as a hypothesis</b> rather than discovering it as a
+    problem.</p>
+  </div>
+
+  <div class="sect">The framing sentence to build the introduction on</div>
+  <div class="crux" style="background:#1a1d23;color:#f6f5f2;border-radius:12px;padding:24px;margin:20px 0">
+    <p style="font-family:'Source Serif 4',Georgia,serif;font-size:21px;line-height:1.4;margin:0;color:#fff">
+    The field's own most authoritative statement of open problems answers this failure with
+    <b>expensive retraining</b> — and never mentions calibration at all.</p>
+    <p style="font-size:14.5px;line-height:1.6;color:#bcc4d0;margin:14px 0 0">
+    Nagai, Murphy, Rizzo &amp; Koo, "Toward generalizable and interpretable AI in regulatory
+    genomics," <i>Nature Genetics</i>, 27 Jul 2026
+    (<a href="https://doi.org/10.1038/s41588-026-02670-3" style="color:#9ec1ff">doi</a>;
+    free full text at <a href="https://arxiv.org/abs/2602.01230" style="color:#9ec1ff">arXiv:2602.01230</a>).
+    Its outlook proposes "causal refinement" — active learning and continual retraining on new
+    perturbation data. The only correction it discusses is assay bias. <b>The cheap post-hoc route is
+    simply unexplored.</b></p>
+  </div>
+
+  <div class="sect">The risk that actually matters</div>
+  <div class="box amber">
+    <div class="bh">That lab is shipping in this exact area, right now</div>
+    <p>The benchmark repository's own README states that <b>"CRISPRi fine-tuning lives in a separate
+    project."</b> No public artifact exists for it. Its lead author is also a co-author of the
+    <i>Nature Genetics</i> review above, and the related fine-tuned checkpoints were updated days
+    before this check.</p>
+    <p><b>The strategic consequence is clear:</b> own the <b>correction and calibration</b> framing,
+    which that group has now twice declined in print, and stay off the <b>fine-tuning</b> framing,
+    which they have said they are doing. Those are different papers. Choose the one they have
+    vacated.</p>
+    <p>Related false alarm, resolved: the publicly posted fine-tuned AlphaGenome encoder checkpoints
+    were fine-tuned for <b>MPRA and STARR-seq reporter activity</b>, not CRISPRi — the model card
+    contains no reference to CRISPRi. Useful side effect: reusable engineering scaffolding.</p>
+  </div>
+
+  <div class="sect">The precedent for the framing — and the warning inside it</div>
+  <p>Predicting a model's own error from its internal states is a <b>mature activity in language-model
+  research and absent from genomics</b>. That asymmetry is the real foothold, and these are the papers
+  to borrow from and cite:</p>
+  <ul class="ins">
+    <li><b>Sun, Stolfo &amp; Sachan, "Probing for Arithmetic Errors"</b>
+    (<a href="https://arxiv.org/abs/2507.12379">arXiv:2507.12379</a>) — does predict-then-correct end
+    to end. The closest methodological template that exists in any field.</li>
+    <li><b>Li, Ma &amp; Wang</b> (<a href="https://arxiv.org/abs/2610.27455">arXiv:2610.27455</a>) —
+    runs <i>exactly</i> the with-versus-without-internals ablation, formalises it as <b>conditional
+    gain</b> with confidence intervals, and finds gains <b>shrink to +0.002 to 0.06 once the
+    output-side baseline is strong.</b> Read this as a power warning: design for a small effect or
+    you will not be able to detect it.</li>
+    <li><b>The counter-paper to pre-empt</b> (<a href="https://arxiv.org/abs/2510.09033">arXiv:2510.09033</a>)
+    — argues internal states mainly reflect knowledge recall rather than truthfulness. Transfers
+    directly as: <i>your probe may be reading locus familiarity, not model error.</i> Address it in
+    your controls, not in your rebuttal.</li>
+    <li><b>And the most dangerous citation of all</b>
+    (<a href="https://arxiv.org/abs/2410.13956">arXiv:2410.13956</a>, "one PCA still rules them all")
+    — simple baselines beat single-cell foundation model embeddings. <b>Raise it yourself, first.</b></li>
+  </ul>
+
+  <div class="sect">The strongest novelty argument you can make</div>
+  <p>Two independent groups converged in 2026 on <b>distance</b> and <b>cross-gene scale</b> as the
+  dominant residual problems in this exact evaluation — one at Cold Spring Harbor via the slope
+  ladder and the 100 kb cliff, one in Sydney via protocol standardisation, three days before this
+  review — and <b>neither fitted a correction.</b> The method template exists in adjacent form
+  (gRely's meta-model over Borzoi outputs). The CRISPRi-to-eQTL unit conversion exists. <b>The project
+  is a composition of published 2026 pieces, not a leap</b> — which is exactly what ICOR was.</p>
+  <p>And one more piece of evidence better than any null search: <b>BEND and the genomic-LM probing
+  benchmarks explicitly exclude Enformer-class models from their scope.</b> Another author's stated
+  exclusion is far stronger than "I looked and found nothing."</p>
+
+  <div class="sect">Bounded uncertainty — what was not checked</div>
+  <div class="box red">
+    <div class="bh">Do this before the novelty sentence is final</div>
+    <p><b>The Scholar and Semantic Scholar citing graphs</b> for Karollus 2023, Enformer, Borzoi and
+    AlphaGenome were unreachable from here. That is the single surface where a follow-up correction
+    paper would most likely sit, and <b>two occupiers were already found by keyword search alone — so
+    expect more.</b> This is a manual sweep, and it is the one task worth doing before committing.</p>
+    <p>Also unswept: GitHub's API was blocked, so repository issues, branches and that author's other
+    repositories were not read. PubMed and PMC were blocked by CAPTCHA all session. The ML-for-biology
+    workshop proceedings for 2024–2026 were not enumerated page by page, so a non-archival poster
+    doing exactly this would be invisible to every search run here.</p>
+  </div>
+</div>
+
+<!-- ===== IMPACT ===== -->
+<div class="panel" id="impact">
+  <h2>Impact on biology — built from first principles</h2>
+  <p>You asked what this can realistically do for biology, for biotech R&amp;D, and for people with
+  illnesses — with no fluff. Fifteen steps, each one sourced. The honest answer is narrower than
+  "cure" and more useful than "nothing", and the bound is stated at the end.</p>
+
+  <div class="sect">Part 1 — Why the size of a regulatory effect is a real biological quantity</div>
+  <ol class="fp">
+    <li><b>Cells set gene levels; they don't just switch genes on and off.</b> Most disease caused by
+    regulation is a <i>level</i> being wrong, not a gene being absent. That is why a number, rather
+    than a yes/no, is the biologically meaningful output.</li>
+    <li><b>The clearest proof is a titrated series in a living animal.</b> At the ZRS limb enhancer
+    controlling <i>Shh</i>, a 2024 <i>Nature</i> study tuned one binding site's affinity: 0.24–0.26
+    produces polydactyly; <b>0.52 produces tibial hemimelia in about 95% of homozygotes</b>; the
+    authors state that greater affinity gives phenotypes that are "more penetrant and more severe".
+    And the <b>loss-of-function version of the same site has no phenotype at all.</b> Same element,
+    same organism — the <i>magnitude</i> sets the disease.</li>
+    <li><b>Thresholds are real and they are sharp.</b> At the <i>RET</i> locus in Hirschsprung
+    disease, individual enhancer deletions change RET expression by <b>19%, 28% and 29%</b> (one by
+    +24%) — and network dysregulation occurs <b>only below 50% of wild-type</b>. So three elements
+    each worth roughly a quarter matter because together they cross a cliff. <b>That is threshold
+    arithmetic over per-element magnitudes, and it is the exact calculation effect-size prediction
+    would serve.</b></li>
+    <li><b>The same shape appears in a treated human disease.</b> In sickle cell disease, fetal
+    haemoglobin below 20% carries <b>twice</b> the risk of pain and acute-chest-syndrome
+    hospitalisation across 230 children, and the per-cell protection curve is sharply non-linear:
+    mean HbF of 5% gives almost no protected cells, 20% gives about 25%, <b>30% gives about 70%</b>.
+    The same source says plainly there is no single validated cut-off — which is the honest
+    framing.</li>
+    <li><b>So in principle, knowing magnitudes lets you predict whether a combination of variants
+    crosses a threshold.</b> That is the biological payoff, stated as precisely as the evidence
+    allows. Everything below is about why that calculation cannot be done today.</li>
+  </ol>
+
+  <div class="sect">Part 2 — Why the calculation cannot currently be made</div>
+  <ol class="fp">
+    <li><b>The clinical framework has no dose-response calibration at all.</b> The functional-evidence
+    rules grade evidence by number of controls and an odds ratio — supporting at ten controls or
+    fewer, moderate at eleven or more, strong requiring an OddsPath above 18.7 — and
+    <b>describe no effect-size or dose-response calibration anywhere.</b> Functional evidence is also
+    <b>never standalone</b>.</li>
+    <li><b>A regulatory variant can never be called a "null variant."</b> That criterion is
+    unavailable outside canonical splice sites. The motif criterion is always downgraded to
+    supporting, the computational criterion carries an explicit "extreme caution" warning, and
+    regulatory variants <b>without experimental element-to-gene linkage are not reportable at
+    all.</b></li>
+    <li><b>The consequence is visible in the databases.</b> Only <b>0.34% — one in 294 — of
+    high-confidence pathogenic ClinVar variants</b> sit in UTRs or upstream regions, and <b>63.4% of
+    UTR variants are classified uncertain</b>, against 44.2% of coding ones.</li>
+    <li><b>So the honest impact claim is an inversion of the obvious one.</b> Not "my work changes
+    the clinical call." <b>The call currently cannot be made</b> — thresholds are gene-dependent and
+    unbenchmarked, and quantitative effect sizes with uncertainty are the missing raw material for
+    the per-gene thresholds the guidance itself says do not exist.</li>
+  </ol>
+
+  <div class="sect">Part 3 — How big the bottleneck actually is, with both numbers</div>
+  <div class="box red">
+    <div class="bh">The weakest link in any impact claim — report both figures or don't make it</div>
+    <p>In Genomics England's 100,000 Genomes pilot — the only large cohort with a hard decomposition —
+    <b>novel noncoding variants produced 9 of 533 diagnoses.</b> That is 1.7% of diagnoses, roughly
+    0.4% of 2,183 probands. A December 2025 review <i>estimates</i> noncoding variants account for
+    <b>10–20% of post-exome unsolved cases</b>, but shows no derivation.</p>
+    <p><b>Measured ≈2% of diagnoses. Upper literature estimate 10–20% of unsolved cases. True value
+    unknown.</b> Anyone who quotes only the second number is overselling.</p>
+  </div>
+
+  <div class="facts">
+    <div class="fr"><div class="fl">Diagnostic yields, pooled</div><p>Across 37 studies and 20,068 children: genome 0.41 (CI 0.34–0.48), exome 0.36 (0.33–0.40), chromosomal microarray 0.10. <b>The genome-over-exome advantage is not statistically established</b> — the within-cohort comparison rests on two studies and 138 children, P &gt; 0.05.</p></div>
+    <div class="fr"><div class="fl">What happens to a family</div><p>In the 100,000 Genomes pilot: 25% of probands diagnosed, <b>65% received a negative report</b>, about 10% a variant of uncertain significance needing functional validation.</p></div>
+    <div class="fr"><div class="fl">The "diagnostic odyssey", honestly</div><p>Across 6,507 patients in 41 countries: <b>mean 4.7 years but median 0.8 years</b>, with 25% waiting five years or more and <b>73% misdiagnosed at least once</b>. The widely repeated "four to five years" is mean-driven and traces to advocacy sources, not measurement. <b>Do not use it.</b></p></div>
+    <div class="fr"><div class="fl">GWAS to target</div><p>Over 90% of trait-associated variants are noncoding; <b>two-thirds of causal genes are not the nearest gene</b>; only <b>9% of loci</b> fine-map to a single variant. Automated gene assignment reaches a single gene for 55.4% of loci and <b>assigns none for 43.2%</b>.</p></div>
+    <div class="fr no"><div class="fl">The hard bound on any drug claim</div><p>Genetic support raises target success <b>2.6-fold</b> — but only <b>7.3%</b> of target-indication pairs have it, only <b>1.1%</b> of supported pairs have been clinically tested, and critically <b>genetic effect size did not predict success</b> (P = 0.90 and 0.57). The authors explain it as phenotypic effect size rarely tracking the magnitude of the genetic effect on molecular intermediates.</p></div>
+  </div>
+
+  <div class="sect">Part 4 — Where the realistic contribution actually is</div>
+  <ol class="fp">
+    <li><b>Most candidate elements do nothing, and that is the quantified bottleneck.</b> In the
+    flagship CRISPRi screen, <b>141 of 3,863</b> distal element-gene pairs were significant — about
+    3.7%. Each gene faced <b>108 to 277 candidate elements</b> within 450 kb. Tissue-specific genes
+    averaged just <b>2.5</b> real distal enhancers. Measured effects ran <b>3% to 93%, median
+    22%</b>, and 84% of real pairs sat within 100 kb.</li>
+    <li><b>Screening power scales with effect size.</b> Detecting a large effect needs roughly 100
+    cells per guide; a moderate one needs about 400. So a predictor that ranks by expected magnitude
+    changes how many cells a screen needs — which is the one place the arithmetic is unambiguous.</li>
+    <li><b>And the candidate pool is enormous.</b> 77% of blood-trait GWAS loci have a fine-mapped
+    variant sitting in an enhancer. The problem is not finding candidates; it is choosing which ten
+    of two hundred to test.</li>
+    <li><b>What better prediction actually buys, measured.</b> A NeurIPS 2026 workshop analysis finds
+    that <b>only the top ~0.1% of predictions are strongly enriched for causal variants with
+    directionally correct, replicable effects.</b> So the gain is <b>a wider trustworthy tail, not a
+    usable continuous scale.</b> That is the honest version of the benefit, and it is the one to
+    claim.</li>
+  </ol>
+
+  <div class="box green">
+    <div class="bh">The defensible impact claim, and I'd hold you to exactly this</div>
+    <p class="big">Experimental triage — concentrating effort on the small fraction of candidate
+    elements that do anything — and supplying the quantitative raw material for the per-gene
+    functional-evidence thresholds the clinical guidance says are missing.</p>
+    <p>Not diagnostic yield. Not drug targets. Not cures.</p>
+  </div>
+
+  <div class="sect">Part 5 — The therapeutic proof that enhancer magnitude is actionable</div>
+  <p>One approved therapy works by changing a single distal enhancer's activity, and it is the
+  strongest case available.</p>
+  <div class="facts">
+    <div class="fr"><div class="fl">Casgevy — the mechanism, in the regulator's own words</div><p>FDA review documents state that CRISPR-Cas9 with guide SPY101 "disrupt[s] the GATA1 binding site in the BCL11A erythroid enhancer," reducing BCL11A-mediated repression of fetal haemoglobin. The element is the <b>+58 kb DNase-hypersensitive site in BCL11A intron 2</b> — one of three (+55, +58, +62), named for distance from the gene's start. Approved for sickle cell disease <b>8 December 2023</b> and for transfusion-dependent thalassaemia in <b>January 2024</b>; EU conditional authorisation <b>9 February 2024</b>.</p></div>
+    <div class="fr"><div class="fl">The clinical quantities</div><p><b>All 31 evaluable sickle cell subjects sustained HbF at or above 20% for at least 12 consecutive months</b>; mean HbF 36.9% at month 3 and at or above 40% from month 6; editing maintained at 70% of alleles or more.</p></div>
+    <div class="fr ok"><div class="fl">Why this is the "magnitude, not linkage" argument</div><p>Natural GWAS variants at that <i>same</i> enhancer have only <b>modest</b> effects on HbF. The therapy works because engineering pushed the element <b>far beyond the range of natural variation</b>. Knowing the element was linked to the gene was never the hard part — <b>knowing how far you had to move it was.</b></p></div>
+    <div class="fr"><div class="fl">Honest caveat on distance</div><p>Casgevy's enhancer is distal at the <b>tens-of-kilobases</b> scale, not megabases. For the long-distance regime the weight is carried by ZRS/<i>SHH</i> at about 1 Mb and <i>SOX9</i> at up to 1.9 Mb. Don't overstate Casgevy as a 100 kb-plus case.</p></div>
+  </div>
+
+  <p>Other established distal-enhancer disease loci, with distances, from the best single review
+  (Cheng, Bohaczuk &amp; Stergachis, <i>Human Genetics</i> 2024;143:559–605): <i>SOX9</i> 50 kb–1.9 Mb;
+  <i>SHH</i>/ZRS about 1 Mb; <i>SHH</i>/SBE2 460 kb; <i>FOXG1</i> 265 kb; <i>SHOX</i> 160 kb;
+  <i>PAX6</i>/SIMO 150 kb; <i>LMNB1</i> 66 kb; <i>PTF1A</i> 25 kb. The FTO locus is the quantified
+  exception — a 12.8 kb enhancer acting on <i>IRX3</i> at 516 kb and <i>IRX5</i> at 1,164 kb, with
+  2.4× activity, 2× expression and roughly 5-fold thermogenesis change.</p>
+
+  <div class="box amber">
+    <div class="bh">What better prediction would NOT have done, case by case</div>
+    <p><b>For Casgevy:</b> plausibly shortened the 2013–2015 target-nomination phase by one screen,
+    and nothing else. It would <b>not</b> have helped with the primate-specificity of the critical
+    +58 element — the mouse equivalent has no effect while +62 does, so <b>any model trained on
+    conservation or mouse data ranks it wrongly</b> — nor with the erythroid-versus-B-cell
+    specificity that justified targeting the enhancer instead of the gene, nor with any clinical
+    quantity.</p>
+    <p><b>For <i>PTF1A</i>, <i>PAX6</i>, ZRS:</b> these were found by sequencing patients, with
+    overwhelming genetic signal — seven of ten probands in a single 400 bp element for <i>PTF1A</i>.
+    Prediction adds nothing retrospectively, though it helps interpret <i>new</i> uncertain
+    variants.</p>
+    <p><b>The sharpest caveat of all:</b> ZRS mutations often act by <b>gain</b> of expression and
+    shifts in spatial domain, not loss. <b>A single scalar effect-size predictor misrepresents that
+    entire mechanism class</b> — as it does enhancer adoption across chromatin-domain boundaries, and
+    tissue-restricted loss.</p>
+  </div>
+
+  <p class="src">Honest stage-setting on everything else: Casgevy appears to be the <b>only approved</b>
+  therapy whose named target is a specific distal enhancer. A BET inhibitor reached Phase 3 and met
+  its spleen endpoint but <b>missed</b> its symptom endpoint. Epigenome editing has reached the clinic,
+  but no clinical programme targeting a named distal enhancer could be confirmed — the clinical
+  silencers appear promoter-directed. And an RNAi programme reaches the same BCL11A biology without
+  touching the enhancer at all, which is a useful reminder that the enhancer was never the only
+  route.</p>
+
+  <div class="sect">Part 6 — The five-to-ten year view, and what stays broken</div>
+  <p>The field's own stated positions, rather than my extrapolation. The consortium behind variant-function
+  mapping calls variant interpretation "currently a rate-limiting step" and promises a predicted-effect
+  map for every possible human SNV, with no end date. Arc frames its aim as an "AlphaFold moment" for
+  cell modelling — and in the same document says it would be <b>surprised if anyone reached that level
+  in 2026</b>. And DeepMind states that AlphaGenome was <b>not designed or validated for personal
+  genome prediction</b>, and that cell-type-specific patterns and <b>distal regulation beyond 100 kb
+  remain future work.</b> That last sentence is the model's own makers confirming your target is
+  open.</p>
+
+  <div class="sect">What better sequence-to-function prediction will not fix</div>
+  <ul class="ins">
+    <li><b>Individual genetic background — and this is the hardest result in the field.</b> Two
+    <i>Nature Genetics</i> papers published together in 2023 found cross-individual expression
+    correlations <b>centred near zero</b> across four models and 421 people, while plain elastic-net
+    models did much better; and models getting the <b>direction</b> of variant effects wrong across
+    839 people. Three years later the Koo review still says personal-genome fine-tuning generalises
+    poorly to unseen genes or populations.</li>
+    <li><b>Cell type and developmental timing.</b> The flagship dataset is one immortalised cell line.
+    ZRS variants act "in only a handful of cells for a short time." A sequence model given no cell
+    state cannot recover either.</li>
+    <li><b>Redundancy.</b> Over a thousand genes carry five or more redundant enhancers, and in one
+    mouse study <b>ten out of ten single enhancer deletions were phenotypically silent</b> — only
+    pairs mattered, and silent ones became consequential in a sensitised background.</li>
+    <li><b>The gap from expression change to phenotype.</b> 78% of eQTL effects are under two-fold,
+    and genetic effect size did not predict drug-target success. A better number upstream does not
+    make the downstream link exist.</li>
+    <li><b>Gain-of-function and spatial mechanisms</b>, as above — a scalar predictor is the wrong
+    object for them.</li>
+    <li><b>Delivery is not on this list</b>, and listing it would be a category error. It is a
+    different discipline, not a failure of sequence models.</li>
+  </ul>
+
+  <div class="sect">Part 7 — The honest ceiling, including for you</div>
+  <div class="box blue">
+    <div class="bh">What a student can realistically reach</div>
+    <p><b>Three months:</b> an evaluation, calibration or leakage-audit contribution. Real, citable,
+    and the right size.</p>
+    <p><b>Several years:</b> consortium or benchmark co-authorship plus a workshop paper. <b>Not</b> a
+    first-author <i>Nature</i> paper, and <b>not</b> a competitive frontier model.</p>
+    <p><b>And there is a verified precedent for exactly that route.</b> The Random Promoter DREAM
+    Challenge (<i>Nature Biotechnology</i> 2024,
+    <a href="https://doi.org/10.1038/s41587-024-02414-w">doi 10.1038/s41587-024-02414-w</a>) had over
+    110 teams, banned external data and ensembles, and <b>its consortium author list includes a team
+    named "High Schoolers" with high-school affiliations.</b> The winning model had about two million
+    parameters, and the resulting models were later shown to transfer to fly and human assays — so
+    adopted, not merely published. <b>That is a real, checkable path into a real paper in this exact
+    field.</b></p>
+  </div>
+
+  <div class="sect">So: whose life changes, and when?</div>
+  <p>Stated plainly, because this is the part most likely to be oversold. <b>This project does not
+  shorten anyone's diagnostic odyssey in the next five years.</b> The near-term beneficiary is not a
+  patient — it is a laboratory choosing which ten of two hundred candidate elements to test, and a
+  screen designer deciding how many cells to sequence.</p>
+  <p>Over five to ten years, the plausible contribution is to the <b>evidence base that lets
+  regulatory variants be classified at all</b>, which sits upstream of a diagnosis for the fraction of
+  undiagnosed patients whose cause is regulatory — a fraction that is <b>measured at about 2% of
+  diagnoses and estimated at up to 10–20% of unsolved cases, with the truth unknown.</b> That is a
+  real contribution to a real bottleneck. It is not a cure, and anyone who tells you otherwise about a
+  calibration layer is selling something.</p>
+
+  <div class="sect">Gaps I refused to fill with invention</div>
+  <ul class="ins">
+    <li><b>No published cost per enhancer measurement exists</b>, in dollars or person-hours. I asked
+    for it specifically. The "this saves money" argument therefore has no number behind it.</li>
+    <li>No published estimate of screen-efficiency gain from model-guided target selection.</li>
+    <li>No study isolating effect-size accuracy from cell-type assignment, linking and assay noise in
+    any downstream application.</li>
+    <li>No case of a drug target identified via regulatory effect-size prediction and subsequently
+    validated.</li>
+    <li>No quantitative comparison of model performance on immortalised lines versus matched primary
+    human tissue.</li>
+    <li>No industry statement naming enhancer effect-size prediction as the bottleneck — every such
+    statement found is academic.</li>
+    <li><b>Verification caveats to respect:</b> the trial numbers above come from FDA review documents,
+    not the New England Journal papers, which were unreachable. Whether the operative noncoding
+    guidance is a formally ratified specification or an expert-consensus paper is unconfirmed — check
+    before describing it as official. And two of my own research runs disagree about whether the
+    Virtual Cell Challenge 2026 results have been published; that needs one human check.</li>
+  </ul>
+</div>
+
+<!-- ===== REFS ===== -->
+<div class="panel" id="refs">
+  <h2>All references</h2>
+  <p>Everything cited anywhere in this document. Competition dates were read on the organisers' own
+  pages on 28 November 2026; the science came from papers and data files read 26–28 November 2026.
+  Where something was not confirmed, the text says so rather than guessing.</p>
+
+  <div class="facts">
+    <div class="fr"><div class="fl">Data you'd actually use</div>
+      <p><a href="https://zenodo.org/records/24198935">Zenodo — predictions and measurements (use v6)</a><br>
+      <a href="https://github.com/Al-Murphy/seq2func_crispri_eval">seq2func_crispri_eval — the evaluation code</a><br>
+      <a href="https://genomicsxai.github.io/blogs/2026-007/">The six-model comparison write-up</a> — a lab blog, not peer-reviewed<br>
+      <a href="https://depmap.org/portal">DepMap</a> — gene-essentiality data, already on your disk</p></div>
+    <div class="fr"><div class="fl">Papers that matter most</div>
+      <p><a href="https://doi.org/10.1186/s13059-023-02899-9">Karollus, Mauermeier &amp; Gagneur 2023, <i>Genome Biology</i></a> — <b>the one to read properly</b><br>
+      <a href="https://doi.org/10.1038/s41586-025-10014-0">AlphaGenome, <i>Nature</i>, Jan 2026</a><br>
+      <a href="https://doi.org/10.64898/2026.11.11.765857">AlphaGenome 2 preprint, Nov 2026</a> — blocked to automated readers; use a browser<br>
+      <a href="https://arxiv.org/abs/2609.32527">AmbiModBench</a> — how to score against a trivial baseline properly<br>
+      <a href="https://doi.org/10.1038/s41587-026-03307-w">Miller et al. 2026</a> — the rebuttal arguing deep models <i>do</i> beat baselines once metrics are fixed<br>
+      <a href="https://arxiv.org/abs/2611.10658">"The Delta Gap"</a> — cite the diagnosis, not the fix</p></div>
+    <div class="fr"><div class="fl">Models and tools</div>
+      <p><a href="https://github.com/calico/borzoi">Borzoi</a> — the model to use; runs on a free GPU<br>
+      <a href="https://github.com/calico/sae-borzoi">sae-borzoi</a> — the free toolkit for looking inside it<br>
+      <a href="https://www.codehelix.ai/blog/sae-neurips">Its author's write-up</a> — layers 1–4 only, which is P2's opening<br>
+      <a href="https://github.com/lucidrains/enformer-pytorch">Enformer in PyTorch</a> — up to 131,072 letters on 8 GB</p></div>
+    <div class="fr"><div class="fl">Competitions</div>
+      <p><a href="https://ctsciencefair.org/important-dates/">CSEF dates</a> · <a href="https://ctsciencefair.org">CSEF home</a><br>
+      <a href="https://www.societyforscience.org/isef/">ISEF</a> · <a href="https://www.societyforscience.org/regeneron-sts/frequently-asked-questions/">STS eligibility</a><br>
+      <a href="https://virtualcellchallenge.org">Virtual Cell Challenge</a> · <a href="https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up">2026 post-mortem</a> · <a href="https://arcinstitute.org/virtual-cell-initiative">The initiative</a><br>
+      <a href="https://icbinb-bio.github.io">ICBINB-BIO</a> · <a href="https://gembio.ai">GEM</a> · <a href="https://biotech.ucdavis.edu/teen-biotech-challenge">Teen Biotech Challenge</a> · <a href="https://health.uconn.edu/connecticut-area-health-education-center-network/ct-high-school-science-and-humanities-symposium/">CT HSSHS</a></p></div>
+    <div class="fr"><div class="fl">Past winners</div>
+      <p><a href="https://www.societyforscience.org/regeneron-sts/2024-student-finalists/achyuta-rajaram/">Achyuta Rajaram, STS 2024 first place</a> — the closest precedent to P2</p></div>
+    <div class="fr"><div class="fl">The thing that could pre-empt P5</div>
+      <p><a href="https://www.biorxiv.org/content/10.64898/2026.07.24.740459v1.full">The July 2026 decomposition preprint</a> · <a href="https://github.com/xinyizhanglab/perturbation-decomposition">its code</a> — check for a newer version before committing to P5</p></div>
+    <div class="fr"><div class="fl">— LITERATURE BREAKDOWN, V7 —</div>
+      <p>Everything below was retrieved by the five research runs behind the
+      <a href="#novelty" data-p="novelty">novelty review</a> and the
+      <a href="#impact" data-p="impact">impact chain</a>. Grouped so you can work through a theme at a
+      time. Items marked <b>unverified</b> need checking before you cite them.</p></div>
+
+    <div class="fr"><div class="fl">Read these first — the four that matter most</div>
+      <p><b>1.</b> <a href="https://doi.org/10.1186/s13059-023-02899-9">Karollus, Mauermeier &amp; Gagneur, <i>Genome Biology</i> 24:56 (2023)</a> — the original finding that these models undershoot. You reimplement its methods.<br>
+      <b>2.</b> <a href="https://doi.org/10.64898/2026.05.23.727431">gRely — Rafi, Eraslan &amp; Fletez-Brant (27 May 2026)</a> — the closest existing work, the method template, and the paper that declines to do what you'd do.<br>
+      <b>3.</b> <a href="https://arxiv.org/abs/2602.01230">Nagai, Murphy, Rizzo &amp; Koo, <i>Nature Genetics</i> (27 Jul 2026)</a> — free full text on arXiv; its outlook section is why the gap exists.<br>
+      <b>4.</b> <a href="https://doi.org/10.1038/s44387-025-00053-3">DEGU — Zhou, Rizzo, Christensen, Tang &amp; Koo, <i>npj AI</i> 2(3) (2026)</a> — uncertainty without adjusting predictions; the precedent to distinguish from.</p></div>
+
+    <div class="fr"><div class="fl">The models</div>
+      <p><a href="https://doi.org/10.1038/s41586-025-10014-0">AlphaGenome — Avsec et al., <i>Nature</i> 649:1206–1218 (28 Jan 2026)</a><br>
+      <a href="https://doi.org/10.64898/2026.11.11.765857">AlphaGenome 2 preprint (Nov 2026)</a> — blocked to automated readers; open in a browser<br>
+      <a href="https://github.com/calico/borzoi">Borzoi</a> · <a href="https://github.com/lucidrains/enformer-pytorch">Enformer in PyTorch</a> · <a href="https://github.com/calico/sae-borzoi">sae-borzoi</a></p></div>
+
+    <div class="fr"><div class="fl">Already-taken ground — the internals-as-features papers</div>
+      <p><a href="https://doi.org/10.64898/2026.09.18.752607">DeepSCENIC — Partel, De Winter, Konstantakos, Blaauw &amp; Aerts (2026)</a> — Enformer and Borzoi embeddings into a shallow head, validated against K562 CRISPRi. <b>Cite this unprompted.</b><br>
+      Puget, bioRxiv 2025.11.19.689320 — freezes an Enformer trunk as an encoder. <b>Unverified:</b> authors and date unresolved; do not cite until confirmed.<br>
+      BEND (ICLR 2024) — formalises frozen-model-plus-head evaluation, and <b>excludes Enformer-class models from scope</b><br>
+      <a href="https://arxiv.org/abs/2608.05329">arXiv:2608.05329</a> — layer-wise probing of genomic LMs; layer 20 beats layer 24</p></div>
+
+    <div class="fr"><div class="fl">Already-taken ground — linking, benchmarking, uncertainty</div>
+      <p><a href="https://doi.org/10.1038/s41586-026-10781-4">ENCODE-rE2G — Gschwind et al., <i>Nature</i> (15 Jul 2026)</a> — supervised on CRISPRi, but for linking<br>
+      <a href="https://doi.org/10.1093/nar/gkag554">MPRAbc — DeGroat &amp; Kreimer, <i>NAR</i> (May 2026)</a><br>
+      <a href="https://doi.org/10.64898/2026.11.24.769033">E2GScore — The-Tjoean, Alinejad-Rokny &amp; Voineagu (26 Nov 2026)</a> — finds no significant AlphaGenome 1 vs 2 difference after correction<br>
+      <a href="https://doi.org/10.64898/2026.08.20.745945">RegTrust-XAI — Onawole et al. (24 Aug 2026)</a> — fits no error model; <b>its embedding-distance construction is unverified</b></p></div>
+
+    <div class="fr"><div class="fl">The benchmark you'd work on</div>
+      <p><a href="https://zenodo.org/records/24198935">Zenodo v6 — predictions and measurements</a> · <a href="https://github.com/Al-Murphy/seq2func_crispri_eval">evaluation code</a> · <a href="https://genomicsxai.github.io/blogs/2026-007/">the write-up</a> (a lab blog, not peer-reviewed — cite it as such). Its README states that <b>CRISPRi fine-tuning lives in a separate project</b> — the race risk.</p></div>
+
+    <div class="fr"><div class="fl">The self-error-prediction precedent, from language models</div>
+      <p><a href="https://arxiv.org/abs/2507.12379">Sun, Stolfo &amp; Sachan — "Probing for Arithmetic Errors"</a> — predict-then-correct, end to end<br>
+      <a href="https://arxiv.org/abs/2610.27455">Li, Ma &amp; Wang</a> — the same with/without-internals ablation; <b>gains shrink to +0.002–0.06 against a strong baseline.</b> Read as a power warning<br>
+      <a href="https://arxiv.org/abs/2510.09033">arXiv:2510.09033</a> — internal states reflect knowledge recall, not truthfulness. Pre-empt it in your controls<br>
+      <a href="https://arxiv.org/abs/2410.13956">"One PCA still rules them all"</a> — simple baselines beat foundation-model embeddings. <b>Raise this one yourself, first</b></p></div>
+
+    <div class="fr"><div class="fl">Enabling the GTEx transfer test</div>
+      <p><a href="https://doi.org/10.1101/2025.05.05.651929">bioRxiv 10.1101/2025.05.05.651929</a> — maps a 25% CRISPRi reduction to an equivalent eQTL effect size, mean β = 0.27. The unit conversion, already published.</p></div>
+
+    <div class="fr"><div class="fl">Why effect size matters — the dose-response evidence</div>
+      <p>ZRS/<i>Shh</i> titrated affinity series, <i>Nature</i> 2024 — 0.24–0.26 gives polydactyly, 0.52 gives tibial hemimelia in ~95% of homozygotes; the loss-of-function version has no phenotype<br>
+      Chatterjee et al., <i>Genome Research</i> (2021) — <i>RET</i> enhancers at 19%, 28%, 29%; dysregulation only below 50% of wild-type<br>
+      <a href="https://doi.org/10.1182/blood.2020007645">Steinberg, <i>Blood</i> 136:2392–2400 (2020)</a> — HbF below 20% carries twice the hospitalisation risk; the non-linear per-cell protection curve<br>
+      Osterwalder et al. (2018) — ten of ten single enhancer deletions phenotypically silent; pairs not</p></div>
+
+    <div class="fr"><div class="fl">The screening bottleneck, quantified</div>
+      <p><a href="https://doi.org/10.1038/s41588-019-0538-0">Fulco et al., <i>Nature Genetics</i> 51:1664–1669 (2019)</a> — 141 of 3,863 pairs significant; 108–277 candidates per gene within 450 kb; 2.5 real distal enhancers per tissue-specific gene; effects 3–93%, median 22%; 84% within 100 kb<br>
+      Gasperini et al., <i>Cell</i> (2019) — the larger pooled screen<br>
+      Drusinsky &amp; Pollard, NeurIPS 2026 ICBINB workshop — <b>only the top ~0.1% of predictions are enriched for causal variants with directionally correct replicable effects</b></p></div>
+
+    <div class="fr"><div class="fl">Clinical interpretation and the diagnostic gap</div>
+      <p>Ellingford et al., <i>Genome Medicine</i> 14:73 (2022) — the operative noncoding guidance. <b>Unverified:</b> whether it is a formally ratified specification; check before calling it official<br>
+      Brnich et al. (2020) — the functional-evidence framework; <b>no dose-response calibration anywhere in it</b><br>
+      Clark et al. (2018) — pooled yields across 37 studies and 20,068 children<br>
+      Genomics England 100,000 Genomes pilot — 9 of 533 diagnoses from novel noncoding variants<br>
+      EURORDIS Rare Barometer — mean 4.7 years, <b>median 0.8 years</b>, 73% misdiagnosed at least once<br>
+      Maurano et al. (2012) — the primary source for "most GWAS variants are noncoding"; cite it directly rather than a review<br>
+      Minikel et al. (2024) — genetic support 2.6×, but <b>effect size did not predict target success</b> (P = 0.90, 0.57)</p></div>
+
+    <div class="fr"><div class="fl">Casgevy and the distal-enhancer disease catalogue</div>
+      <p><a href="https://doi.org/10.1126/science.1242088">Bauer et al., <i>Science</i> 342:253–257 (2013)</a> — the BCL11A erythroid enhancer<br>
+      <a href="https://doi.org/10.1038/nature15521">Canver et al., <i>Nature</i> 527:192–197 (2015)</a> — saturating mutagenesis; +58 deletion phenocopies the whole enhancer<br>
+      <a href="https://doi.org/10.1056/NEJMoa2309676">Frangoul et al., <i>NEJM</i> 390:1649–1662 (2024)</a> · <a href="https://doi.org/10.1056/NEJMoa2309673">Locatelli et al., <i>NEJM</i> 390:1663–1676 (2024)</a> — <b>unverified:</b> NEJM was unreachable, so all trial numbers quoted here come from FDA review documents instead<br>
+      FDA BLA 125787 — approvals 8 Dec 2023 (sickle cell) and Jan 2024 (thalassaemia); EU conditional authorisation 9 Feb 2024<br>
+      <a href="https://doi.org/10.1007/s00439-024-02639-4">Cheng, Bohaczuk &amp; Stergachis, <i>Human Genetics</i> 143:559–605 (2024)</a> — the best single catalogue, with distances<br>
+      Weedon et al., <i>Nature Genetics</i> (2013) — <i>PTF1A</i> · Bhatia et al., <i>AJHG</i> (2013) — <i>PAX6</i>/SIMO · Rahimov et al., <i>Nature Genetics</i> (2008) — <i>IRF6</i><br>
+      <b>Do not use:</b> <i>TBX4</i> (no established distal-enhancer cause) and 8q24/<i>MYC</i> (unverified, and a modest-odds risk locus rather than a Mendelian cause)</p></div>
+
+    <div class="fr"><div class="fl">The limits — what no sequence model fixes</div>
+      <p>Huang et al., <i>Nature Genetics</i> 55:2056–2059 (2023) — cross-individual correlations centred near zero across four models and 421 people<br>
+      Sasse et al., <i>Nature Genetics</i> 55:2060–2064 (2023) — models get variant-effect <b>direction</b> wrong across 839 people<br>
+      <a href="https://doi.org/10.1038/s41592-025-02772-6">Ahlmann-Eltze, Huber &amp; Anders, <i>Nature Methods</i> 22(8):1657–1661 (2025)</a> — deep models do not beat linear baselines<br>
+      <a href="https://doi.org/10.1101/2025.10.20.683304">The rebuttal (Shift Bioscience, bioRxiv 20 Oct 2025)</a> — the readable version; "the main limitation is not model capability but the use of uncalibrated benchmarks". <b>Unverified:</b> the <i>Nature Biotechnology</i> DOI and date<br>
+      PMC12130321 — nonlinear models scored 37.2% <b>below</b> standard polygenic baselines across 28 UK Biobank traits</p></div>
+
+    <div class="fr"><div class="fl">The student precedent</div>
+      <p><a href="https://doi.org/10.1038/s41587-024-02414-w">Random Promoter DREAM Challenge — Rafi, Nogina, Penzar et al., <i>Nature Biotechnology</i> (2024)</a> — 110+ teams, external data and ensembles banned, and <b>a team named "High Schoolers" in the consortium author list.</b> The winning model had ~2 million parameters, and the resulting models transferred to fly and human assays.</p></div>
+  </div>
+</div>
+
+<footer>
+  <p><b>Tarun-Comp-4 · V6 · 29 November 2026.</b> Six projects and five competitions over the same
+  material. V1–V5 are kept separately and not replaced: V2 holds the technical detail and the full
+  nineteen-item correction list, V3 was the first plain-language pass, V4 added what the work
+  consists of, V5 reorganised everything into tabs. <b>V6 adds P1.5 — the project that builds a tool
+  rather than auditing a comparison — and an honest assessment of how novel each project really
+  is.</b> Nothing from V5 was removed.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var ids = ['start','science','past','honest','novelty','impact','refs','p1','p15','p2','p3','p4','p5',
+             'c-isef','c-vcc','c-sts','c-shops','c-out'];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabgrp a[data-p]'));
+  function show(id, scroll){
+    if (ids.indexOf(id) === -1) { id = 'start'; }
+    ids.forEach(function(x){
+      var el = document.getElementById(x);
+      if (el) { el.className = (x === id) ? 'panel on' : 'panel'; }
+    });
+    tabs.forEach(function(a){
+      if (a.getAttribute('data-p') === id) { a.setAttribute('aria-current','true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+    if (scroll) { window.scrollTo(0,0); }
+  }
+  function current(){
+    var hash = (location.hash || '').replace(/^#/,'');
+    return ids.indexOf(hash) === -1 ? 'start' : hash;
+  }
+  show(current(), false);
+  window.addEventListener('hashchange', function(){ show(current(), true); });
+  // in-page links that point at a panel should behave like tabs
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').replace(/^#/,'');
+    if (ids.indexOf(id) === -1) return;
+    if (id === current()) { e.preventDefault(); show(id, true); }
+  }, false);
+})();
+</script>
+</body>
+</html>

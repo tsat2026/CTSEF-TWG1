@@ -1,0 +1,25 @@
+# run: python -I scripts/h2c.py   cwd=CTSEFProject   2026-12-09T02:47:45Z   python 3.13.18 pandas 3.0.5 numpy 2.5.3 scipy 1.18.1 sklearn 1.9.1
+DIAGNOSIS: does the monotone constraint survive a label shuffle?
+
+====================================================================================
+Borzoi
+  isotonic (monotone-constrained)
+    fitted span of log-correction: REAL 0.773  |  SHUFFLED median 0.550
+    real dMACE vs global -0.0497   shuffle dMACE median -0.0525 95%[-0.1338,+0.0000] -> CONTROL FAILS
+  linear (unconstrained)
+    fitted span of log-correction: REAL 1.221  |  SHUFFLED median 0.187
+    real dMACE vs global -0.1846   shuffle dMACE median +0.0088 95%[-0.0921,+0.1262] -> control OK
+  SHAPE COMPARISON  slope of log(pred/meas) on log10(distance):
+    Gasperini -0.638 (p=4e-07, n=379)   Fulco -1.424 (p=2e-05, n=46)
+    difference -0.785 +/- 0.318  z=-2.47  p=0.0135
+====================================================================================
+AlphaGenome2
+  isotonic (monotone-constrained)
+    fitted span of log-correction: REAL 0.708  |  SHUFFLED median 0.593
+    real dMACE vs global -0.0158   shuffle dMACE median -0.0421 95%[-0.1052,+0.0003] -> control OK
+  linear (unconstrained)
+    fitted span of log-correction: REAL 1.337  |  SHUFFLED median 0.169
+    real dMACE vs global -0.1575   shuffle dMACE median -0.0019 95%[-0.0785,+0.1097] -> control OK
+  SHAPE COMPARISON  slope of log(pred/meas) on log10(distance):
+    Gasperini -0.699 (p=1e-08, n=386)   Fulco -1.237 (p=3e-06, n=49)
+    difference -0.538 +/- 0.264  z=-2.04  p=0.0413

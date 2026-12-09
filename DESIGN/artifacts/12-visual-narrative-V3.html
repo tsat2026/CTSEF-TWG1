@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trustworthy Genomic AI — CSEF 2027 — V3</title>
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --ink:#e6edf3; --dim:#9aa7b4;
+  --line:#2a3340; --accent:#4cc9f0; --accent2:#f72585; --ok:#34d399; --warn:#fbbf24;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+}
+html[data-theme="paper"]{
+  --bg:#f6f4ef; --panel:#fffefb; --panel2:#efece4; --ink:#1a1a18; --dim:#5d5c55;
+  --line:#ddd8cc; --accent:#0f6b8c; --accent2:#a3123f; --ok:#0f7a4f; --warn:#8a5a00;
+}
+html[data-theme="lab"]{
+  --bg:#000; --panel:#0a0a0a; --panel2:#141414; --ink:#fff; --dim:#b9b9b9;
+  --line:#333; --accent:#00e5ff; --accent2:#ff2d78; --ok:#00ff95; --warn:#ffd400;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;
+     -webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 140px}
+
+/* ---------- control bar ---------- */
+.bar{position:sticky;top:0;z-index:50;background:color-mix(in oklab,var(--bg) 88%,transparent);
+     backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:860px;margin:0 auto;padding:10px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-right:auto}
+.brand b{color:var(--accent)}
+button,select{font-family:var(--sans);font-size:12.5px;color:var(--ink);background:var(--panel2);
+  border:1px solid var(--line);border-radius:7px;padding:6px 11px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+button.on{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.vstat{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:100%;padding-top:2px}
+.vstat .bad{color:var(--warn)}
+
+/* ---------- hero ---------- */
+header{padding:64px 0 30px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.badge{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);
+  border-radius:999px;padding:4px 11px;margin-bottom:22px}
+h1{font-family:var(--serif);font-size:clamp(27px,4.6vw,43px);line-height:1.17;margin:0 0 18px;font-weight:600;
+   letter-spacing:-.01em}
+.sub{color:var(--dim);font-size:15.5px;max-width:62ch}
+.meta{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:26px;
+  display:flex;gap:18px;flex-wrap:wrap}
+
+/* ---------- beats ---------- */
+.lv{padding:46px 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+.lv:last-of-type{border-bottom:none}
+.n{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;color:var(--accent);
+   text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.n .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.lv h2{font-family:var(--serif);font-size:clamp(21px,3vw,28px);margin:0 0 15px;font-weight:600;line-height:1.25}
+.lv p{margin:0 0 15px;font-size:15.8px}
+.lv p.lead{font-size:17px;color:var(--ink)}
+.lv.playing{background:linear-gradient(90deg,color-mix(in oklab,var(--accent) 7%,transparent),transparent 65%)}
+.lv.playing .n .dot{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.7)}}
+
+/* ---------- components ---------- */
+.punch{border-left:3px solid var(--accent2);background:var(--panel);padding:15px 19px;
+  margin:22px 0;border-radius:0 9px 9px 0}
+.punch .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--accent2);display:block;margin-bottom:6px}
+.punch p{margin:0;font-family:var(--serif);font-size:17.5px;font-style:italic}
+.fore{border:1px dashed var(--line);border-radius:9px;padding:14px 18px;margin:20px 0;background:var(--panel)}
+.fore .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--warn);display:block;margin-bottom:6px}
+.fore p{margin:0;font-size:14.6px;color:var(--dim)}
+figure{margin:26px 0;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:20px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:12.6px;color:var(--dim);margin-top:13px;font-family:var(--mono);line-height:1.5}
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+   border-bottom:1px solid var(--accent)}
+code{font-family:var(--mono);font-size:.9em;background:var(--panel2);padding:1.5px 5px;border-radius:4px}
+.tag{font-family:var(--mono);font-size:9.5px;padding:2px 6px;border-radius:4px;border:1px solid var(--line);
+  color:var(--dim);white-space:nowrap}
+.tag.read{color:var(--ok);border-color:var(--ok)}
+.tag.inf{color:var(--warn);border-color:var(--warn)}
+.tag.nr{color:var(--accent2);border-color:var(--accent2)}
+.tag.v2{color:var(--accent2);border-color:var(--accent2);font-weight:700}
+.src{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:8px}
+.src b{color:var(--accent)}
+ul.clean{list-style:none;padding:0;margin:18px 0}
+ul.clean li{padding:9px 0 9px 24px;border-bottom:1px solid var(--line);font-size:14.8px;position:relative}
+ul.clean li:before{content:"";position:absolute;left:4px;top:17px;width:7px;height:7px;
+  border-radius:50%;border:1.5px solid var(--accent)}
+footer{padding:40px 0;font-family:var(--mono);font-size:11px;color:var(--dim);
+  border-top:1px solid var(--line);margin-top:30px;line-height:1.9}
+.hyp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 19px;margin:14px 0}
+.hyp h3{margin:0 0 7px;font-size:15px;font-family:var(--mono);color:var(--accent)}
+.hyp p{margin:0 0 7px;font-size:14.6px}
+.hyp .fail{font-size:13.4px;color:var(--warn);margin:0}
+.kill{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.6px}
+.kill .num{font-family:var(--mono);color:var(--accent2);flex-shrink:0}
+.plain{background:var(--panel2);border-radius:9px;padding:15px 19px;margin:20px 0}
+.plain .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ok);display:block;margin-bottom:7px}
+.plain p{margin:0 0 10px;font-size:15.4px}
+.plain p:last-child{margin:0}
+@media(max-width:620px){.lv{padding:34px 0}table{font-size:12.8px}th,td{padding:7px 6px}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <span class="brand">CSEF 2027 · <b>V3</b></span>
+  <button id="playAll">▶ Play all</button>
+  <select id="voice"></select>
+  <select id="speed">
+    <option value="0.9">0.9×</option><option value="1" selected>1.0×</option>
+    <option value="1.15">1.15×</option><option value="1.3">1.3×</option>
+  </select>
+  <select id="theme">
+    <option value="slate">Slate</option><option value="paper">Paper</option><option value="lab">Lab</option>
+  </select>
+  <div class="vstat" id="vstat">Narration: checking…</div>
+</div></div>
+
+<div class="wrap">
+<header>
+  <span class="badge">Visual narrative · Version 3</span>
+  <h1>Everyone reported the thermometer was wrong.<br>Nobody recalibrated it.</h1>
+  <p class="sub">AI models read raw DNA and predict how much a distant regulatory switch drives a gene.
+  They get the order roughly right and the size systematically wrong, and the error grows with distance.
+  That has been measured for three years. This project corrects it, then tests the correction on a
+  laboratory it has never seen.</p>
+  <div class="meta">
+    <span>Tarun Sathya · Newington High School · Grade 11</span>
+    <span>Connecticut Science &amp; Engineering Fair 2027</span>
+  </div>
+</header>
+
+<section class="lv" id="L1" data-narr="Here is the whole project in one idea. Deep learning models can now read raw DNA and predict how much a distant regulatory switch contributes to a gene turning on. They get the order roughly right. They get the size systematically wrong, and the error grows the further away the switch sits. That error has been measured for three years and never corrected. This project fits the correction on one laboratory's data, then applies it unchanged to a different laboratory's data, to find out whether the fix is a real property of the model or just an artifact of one experiment.">
+  <div class="n"><span class="dot"></span>Beat 01 · The crux</div>
+  <h2>A measurement error that everyone documents and nobody fixes</h2>
+  <p class="lead">Sequence-to-function models predict gene regulation from DNA alone. Their rankings of
+  which enhancer matters are approximately correct. Their <em>magnitudes</em> are not: predicted effects
+  shrink, and the shortfall widens with distance from the gene.</p>
+  <p>Three published generations agree on this. None of them publishes a correction. This project does,
+  and then does the harder thing: tests whether the correction <strong>transfers</strong> to a different
+  laboratory using a different assay.</p>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>Everyone has been reporting the thermometer is wrong. This recalibrates it, then checks the
+  recalibration on a thermometer it has never seen.</p></div>
+</section>
+
+<section class="lv" id="L20" data-narr="Before the detail, here is the spine of the whole argument, because every beat that follows hangs off one of these links. Link one: deep learning models now predict regulatory effect from DNA sequence alone. Link two: their sizes are systematically too small, and the shortfall widens with distance. That is published, not claimed here. Link three: the metric the field usually reports, Spearman correlation, is structurally incapable of seeing that failure. Link four: there is a mechanical reason it happens, and the reason predicts the shape of the error. Then the work itself, which is three questions asked in order. H1 asks whether there is a rule. H2 asks whether the rule travels to another laboratory. H3 asks whether fixing the sizes broke the ordering. And two layers sit on top: does the corrected number actually change which variant a clinician would look at, and can a stranger reproduce every number. That is the entire project in one line of reasoning.">
+  <div class="n"><span class="dot"></span>Beat 01b · The spine <span class="tag v2">new in V3</span></div>
+  <h2>The whole argument as one chain</h2>
+  <p class="lead">Every beat that follows hangs off one link in this chain. Four facts establish the
+  problem; three hypotheses do the work; two layers decide whether it matters.</p>
+  <figure>
+  <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Chain from established facts through three hypotheses to the decision and provenance layers">
+    <text x="14" y="16" font-family="var(--mono)" font-size="10" fill="var(--dim)">ESTABLISHED — published prior art</text>
+    <g font-family="var(--mono)" font-size="9">
+      <rect x="14" y="26" width="172" height="52" rx="7" fill="var(--panel2)" stroke="var(--line)"/>
+      <text x="100" y="46" text-anchor="middle" fill="var(--ink)" font-size="10">models predict</text>
+      <text x="100" y="62" text-anchor="middle" fill="var(--dim)">from DNA alone</text>
+      <rect x="200" y="26" width="172" height="52" rx="7" fill="var(--panel2)" stroke="var(--accent2)"/>
+      <text x="286" y="46" text-anchor="middle" fill="var(--accent2)" font-size="10">sizes too small</text>
+      <text x="286" y="62" text-anchor="middle" fill="var(--dim)">worse with distance</text>
+      <rect x="386" y="26" width="172" height="52" rx="7" fill="var(--panel2)" stroke="var(--warn)"/>
+      <text x="472" y="46" text-anchor="middle" fill="var(--warn)" font-size="10">Spearman hides it</text>
+      <text x="472" y="62" text-anchor="middle" fill="var(--dim)">order ≠ size</text>
+      <rect x="572" y="26" width="174" height="52" rx="7" fill="var(--panel2)" stroke="var(--line)"/>
+      <text x="659" y="46" text-anchor="middle" fill="var(--ink)" font-size="10">attenuation</text>
+      <text x="659" y="62" text-anchor="middle" fill="var(--dim)">hedging → shrinkage</text>
+    </g>
+    <g stroke="var(--dim)" stroke-width="1.2" opacity=".6">
+      <line x1="186" y1="52" x2="198" y2="52"/><line x1="372" y1="52" x2="384" y2="52"/>
+      <line x1="558" y1="52" x2="570" y2="52"/>
+    </g>
+    <line x1="380" y1="92" x2="380" y2="110" stroke="var(--accent)" stroke-width="2"/>
+    <rect x="14" y="116" width="732" height="110" rx="10" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+    <text x="30" y="136" font-family="var(--mono)" font-size="10" fill="var(--accent)">THE WORK — three questions, in order</text>
+    <g font-family="var(--mono)" font-size="9">
+      <rect x="30" y="148" width="216" height="62" rx="7" fill="var(--panel2)" stroke="var(--accent)"/>
+      <text x="138" y="168" text-anchor="middle" fill="var(--accent)" font-size="10.5">H1 · is there a rule?</text>
+      <text x="138" y="184" text-anchor="middle" fill="var(--dim)">distance → multiplier</text>
+      <text x="138" y="199" text-anchor="middle" fill="var(--dim)">fitted on Lab A only</text>
+      <rect x="262" y="148" width="216" height="62" rx="7" fill="var(--panel2)" stroke="var(--accent2)" stroke-width="1.8"/>
+      <text x="370" y="168" text-anchor="middle" fill="var(--accent2)" font-size="10.5">H2 · does it travel?</text>
+      <text x="370" y="184" text-anchor="middle" fill="var(--dim)">frozen → Lab B</text>
+      <text x="370" y="199" text-anchor="middle" fill="var(--warn)">lives or dies here</text>
+      <rect x="494" y="148" width="222" height="62" rx="7" fill="var(--panel2)" stroke="var(--ok)"/>
+      <text x="605" y="168" text-anchor="middle" fill="var(--ok)" font-size="10.5">H3 · did we break it?</text>
+      <text x="605" y="184" text-anchor="middle" fill="var(--dim)">ranking still intact</text>
+      <text x="605" y="199" text-anchor="middle" fill="var(--dim)">safety check</text>
+    </g>
+    <g stroke="var(--dim)" stroke-width="1.2" opacity=".6">
+      <line x1="246" y1="179" x2="260" y2="179"/><line x1="478" y1="179" x2="492" y2="179"/>
+    </g>
+    <line x1="380" y1="226" x2="380" y2="246" stroke="var(--ok)" stroke-width="2"/>
+    <text x="14" y="262" font-family="var(--mono)" font-size="10" fill="var(--dim)">SO WHAT — the two layers that make it matter</text>
+    <g font-family="var(--mono)" font-size="9">
+      <rect x="14" y="272" width="360" height="46" rx="7" fill="var(--panel2)" stroke="var(--ok)"/>
+      <text x="194" y="291" text-anchor="middle" fill="var(--ok)" font-size="10">DECISION LAYER</text>
+      <text x="194" y="307" text-anchor="middle" fill="var(--dim)">does a different variant reach the top of the list?</text>
+      <rect x="386" y="272" width="360" height="46" rx="7" fill="var(--panel2)" stroke="var(--ok)"/>
+      <text x="566" y="291" text-anchor="middle" fill="var(--ok)" font-size="10">PROVENANCE</text>
+      <text x="566" y="307" text-anchor="middle" fill="var(--dim)">can a stranger reproduce every number?</text>
+    </g>
+  </svg>
+  <figcaption>Top row is published prior art — this project claims none of it. The boxed row is the
+  contribution. The bottom row is what turns a statistical result into a clinical one.</figcaption>
+  </figure>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>Four things are already known. Three things are being asked. Two things decide whether the
+  answer matters.</p></div>
+</section>
+
+<section class="lv" id="L2" data-narr="Why does this matter to a patient? Most disease-associated genetic variation does not sit inside genes. It sits in regulatory switches called enhancers, outside the genes they control. So deciding which variant in a person's genome actually matters is not a yes or no question. You need to know how much that switch contributes. Ranking alone cannot tell you whether a variant crosses a threshold worth a clinician's attention.">
+  <div class="n"><span class="dot"></span>Beat 02 · Why it matters</div>
+  <h2>The clinical question is quantitative, not categorical</h2>
+  <p>Most disease-associated variation is noncoding. It sits in enhancers, not in genes. That turns a
+  clinical decision into a measurement problem: not <em>whether</em> an enhancer touches a gene, but
+  <strong>how much</strong> it contributes.</p>
+  <p>A ranked list cannot answer that. Rank tells you order; it does not tell you whether anything on
+  the list crosses a threshold worth acting on.</p>
+  <div class="src">Source: <b>general research</b> — registered research plan, Block 1, citing Karollus et al.
+  <span class="tag read">read</span></div>
+</section>
+
+<section class="lv" id="L3" data-narr="Enhancers act at a distance, and that distance is enormous. A switch can sit hundreds of thousands of base pairs away from the gene it controls, with other genes in between that it ignores. The DNA folds so the two come into contact. This is why distance is the variable that matters: a model reading a window of sequence has to infer an effect across a gap far larger than anything it can see locally.">
+  <div class="n"><span class="dot"></span>Beat 03 · The geometry</div>
+  <h2>Switches act from hundreds of kilobases away</h2>
+  <figure>
+  <svg viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="A gene with a nearby promoter and a distal enhancer far along the DNA, connected by a looping contact">
+    <line x1="30" y1="120" x2="730" y2="120" stroke="var(--line)" stroke-width="3"/>
+    <g font-family="var(--mono)" font-size="11" fill="var(--dim)">
+      <text x="30" y="150">0 kb</text><text x="350" y="150">250 kb</text><text x="660" y="150">500 kb</text>
+    </g>
+    <rect x="64" y="104" width="54" height="32" rx="4" fill="var(--accent)" opacity=".9"/>
+    <text x="91" y="124" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--bg)" font-weight="700">GENE</text>
+    <rect x="124" y="110" width="16" height="20" rx="3" fill="var(--ok)"/>
+    <text x="132" y="98" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ok)">prom</text>
+    <rect x="300" y="110" width="26" height="20" rx="3" fill="var(--dim)" opacity=".45"/>
+    <text x="313" y="98" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--dim)">other gene</text>
+    <rect x="596" y="106" width="34" height="28" rx="4" fill="var(--accent2)"/>
+    <text x="613" y="98" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--accent2)">enhancer</text>
+    <path d="M613 104 Q 360 10 132 106" fill="none" stroke="var(--accent2)" stroke-width="2.2"
+          stroke-dasharray="7 5" opacity=".85"/>
+    <text x="372" y="28" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--accent2)">
+      contact across ~480 kb</text>
+  </svg>
+  <figcaption>The enhancer skips an intervening gene entirely. Distance, not adjacency, is the governing
+  variable — and the variable along which model error grows.</figcaption>
+  </figure>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>The switch that matters is rarely the one next door.</p></div>
+</section>
+
+<section class="lv" id="L21" data-narr="Everything in this project turns on one variable, so it is worth being exact about what it is. Think of the chromosome as one very long street. Every position has a house number, which is its base pair coordinate. The gene's front door, the transcription start site, might be at house one million. The enhancer is a building at house one million one hundred and fifty thousand. The distance is simply the subtraction: one hundred and fifty thousand base pairs, or a hundred and fifty kilobases. That is the whole calculation. But here is the thing that confuses people. The street is not laid out straight. It is a garden hose stuffed into a box. Those two houses can be pressed right up against each other inside the box, even though walking the street between them takes a hundred and fifty thousand steps. That touching is how the enhancer works at all. So distance means how far you would walk along the street, not how far apart they actually are. We use the walking number because you can read it straight off the sequence for free, whereas finding out how close they really are needs a separate experiment. Two choices hide inside that definition and both matter. First, an enhancer is not one house, it is a block of them, so you take the midpoint. Second, many genes have more than one front door, and picking a different one can change a hundred and fifty kilobases into a hundred and twenty. That is a twenty percent swing in the only variable the project depends on, so the rule has to be fixed and written down. And the deepest limit: two pairs can sit at exactly the same distance and behave completely differently, because one has a wall between it and the gene and the other does not. Distance is a cheap stand-in for how often the two touch. Part of what this project measures is how good a stand-in it is.">
+  <div class="n"><span class="dot"></span>Beat 03a · What “distance” actually means <span class="tag v2">new in V3</span></div>
+  <h2>One subtraction, and three things hiding inside it</h2>
+  <p class="lead">Everything here turns on one variable, so it is worth being exact. Think of the
+  chromosome as <strong>one very long street</strong>. Every position has a house number — that is its
+  base-pair coordinate.</p>
+  <figure>
+  <svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Left: distance as a subtraction of house numbers. Right: two pairs at the same distance, one separated by a TAD wall">
+    <text x="14" y="16" font-family="var(--mono)" font-size="10" fill="var(--accent)">DISTANCE IS A SUBTRACTION</text>
+    <line x1="24" y1="78" x2="440" y2="78" stroke="var(--line)" stroke-width="3"/>
+    <rect x="40" y="62" width="46" height="32" rx="4" fill="var(--accent)" opacity=".9"/>
+    <text x="63" y="82" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--bg)" font-weight="700">GENE</text>
+    <line x1="92" y1="58" x2="92" y2="98" stroke="var(--ok)" stroke-width="2.5"/>
+    <text x="92" y="42" text-anchor="middle" font-family="var(--mono)" font-size="8.5" fill="var(--ok)">front door</text>
+    <text x="92" y="112" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--dim)">1,000,000</text>
+    <rect x="300" y="64" width="40" height="28" rx="4" fill="var(--accent2)"/>
+    <text x="320" y="50" text-anchor="middle" font-family="var(--mono)" font-size="8.5" fill="var(--accent2)">enhancer block</text>
+    <line x1="320" y1="58" x2="320" y2="98" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="320" y="112" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--dim)">1,150,000</text>
+    <text x="320" y="126" text-anchor="middle" font-family="var(--mono)" font-size="8" fill="var(--dim)">(midpoint of the block)</text>
+    <path d="M92 150 L 320 150" stroke="var(--warn)" stroke-width="1.6"/>
+    <path d="M92 145 L 92 155 M320 145 L 320 155" stroke="var(--warn)" stroke-width="1.6"/>
+    <text x="206" y="142" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--warn)">150,000 bp = 150 kb</text>
+    <path d="M320 60 Q 206 8 92 56" fill="none" stroke="var(--accent2)" stroke-width="1.6" stroke-dasharray="5 4" opacity=".7"/>
+    <text x="206" y="178" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--dim)">the dashed arc is how they actually touch —</text>
+    <text x="206" y="192" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--dim)">the street is a hose coiled in a box</text>
+
+    <line x1="470" y1="14" x2="470" y2="276" stroke="var(--line)"/>
+    <text x="492" y="16" font-family="var(--mono)" font-size="10" fill="var(--accent2)">SAME DISTANCE, DIFFERENT BIOLOGY</text>
+    <g font-family="var(--mono)" font-size="9">
+      <text x="492" y="40" fill="var(--dim)">pair A</text>
+      <line x1="500" y1="62" x2="740" y2="62" stroke="var(--line)" stroke-width="2.5"/>
+      <rect x="504" y="52" width="22" height="20" rx="3" fill="var(--accent)"/>
+      <rect x="712" y="52" width="24" height="20" rx="3" fill="var(--accent2)"/>
+      <path d="M724 50 Q 616 18 515 50" fill="none" stroke="var(--ok)" stroke-width="1.8"/>
+      <text x="620" y="88" text-anchor="middle" fill="var(--ok)">100 kb · same room · touch often · effect LARGE</text>
+      <text x="492" y="126" fill="var(--dim)">pair B</text>
+      <line x1="500" y1="148" x2="740" y2="148" stroke="var(--line)" stroke-width="2.5"/>
+      <rect x="504" y="138" width="22" height="20" rx="3" fill="var(--accent)"/>
+      <rect x="712" y="138" width="24" height="20" rx="3" fill="var(--accent2)"/>
+      <line x1="618" y1="120" x2="618" y2="166" stroke="var(--warn)" stroke-width="3.5"/>
+      <text x="618" y="114" text-anchor="middle" fill="var(--warn)" font-size="8.5">wall (TAD boundary)</text>
+      <path d="M724 136 Q 672 112 640 130" fill="none" stroke="var(--accent2)" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <text x="620" y="182" text-anchor="middle" fill="var(--accent2)">100 kb · wall between · rarely touch · effect SMALL</text>
+      <text x="620" y="214" text-anchor="middle" fill="var(--ink)" font-size="9.5">distance says these two are identical</text>
+      <text x="620" y="230" text-anchor="middle" fill="var(--warn)" font-size="9.5">the biology says they are not</text>
+      <text x="620" y="258" text-anchor="middle" fill="var(--dim)" font-size="8.5">this is the honest limit of using distance</text>
+    </g>
+  </svg>
+  <figcaption>Left: the measurement. Right: why it is a proxy rather than the thing itself.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Pair</th><th>Enhancer block (house numbers)</th><th>Midpoint</th><th>Gene front door</th><th>Distance</th></tr></thead>
+    <tbody>
+      <tr><td><strong>E1</strong></td><td>1,004,000 – 1,006,000</td><td>1,005,000</td><td>1,000,000</td><td><strong>5 kb</strong></td></tr>
+      <tr><td><strong>E2</strong></td><td>1,149,000 – 1,151,000</td><td>1,150,000</td><td>1,000,000</td><td><strong>150 kb</strong></td></tr>
+      <tr><td><strong>E3</strong></td><td>1,598,000 – 1,602,000</td><td>1,600,000</td><td>1,000,000</td><td><strong>600 kb</strong></td></tr>
+    </tbody>
+  </table>
+  <ul class="clean">
+    <li><strong>Why the midpoint?</strong> An enhancer is a block of houses, not one house. E2 covers
+      2,000 of them. You need a single number, so take the centre</li>
+    <li><strong>Why the TSS and not “the gene”?</strong> Gene bodies run for hundreds of kilobases.
+      The transcription start site is one defined coordinate, and it is what the enhancer acts on</li>
+    <li><strong>Why log distance?</strong> 5 kb → 150 kb is a 30× jump; 150 kb → 600 kb is only 4×.
+      Log counts in multiplications, so 1 kb → 10 kb → 100 kb → 1 Mb are even steps. Same idea as
+      earthquake magnitudes</li>
+  </ul>
+  <div class="fore"><span class="lbl">The choice that must be fixed and written down</span>
+  <p>Many genes have <strong>more than one front door</strong> — alternative start sites. If this
+  gene's two are at 1,000,000 and 1,030,000, then E2 measures as <strong>150 kb</strong> from the
+  first and <strong>120 kb</strong> from the second. Same enhancer, same gene, a 20% swing in the one
+  variable H1 depends on. Inconsistency here pours noise straight into the relationship being tested.
+  <span class="tag inf">inferred</span></p></div>
+  <div class="fore"><span class="lbl">The question a judge may ask</span>
+  <p><em>Why distance and not contact?</em> Reference 1 — Fulco's Activity-by-Contact model — measures
+  the touching directly with Hi-C. The answer: distance needs nothing but two coordinates, so the
+  correction works at any locus in any cell type. Requiring contact maps would drag back exactly the
+  data dependency these models exist to escape. <span class="tag read">read</span></p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>Distance is the cheapest stand-in for contact. Part of what this project measures is how good a
+  stand-in it is.</p></div>
+</section>
+
+<section class="lv" id="L18" data-narr="Before going further, what actually is a sequence to function model? Start with the input. It is raw DNA, just the letters A, C, G and T, one-hot encoded. Enformer reads about two hundred kilobases at once. Borzoi reads about five hundred. AlphaGenome reads a megabase. Convolution layers compress that sequence into bins of roughly a hundred and twenty eight base pairs, learning local motifs such as transcription factor binding sites. Then attention layers let every bin exchange information with every other bin, and that is the only mechanism in the whole architecture capable of connecting a distant enhancer to its promoter. Finally output heads predict real measured quantities at every bin: gene expression, chromatin accessibility, histone marks. The model is trained by supervised regression against those measured tracks across many cell types. To score a variant you simply run it twice, once on the reference sequence and once with the element removed, and subtract. Now, why does the phrase from DNA alone matter so much? Three reasons. First, nothing else is needed at prediction time. No chromatin assay, no contact map, no expression data from the patient. Second, and this is the real power, it makes counterfactuals possible. You can type in a mutation that no human being has ever carried and ask what it would do. A method that needed experimental input could only score variants somebody had already measured, which defeats the purpose. Third, and this is where the trouble begins, these models are trained on observational data. They learn which sequences co-occur with which activity across the genome. But using them for variant effects asks a causal question: what happens if I change this. That leap, from correlation to causation, is never tested by the training objective. It is assumed.">
+  <div class="n"><span class="dot"></span>Beat 03b · What the model is <span class="tag v2">new in V2</span></div>
+  <h2>Sequence in, function out — and what that quietly assumes</h2>
+  <figure>
+  <svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Architecture: DNA one-hot encoding, convolution into bins, attention across bins, output heads; then reference minus ablated gives the predicted effect">
+    <text x="16" y="18" font-family="var(--mono)" font-size="11" fill="var(--accent)">THE FORWARD PASS</text>
+    <g font-family="var(--mono)" font-size="9.5">
+      <rect x="16" y="34" width="118" height="62" rx="8" fill="var(--panel2)" stroke="var(--accent)"/>
+      <text x="75" y="54" text-anchor="middle" fill="var(--accent)" font-size="10">INPUT</text>
+      <text x="75" y="70" text-anchor="middle" fill="var(--ink)">raw DNA · ACGT</text>
+      <text x="75" y="85" text-anchor="middle" fill="var(--dim)">0.2–1 Mb window</text>
+
+      <rect x="156" y="34" width="118" height="62" rx="8" fill="var(--panel2)" stroke="var(--accent)"/>
+      <text x="215" y="54" text-anchor="middle" fill="var(--accent)" font-size="10">CONVOLUTION</text>
+      <text x="215" y="70" text-anchor="middle" fill="var(--ink)">motifs → bins</text>
+      <text x="215" y="85" text-anchor="middle" fill="var(--dim)">~128 bp each</text>
+
+      <rect x="296" y="34" width="118" height="62" rx="8" fill="var(--panel2)" stroke="var(--warn)" stroke-width="1.8"/>
+      <text x="355" y="54" text-anchor="middle" fill="var(--warn)" font-size="10">ATTENTION</text>
+      <text x="355" y="70" text-anchor="middle" fill="var(--ink)">bins talk to bins</text>
+      <text x="355" y="85" text-anchor="middle" fill="var(--dim)" font-size="8.5">only long-range step</text>
+
+      <rect x="436" y="34" width="118" height="62" rx="8" fill="var(--panel2)" stroke="var(--accent)"/>
+      <text x="495" y="54" text-anchor="middle" fill="var(--accent)" font-size="10">OUTPUT HEADS</text>
+      <text x="495" y="70" text-anchor="middle" fill="var(--ink)">expression · ATAC</text>
+      <text x="495" y="85" text-anchor="middle" fill="var(--dim)">histone marks</text>
+
+      <rect x="576" y="34" width="168" height="62" rx="8" fill="none" stroke="var(--ok)" stroke-dasharray="5 4"/>
+      <text x="660" y="54" text-anchor="middle" fill="var(--ok)" font-size="10">TRAINED AGAINST</text>
+      <text x="660" y="70" text-anchor="middle" fill="var(--ink)">measured tracks</text>
+      <text x="660" y="85" text-anchor="middle" fill="var(--dim)">observational, not perturbed</text>
+    </g>
+    <g stroke="var(--dim)" stroke-width="1.4" opacity=".7">
+      <line x1="134" y1="65" x2="152" y2="65"/><line x1="274" y1="65" x2="292" y2="65"/>
+      <line x1="414" y1="65" x2="432" y2="65"/>
+    </g>
+    <line x1="16" y1="122" x2="744" y2="122" stroke="var(--line)"/>
+    <text x="16" y="146" font-family="var(--mono)" font-size="11" fill="var(--accent2)">SCORING A VARIANT — RUN IT TWICE</text>
+    <g font-family="var(--mono)" font-size="9.5">
+      <rect x="16" y="162" width="190" height="52" rx="8" fill="var(--panel2)" stroke="var(--line)"/>
+      <text x="111" y="182" text-anchor="middle" fill="var(--ink)" font-size="10">reference sequence</text>
+      <text x="111" y="199" text-anchor="middle" fill="var(--dim)">→ predicted expression</text>
+      <rect x="16" y="224" width="190" height="52" rx="8" fill="var(--panel2)" stroke="var(--accent2)"/>
+      <text x="111" y="244" text-anchor="middle" fill="var(--ink)" font-size="10">element ablated</text>
+      <text x="111" y="261" text-anchor="middle" fill="var(--dim)">→ predicted expression</text>
+      <text x="232" y="224" font-family="var(--serif)" font-size="26" fill="var(--dim)">−</text>
+      <rect x="268" y="188" width="200" height="62" rx="8" fill="var(--panel2)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="368" y="212" text-anchor="middle" fill="var(--accent)" font-size="10">PREDICTED EFFECT</text>
+      <text x="368" y="230" text-anchor="middle" fill="var(--dim)">the number this project</text>
+      <text x="368" y="243" text-anchor="middle" fill="var(--dim)">recalibrates</text>
+      <text x="492" y="200" fill="var(--warn)" font-size="10">↑ the ablation is a counterfactual</text>
+      <text x="492" y="216" fill="var(--dim)">the model never saw one in training —</text>
+      <text x="492" y="232" fill="var(--dim)">no CRISPRi knockdowns are in the</text>
+      <text x="492" y="248" fill="var(--dim)">observational data it learned from</text>
+    </g>
+  </svg>
+  <figcaption>Attention is the only component that can carry information across hundreds of kilobases,
+  which is why long-range behaviour is where these models are weakest.</figcaption>
+  </figure>
+  <div class="plain"><span class="lbl">Why “from DNA alone” matters</span>
+    <p><strong>1 · Nothing else is needed at prediction time.</strong> No chromatin assay, no contact
+    map, no expression data from the patient. Sequence in, function out.</p>
+    <p><strong>2 · It makes counterfactuals possible.</strong> You can type in a mutation no human has
+    ever carried and ask what it does. A method needing experimental input could only score variants
+    somebody had already measured — which defeats the purpose.</p>
+    <p><strong>3 · It is also the hidden assumption.</strong> Training is <em>observational</em>: which
+    sequences co-occur with which activity across the genome. Variant scoring asks a <em>causal</em>
+    question — what happens if I change this. The training objective never tests that leap.</p>
+  </div>
+  <div class="fore"><span class="lbl">What this forecloses</span>
+  <p>Reading a predicted effect as though it were a measurement. It is a difference between two
+  forward passes of a correlational model, evaluated on an input unlike anything in its training
+  set. <span class="tag inf">inferred</span></p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>The power and the problem are the same sentence: it needs nothing but the DNA, and it was never
+  taught what happens when you cut the DNA.</p></div>
+</section>
+
+<section class="lv" id="L4" data-narr="Here is the distinction the whole project rests on, and it is the one most people miss. Ranking and magnitude are different things. A model can place enhancers in almost exactly the right order while being wrong about the size of every single effect. If you only measure correlation, which is what most benchmarks report, the model looks fine. Only calibration reveals the problem.">
+  <div class="n"><span class="dot"></span>Beat 04 · Rank versus magnitude</div>
+  <h2>Right order, wrong size</h2>
+  <figure>
+  <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Two panels: ranking preserved, magnitudes compressed toward zero">
+    <text x="20" y="20" font-family="var(--mono)" font-size="11" fill="var(--ok)">RANKING — approximately correct</text>
+    <g>
+      <text x="20" y="48" font-family="var(--mono)" font-size="10" fill="var(--dim)">measured</text>
+      <text x="20" y="74" font-family="var(--mono)" font-size="10" fill="var(--dim)">predicted</text>
+      <g font-family="var(--mono)" font-size="11" font-weight="700">
+        <text x="110" y="48" fill="var(--ink)">A</text><text x="150" y="48" fill="var(--ink)">B</text>
+        <text x="190" y="48" fill="var(--ink)">C</text><text x="230" y="48" fill="var(--ink)">D</text>
+        <text x="110" y="74" fill="var(--ok)">A</text><text x="150" y="74" fill="var(--ok)">B</text>
+        <text x="190" y="74" fill="var(--ok)">C</text><text x="230" y="74" fill="var(--ok)">D</text>
+      </g>
+      <text x="268" y="62" font-family="var(--mono)" font-size="10.5" fill="var(--ok)">✓ order preserved</text>
+    </g>
+    <line x1="20" y1="96" x2="740" y2="96" stroke="var(--line)"/>
+    <text x="20" y="120" font-family="var(--mono)" font-size="11" fill="var(--accent2)">MAGNITUDE — systematically shrunk</text>
+    <g>
+      <line x1="60" y1="210" x2="700" y2="210" stroke="var(--line)" stroke-width="2"/>
+      <g>
+        <rect x="90"  y="146" width="22" height="64" fill="var(--ink)" opacity=".75"/>
+        <rect x="116" y="170" width="22" height="40" fill="var(--accent2)"/>
+        <rect x="230" y="156" width="22" height="54" fill="var(--ink)" opacity=".75"/>
+        <rect x="256" y="183" width="22" height="27" fill="var(--accent2)"/>
+        <rect x="370" y="164" width="22" height="46" fill="var(--ink)" opacity=".75"/>
+        <rect x="396" y="192" width="22" height="18" fill="var(--accent2)"/>
+        <rect x="510" y="172" width="22" height="38" fill="var(--ink)" opacity=".75"/>
+        <rect x="536" y="199" width="22" height="11" fill="var(--accent2)"/>
+      </g>
+      <g font-family="var(--mono)" font-size="9.5" fill="var(--dim)" text-anchor="middle">
+        <text x="114" y="224">near</text><text x="254" y="224">→</text>
+        <text x="394" y="224">→</text><text x="534" y="224">far</text>
+      </g>
+      <text x="600" y="160" font-family="var(--mono)" font-size="10" fill="var(--ink)" opacity=".75">measured</text>
+      <text x="600" y="176" font-family="var(--mono)" font-size="10" fill="var(--accent2)">predicted</text>
+      <text x="600" y="196" font-family="var(--mono)" font-size="10" fill="var(--warn)">gap widens →</text>
+    </g>
+  </svg>
+  <figcaption>Order survives. Size does not, and the shortfall compounds with distance. A benchmark that
+  reports only Spearman correlation would call this model healthy.</figcaption>
+  </figure>
+  <div class="fore"><span class="lbl">What this forecloses</span>
+  <p>A ranked list that looks sensible while quietly demoting an entire category of causal variant —
+  the distant ones. Ranking metrics alone can never surface it.</p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>A model can be right about which switches matter and still be wrong about every switch that
+  matters most.</p></div>
+</section>
+
+<section class="lv" id="L17" data-narr="The previous beat ended on a phrase worth unpacking, because the whole argument turns on it: a benchmark that reports only Spearman correlation would call this model healthy. So what is Spearman correlation? It is a measure that only cares about order, not about amounts. Take your enhancers and rank them by what the model predicted, strongest first. Now rank the same enhancers by what the experiment actually measured. Spearman asks one question: do the two rankings agree? It throws the numbers away and keeps only the positions. If the model says an enhancer is third strongest and the experiment agrees it is third, Spearman is satisfied, even if the model predicted a two percent effect where the truth was forty percent. Rank three is rank three. A twentyfold error is completely invisible to it. On this picture the slope of measured on predicted is about three point three, where perfect calibration would be one. Spearman runs from minus one to plus one. Plus one means the two orderings match perfectly. Zero means no relationship. And here is the trap: a model that shrinks every effect by the same proportion scores a perfect one point zero, while being wrong about every single magnitude. That is why calibration has to be measured separately, and it is also why hypothesis three exists. The correction fixes sizes, and Spearman is the check that it did not scramble the order while doing it.">
+  <div class="n"><span class="dot"></span>Beat 04b · What Spearman measures <span class="tag v2">new in V2</span></div>
+  <h2>The metric that cannot see the problem</h2>
+  <div class="plain"><span class="lbl">In plain terms</span>
+    <p><strong>Spearman correlation only cares about order, not amounts.</strong> Rank the enhancers by
+    what the model predicted, strongest first. Rank the same enhancers by what the experiment measured.
+    Spearman asks one question: do the two rankings agree? It throws the numbers away and keeps only the
+    positions.</p>
+    <p>It runs from &minus;1 to +1. <strong>+1</strong> means the two orderings match perfectly,
+    <strong>0</strong> means no relationship, <strong>&minus;1</strong> means exactly reversed.</p>
+  </div>
+  <p>So if the model says an enhancer is the 3rd strongest and the experiment agrees it is 3rd, Spearman
+  is satisfied — <strong>even if the model predicted a 2% effect where the truth was 40%.</strong> Rank
+  three is rank three. A twentyfold error is invisible to it.</p>
+  <figure>
+  <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Scatter of predicted against measured effect showing perfect rank order but severe underprediction, beside matching rank columns">
+    <text x="16" y="18" font-family="var(--mono)" font-size="11" fill="var(--accent2)">WHAT CALIBRATION SEES</text>
+    <line x1="80" y1="250" x2="430" y2="250" stroke="var(--line)" stroke-width="1.6"/>
+    <line x1="80" y1="250" x2="80"  y2="46"  stroke="var(--line)" stroke-width="1.6"/>
+    <text x="255" y="276" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--dim)">predicted effect →</text>
+    <text x="30" y="150" font-family="var(--mono)" font-size="10" fill="var(--dim)"
+          transform="rotate(-90 30 150)" text-anchor="middle">measured →</text>
+    <line x1="80" y1="250" x2="286" y2="46" stroke="var(--dim)" stroke-width="1.4" stroke-dasharray="6 5" opacity=".7"/>
+    <text x="300" y="52" font-family="var(--mono)" font-size="9.5" fill="var(--dim)">perfect calibration</text>
+    <polyline points="94,220 107,190 121,160 138,126 155,94 176,60" fill="none"
+              stroke="var(--accent2)" stroke-width="2" opacity=".55"/>
+    <g fill="var(--accent2)">
+      <circle cx="94"  cy="220" r="5.5"/><circle cx="107" cy="190" r="5.5"/>
+      <circle cx="121" cy="160" r="5.5"/><circle cx="138" cy="126" r="5.5"/>
+      <circle cx="155" cy="94"  r="5.5"/><circle cx="176" cy="60"  r="5.5"/>
+    </g>
+    <g font-family="var(--mono)" font-size="9.5" fill="var(--ink)">
+      <text x="104" y="224">F</text><text x="117" y="194">E</text><text x="131" y="164">D</text>
+      <text x="148" y="130">C</text><text x="165" y="98">B</text><text x="186" y="64">A</text>
+    </g>
+    <text x="196" y="156" font-family="var(--mono)" font-size="10" fill="var(--ok)">Spearman ρ = 1.00 ✓</text>
+    <text x="196" y="174" font-family="var(--mono)" font-size="10" fill="var(--accent2)">slope ≈ 3.3, not 1 ✗</text>
+    <text x="196" y="192" font-family="var(--mono)" font-size="9.5" fill="var(--dim)">every prediction ~3× too low</text>
+
+    <line x1="466" y1="30" x2="466" y2="276" stroke="var(--line)"/>
+    <text x="496" y="18" font-family="var(--mono)" font-size="11" fill="var(--ok)">WHAT SPEARMAN SEES</text>
+    <g font-family="var(--mono)" font-size="10" fill="var(--dim)">
+      <text x="520" y="52">measured</text><text x="664" y="52">predicted</text>
+    </g>
+    <g font-family="var(--mono)" font-size="11.5" font-weight="700" fill="var(--ink)">
+      <text x="536" y="82">1 · A</text><text x="536" y="110">2 · B</text><text x="536" y="138">3 · C</text>
+      <text x="536" y="166">4 · D</text><text x="536" y="194">5 · E</text><text x="536" y="222">6 · F</text>
+    </g>
+    <g font-family="var(--mono)" font-size="11.5" font-weight="700" fill="var(--ok)">
+      <text x="678" y="82">1 · A</text><text x="678" y="110">2 · B</text><text x="678" y="138">3 · C</text>
+      <text x="678" y="166">4 · D</text><text x="678" y="194">5 · E</text><text x="678" y="222">6 · F</text>
+    </g>
+    <g stroke="var(--ok)" stroke-width="1.4" opacity=".65">
+      <line x1="590" y1="78" x2="668" y2="78"/><line x1="590" y1="106" x2="668" y2="106"/>
+      <line x1="590" y1="134" x2="668" y2="134"/><line x1="590" y1="162" x2="668" y2="162"/>
+      <line x1="590" y1="190" x2="668" y2="190"/><line x1="590" y1="218" x2="668" y2="218"/>
+    </g>
+    <text x="630" y="252" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ok)">
+      every rank matches</text>
+    <text x="630" y="270" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--warn)">
+      the numbers were discarded</text>
+  </svg>
+  <figcaption>Same six enhancers, two metrics. Left: every prediction is about three times too small, so
+  calibration is badly broken. Right: the rankings agree exactly, so Spearman reports a flawless 1.00.
+  Both pictures are true at once — which is the whole problem.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Enhancer</th><th>Measured effect</th><th>Predicted</th><th>Rank (measured)</th><th>Rank (predicted)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A</strong></td><td>95%</td><td>28%</td><td>1</td><td>1</td></tr>
+      <tr><td><strong>B</strong></td><td>78%</td><td>22%</td><td>2</td><td>2</td></tr>
+      <tr><td><strong>C</strong></td><td>62%</td><td>17%</td><td>3</td><td>3</td></tr>
+      <tr><td><strong>D</strong></td><td>45%</td><td>12%</td><td>4</td><td>4</td></tr>
+      <tr><td><strong>E</strong></td><td>30%</td><td>8%</td><td>5</td><td>5</td></tr>
+      <tr><td><strong>F</strong></td><td>15%</td><td>4%</td><td>6</td><td>6</td></tr>
+    </tbody>
+  </table>
+  <p>Read the last two columns and the model is perfect. Read the middle two and it is wrong about every
+  row. <strong>Spearman only ever reads the last two.</strong></p>
+  <div class="fore"><span class="lbl">Why H3 exists</span>
+  <p>If Spearman is blind to the disease, it is still useful as a <em>safety check</em>. The correction
+  changes magnitudes; H3 asks whether it scrambled the order while doing so. A correction that fixed
+  sizes but destroyed ranking would be a bad trade, and Spearman is exactly the instrument that
+  detects that.</p></div>
+  <div class="fore"><span class="lbl">What this forecloses</span>
+  <p>The single commonest way to report a broken model as a working one: lead with correlation, omit
+  calibration, and let the reader assume the numbers mean what they appear to mean.</p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>Spearman asks whether the model put them in the right order. The patient needs to know whether the
+  number is right.</p></div>
+</section>
+
+<section class="lv" id="L19" data-narr="So why do the magnitudes shrink, and why does distance make it worse? The unifying idea is attenuation. A model trained to minimise squared error predicts the conditional mean. When it is uncertain, the conditional mean is pulled toward the average, so uncertainty turns directly into shrinkage. Anything that weakens the model's signal about an element makes its prediction smaller, not merely noisier. Four things weaken it, and all four get worse with distance. One: the training signal is dominated by promoters. Most of the variance in expression is explained by sequence sitting right at the promoter, which is dense, local and highly predictive. Gradient descent finds that first and spends its capacity there. That is precisely what Karollus and colleagues reported. Two: attention dilutes with range. The nominal window is not the effective one. A single true enhancer competes for attention against thousands of candidate positions, and the softmax spreads thinner the more competitors there are. Three: ablation is off distribution. The training data contains no CRISPR knockdowns, so deleting an element is a counterfactual the model never saw, and smooth regressors extrapolating off distribution return conservative, small numbers. Four: the genome taught it redundancy. Genes usually have several enhancers, so in natural variation removing one piece of sequence changes little. CRISPR interference silences one element completely and measures a real drop. The assay asks a question the training distribution says should not matter. Add classic errors in variables attenuation from noisier labels at long range, and fewer long range examples to learn from, and you get the observed shape: a predicted to measured ratio that falls monotonically with the logarithm of distance. And that is the quiet justification for the method. The mechanism predicts monotonicity. Isotonic regression assumes monotonicity. The correction is shaped like the failure it corrects.">
+  <div class="n"><span class="dot"></span>Beat 04c · Why the shortfall grows with distance <span class="tag v2">new in V2</span></div>
+  <h2>Attenuation: uncertainty becomes shrinkage</h2>
+  <p class="lead">A model trained to minimise squared error predicts the <strong>conditional mean</strong>.
+  When it is uncertain, the conditional mean is pulled toward the average. So uncertainty does not
+  merely make predictions noisier — it makes them <strong>smaller</strong>.</p>
+  <p>Everything that weakens the model's signal about a given element therefore shrinks its prediction.
+  Four such things, and every one of them worsens with distance.</p>
+  <figure>
+  <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Ratio of predicted to measured effect falling with log distance, annotated with four causes">
+    <line x1="70" y1="212" x2="520" y2="212" stroke="var(--line)" stroke-width="1.6"/>
+    <line x1="70" y1="212" x2="70"  y2="40"  stroke="var(--line)" stroke-width="1.6"/>
+    <g font-family="var(--mono)" font-size="9.5" fill="var(--dim)">
+      <text x="62" y="46" text-anchor="end">1.0</text>
+      <text x="62" y="130" text-anchor="end">0.5</text>
+      <text x="62" y="216" text-anchor="end">0</text>
+      <text x="80" y="232">1 kb</text><text x="230" y="232">10 kb</text>
+      <text x="370" y="232">100 kb</text><text x="486" y="232">1 Mb</text>
+      <text x="295" y="252" text-anchor="middle">enhancer-to-TSS distance (log scale) →</text>
+    </g>
+    <text x="24" y="130" font-family="var(--mono)" font-size="9.5" fill="var(--dim)"
+          transform="rotate(-90 24 130)" text-anchor="middle">predicted ÷ measured</text>
+    <line x1="70" y1="43" x2="520" y2="43" stroke="var(--ok)" stroke-width="1.4" stroke-dasharray="6 5"/>
+    <text x="528" y="47" font-family="var(--mono)" font-size="9.5" fill="var(--ok)">perfect = 1.0</text>
+    <path d="M80 64 C 180 86, 250 124, 320 152 S 440 190, 505 200" fill="none"
+          stroke="var(--accent2)" stroke-width="2.6"/>
+    <path d="M80 64 C 180 86, 250 124, 320 152 S 440 190, 505 200 L 505 212 L 80 212 Z"
+          fill="var(--accent2)" opacity=".10"/>
+    <text x="300" y="112" font-family="var(--mono)" font-size="10" fill="var(--accent2)">observed shrinkage</text>
+    <text x="300" y="128" font-family="var(--mono)" font-size="9" fill="var(--dim)">shape, not fitted values</text>
+    <g font-family="var(--mono)" font-size="9.5" fill="var(--dim)">
+      <text x="556" y="86">1 · promoters dominate</text>
+      <text x="556" y="106">    the training signal</text>
+      <text x="556" y="132">2 · attention dilutes</text>
+      <text x="556" y="152">    with range</text>
+      <text x="556" y="178">3 · ablation is</text>
+      <text x="556" y="198">    off-distribution</text>
+      <text x="556" y="224">4 · genome taught it</text>
+      <text x="556" y="244">    redundancy</text>
+    </g>
+    <text x="556" y="276" font-family="var(--mono)" font-size="9.5" fill="var(--warn)">all four worsen with distance</text>
+    <line x1="540" y1="70" x2="540" y2="258" stroke="var(--line)"/>
+  </svg>
+  <figcaption>The curve is the shape the mechanisms predict and the benchmarks report, not fitted
+  values from this project. <span class="tag inf">inferred</span> mechanism ·
+  <span class="tag read">read</span> the monotone decline itself</figcaption>
+  </figure>
+  <ul class="clean">
+    <li><strong>1 · The training signal is dominated by promoters.</strong> Most variance in expression
+      is explained by sequence at the promoter — dense, local, highly predictive. Gradient descent
+      finds that first and spends capacity there. Exactly what Karollus et al. report
+      <span class="tag read">read</span></li>
+    <li><strong>2 · Attention dilutes with range.</strong> Nominal window ≠ effective receptive field.
+      One true enhancer competes against thousands of candidate positions, and softmax spreads thinner
+      the more competitors there are <span class="tag inf">inferred</span></li>
+    <li><strong>3 · Ablation is off-distribution.</strong> No CRISPRi knockdowns exist in the
+      observational training data. A smooth regressor extrapolating off-distribution returns
+      conservative, small numbers <span class="tag inf">inferred</span></li>
+    <li><strong>4 · The genome taught it redundancy.</strong> Genes usually have several enhancers, so
+      in natural variation removing one piece of sequence changes little. CRISPRi silences one element
+      completely and measures a real drop <span class="tag inf">inferred</span></li>
+  </ul>
+  <p>Add classical <strong>errors-in-variables attenuation</strong> — noisier labels at long range
+  shrink any fitted relationship — and the fact that long-range training examples are simply rarer,
+  and the predicted-to-measured ratio falls monotonically with log distance.</p>
+  <div class="fore"><span class="lbl">Why this justifies the method</span>
+  <p>The mechanism predicts <strong>monotonicity</strong>. Isotonic regression <strong>assumes</strong>
+  monotonicity. The correction is shaped like the failure it corrects — which is also why the
+  monotone-spline cross-check matters: if the true shape were not monotone, the method would
+  manufacture one.</p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>The model is not guessing wildly at long range. It is hedging, and a hedge always points toward
+  zero.</p></div>
+</section>
+
+<section class="lv" id="L5" data-narr="Three generations of published work built this picture. In 2019, CRISPR interference at scale made enhancer effects measurable: three thousand seven hundred and forty four element and gene pairs. In 2023, Karollus and colleagues showed that Enformer captures what happens at promoters but largely misses the causal effects of distant enhancers. In 2026, a public benchmark tested six model generations against CRISPR screens and found that all six underpredict, and that the shortfall widens with distance. Every one of those papers stops at the diagnosis.">
+  <div class="n"><span class="dot"></span>Beat 05 · The prior-art ladder</div>
+  <h2>Three generations, one unanimous diagnosis</h2>
+  <table>
+    <thead><tr><th>Year</th><th>What was established</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><strong>2019</strong></td><td>CRISPRi at scale makes enhancer-to-gene effects measurable —
+        3,744 element–gene pairs</td><td>Fulco et al., <em>Nat Genet</em> 51(12) <span class="tag read">read</span></td></tr>
+      <tr><td><strong>2023</strong></td><td>Enformer captures promoter determinants but largely misses
+        distal enhancer causal effects, worsening with distance</td><td>Karollus et al., <em>Genome Biol</em> <span class="tag read">read</span></td></tr>
+      <tr><td><strong>2026</strong></td><td><strong>All six</strong> benchmarked model generations
+        underpredict knockdown magnitude; shortfall widens with distance</td><td>Zenodo 24198935 v2 <span class="tag read">read</span></td></tr>
+    </tbody>
+  </table>
+  <div class="fore"><span class="lbl">The fact that must not drift</span>
+  <p>Measuring this bias is <strong>published prior art</strong>. This project never claims first
+  measurement. The contribution is the correction, its transfer, and the provenance layer.</p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>Three generations of papers agree on the diagnosis and not one wrote a prescription.</p></div>
+</section>
+
+<section class="lv" id="L6" data-narr="So what exactly is the gap? The benchmarks quantify the error and stop. Nobody publishes a correction, and nobody tests whether a correction would transfer between laboratories and between assays. That second half is the real contribution. A correction that only works on the screen it was fitted to is worthless, because it has learned one experiment's quirks rather than a property of the model.">
+  <div class="n"><span class="dot"></span>Beat 06 · The gap</div>
+  <h2>Quantified, never corrected, never transferred</h2>
+  <p>The benchmarks report the shortfall. None publishes a correction. None tests transfer across
+  laboratories and assays.</p>
+  <p>That second half carries the weight. A correction fitted and evaluated on the same screen proves
+  nothing — it has learned the assay, not the model.</p>
+  <div class="fore"><span class="lbl">What this forecloses</span>
+  <p>The commonest way to be honestly wrong in this area: fit a fix, report the improvement on the
+  same data, call it a method.</p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>A correction that only works where it was fitted is not a correction, it is a memory.</p></div>
+</section>
+
+<section class="lv" id="L7" data-narr="The question becomes three hypotheses, each with a stated way to fail. H1: the shortfall is structured, not noise, and can be estimated as a monotone function of distance from a single screen. H2: the correction transfers. Fitted on one screen and applied unchanged to a different laboratory's different assay, it reduces magnitude error. The project lives or dies here, and the outcome is genuinely uncertain. H3: correcting magnitude does not cost ranking. Writing down how each one fails, before touching data, is what separates a hypothesis from a hope.">
+  <div class="n"><span class="dot"></span>Beat 07 · The hypotheses</div>
+  <h2>Three claims, three stated ways to be wrong</h2>
+  <div class="hyp"><h3>H1 · The shortfall is structured, not noise</h3>
+    <p>The predicted-to-measured ratio varies systematically with enhancer-to-TSS distance, and can be
+    estimated as a monotone function from one screen.</p>
+    <p class="fail">Fails if no reliable distance dependence survives measurement error.</p></div>
+  <div class="hyp"><h3>H2 · The correction transfers <span style="color:var(--accent2)">← the real test</span></h3>
+    <p>Fitted on one screen, applied <strong>unchanged</strong> to a different laboratory's different
+    assay, it reduces magnitude error: slope of measured on predicted moves toward 1, mean absolute
+    calibration error falls.</p>
+    <p class="fail">Fails if it improves only the screen it was fitted on. A correction can learn one
+    assay's artifacts rather than a property of the model.</p></div>
+  <div class="hyp"><h3>H3 · Correcting magnitude does not cost ranking</h3>
+    <p>Spearman correlation does not materially degrade after correction.</p>
+    <p class="fail">Fails if it does, which would make the correction a bad trade.</p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>Three hypotheses, three ways to be proven wrong, all written down before any data was touched.</p></div>
+</section>
+
+<section class="lv" id="L22" data-narr="Now the three hypotheses in concrete terms. Start with H1. Net net, H1 asks one question: if I tell you only the distance, can you tell me how wrong the model is? Not does the model undershoot, because the benchmark already settled that. H1 asks whether the undershoot is predictable from distance alone. Concretely: you are handed a new pair, you know nothing except that the enhancer sits a hundred and fifty kilobases away, and the model predicts eight percent. If H1 is true you can say multiply by about three point one, call it twenty five percent, and be roughly right. If H1 is false, the distance tells you nothing and the right multiplier might be one point two or six point zero with no way to know which. Now H2. Build the fix on Lab A only. Freeze it. Apply the identical fix to Lab B. From Fulco alone you derive, at two hundred kilobases multiply by three point three. Go to the held-out screen: the model predicts six percent, you apply the multiplier and get twenty percent, and the measured value is twenty two. Before, wrong by sixteen points. After, wrong by two. The thermometer version: calibrate yours in your kitchen and write the correction on a card, then carry the card unchanged to somebody else's kitchen. If it still works you learned about the thermometer. If you have to rewrite it, you learned about your kitchen. And H3. When you stretch the numbers, do you shuffle the order? Enhancer P at five kilobases gets multiplied by one point three, ten percent becomes thirteen. Enhancer Q at four hundred kilobases gets multiplied by four, nine percent becomes thirty six. P used to outrank Q and now Q is far ahead. The list genuinely reordered, and here that is the point, because Q was being suppressed for the crime of being far away. So reordering is not automatically damage. H3 asks which kind it is. Read as a sequence the three are a drug trial. Does the disease exist. Does the cure work in a second population. What are the side effects.">
+  <div class="n"><span class="dot"></span>Beat 07b · The three hypotheses, concretely <span class="tag v2">new in V3</span></div>
+  <h2>A drug trial in three questions</h2>
+  <p class="lead">Read in order, the three hypotheses are a clinical trial: <strong>does the disease
+  exist</strong>, <strong>does the cure work in a second population</strong>,
+  <strong>what are the side effects</strong>. Each can fail on its own, and each failure still teaches
+  something.</p>
+  <p>Take six pairs from the fitting screen. <em>Numbers below are illustrative, not results.</em></p>
+  <table>
+    <thead><tr><th>Distance</th><th>Measured knockdown</th><th>Model predicts</th><th>Ratio pred ÷ meas</th></tr></thead>
+    <tbody>
+      <tr><td>2 kb</td><td>40%</td><td>32%</td><td>0.80</td></tr>
+      <tr><td>10 kb</td><td>35%</td><td>21%</td><td>0.60</td></tr>
+      <tr><td>50 kb</td><td>30%</td><td>13.5%</td><td>0.45</td></tr>
+      <tr><td>200 kb</td><td>25%</td><td>7.5%</td><td>0.30</td></tr>
+      <tr><td>600 kb</td><td>20%</td><td>4%</td><td>0.20</td></tr>
+    </tbody>
+  </table>
+  <div class="hyp"><h3>H1 · If I tell you only the distance, can you tell me how wrong the model is?</h3>
+    <p>That last column only ever goes down — 0.80, 0.60, 0.45, 0.30, 0.20. A rule you can write:
+    <em>at this distance, the model shrinks by this much.</em></p>
+    <p><strong>Concretely:</strong> a new pair arrives. You know only that it sits at 150 kb, and the
+    model says 8%. <strong>H1 true</strong> → “multiply by ~3.1, call it 25%,” and you are roughly
+    right. <strong>H1 false</strong> → distance tells you nothing; the multiplier could be 1.2 or 6.0
+    and you cannot tell which.</p>
+    <p class="fail">Fails if the ratios come out scattered — 0.8, 0.3, 0.7, 0.2, 0.9 — or if bootstrap
+    intervals across distance bins all overlap.</p></div>
+  <div class="hyp"><h3>H2 · Does the rule travel? <span style="color:var(--accent2)">← the real test</span></h3>
+    <p>From Fulco alone you derive: <strong>at 200 kb, multiply by 3.3.</strong> Freeze it. Go to
+    HCR-FlowFISH — different lab, different assay. A 200 kb pair: model says <strong>6%</strong>,
+    apply ×3.3 → <strong>20%</strong>, measured is <strong>22%</strong>. Wrong by 16 points before,
+    by 2 after.</p>
+    <p>Across the screen: slope of measured-on-predicted falls from ~3.3 toward ~1.05; mean absolute
+    calibration error drops from ~14 points to ~4.</p>
+    <p><strong>The thermometer version:</strong> calibrate yours against a reference in your kitchen
+    and write the correction on a card. Carry the card <em>unchanged</em> to someone else's kitchen.
+    Still works → you learned about the thermometer. Have to rewrite it → you learned about your
+    kitchen.</p>
+    <p class="fail">Fails if the slope moves 3.3 → 3.1 (nothing happened) or overshoots to 0.4. Either
+    way the curve encoded FlowFISH's sorting and normalisation, not Enformer's behaviour. And note why
+    “unchanged” carries the weight: refitting on Lab B would always improve things, and prove nothing.</p></div>
+  <div class="hyp"><h3>H3 · Did stretching the numbers shuffle the order?</h3>
+    <p>The correction depends on distance, and pairs sit at different distances, so they get multiplied
+    by different amounts. Reordering is expected, not accidental.</p>
+    <p><strong>Enhancer P</strong> at 5 kb: predicted 10%, ×1.3 → <strong>13%</strong>.
+    <strong>Enhancer Q</strong> at 400 kb: predicted 9%, ×4.0 → <strong>36%</strong>. P used to outrank
+    Q; now Q is far ahead. That is a genuine reshuffle — and here it is the <em>point</em>, because Q
+    was suppressed for the crime of being far away.</p>
+    <p>So reordering is not automatically damage. H3 asks which kind it is: compare Spearman against
+    measured truth before and after.</p>
+    <p class="fail">Fails if Spearman drops materially, say 0.62 → 0.41. Mechanically: if noise
+    dominates at long range, multiplying a 400 kb prediction by 4 multiplies its noise by 4 too, and
+    the far pairs start jumping around the ranking at random.</p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>Does the disease exist, does the cure work somewhere else, and did it break anything on the way
+  out. There is no outcome where he walks into March with nothing to report.</p></div>
+</section>
+
+<section class="lv" id="L24" data-narr="So what can H1 actually come back as? Five outcomes, not two. One: a clean monotone decline that survives the controls. H1 supported, straight on to H2. Two: real structure that is not monotone, say flat out to twenty kilobases then a sharp drop then flat again. H1 as worded fails but the finding is more interesting, and the correction becomes a free-form function of distance instead of isotonic. Three: structure exists but distance is the wrong variable, and the ratio tightens against enhancer strength or contact frequency instead. H1 fails, the correction needs a second input, and the scope grows. Four: no reliable structure at all. H1 fails properly and H2 and H3 fall with it, though the negative result is still worth reporting. Five, and this is the one to watch: the decline is real but weak, say zero point four five near and zero point three eight far, statistically significant but most of the error is a flat constant rather than a distance effect. Here is the thing. Outcome four is unlikely, because the benchmark already reported the aggregate distance trend, so finding nothing is improbable. The live risk is outcome five. What has never been established is whether the trend is sharp enough, pair by pair, to beat simply multiplying every prediction by one constant. Which means the control that decides this project is not the label shuffle. It is the global rescale baseline. The number to watch is not did the ratio decline, it is how much better the distance-aware correction does than a flat multiplier, with confidence intervals on the difference.">
+  <div class="n"><span class="dot"></span>Beat 07c · What H1 can come back as <span class="tag v2">new in V3</span></div>
+  <h2>Five outcomes, and the one that actually threatens the project</h2>
+  <table>
+    <thead><tr><th>#</th><th>What you would see</th><th>What it means</th><th>Continues?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1</strong></td><td>Ratio falls steadily with log distance; near and far bootstrap
+        bands do not overlap; shuffled labels give no gain</td><td>H1 supported as written; isotonic is
+        the right tool</td><td><span style="color:var(--ok)">Yes → H2</span></td></tr>
+      <tr><td><strong>2</strong></td><td>Flat to 20 kb, sharp drop, flat again — or a mid-range dip that
+        recovers</td><td>H1 <em>as worded</em> fails; the error has non-monotone structure. Correction
+        becomes a free-form function of distance</td><td><span style="color:var(--ok)">Yes, method changes</span></td></tr>
+      <tr><td><strong>3</strong></td><td>Ratio scatters against distance but tightens against enhancer
+        strength or contact frequency</td><td>Distance is the wrong variable. Correction needs a second
+        input — a model, not a rule</td><td><span style="color:var(--warn)">Yes, scope grows</span></td></tr>
+      <tr><td><strong>4</strong></td><td>All distance bins' intervals overlap; a fit on shuffled labels
+        performs as well as the real one</td><td>No per-pair structure. Real in aggregate, unpredictable
+        individually</td><td><span style="color:var(--accent2)">No — reportable negative</span></td></tr>
+      <tr><td><strong>5</strong></td><td>0.45 near → 0.38 far. Significant, but most of the error is a
+        flat constant</td><td>H1 technically supported, yet the distance-aware correction barely beats a
+        single global rescale</td><td><span style="color:var(--warn)">Yes, headline gone</span></td></tr>
+    </tbody>
+  </table>
+  <div class="fore"><span class="lbl">Which one should he actually expect</span>
+  <p><strong>Outcome 4 is unlikely; Outcome 5 is the live risk.</strong> The benchmark already reported
+  that the shortfall widens with distance in aggregate, so finding <em>nothing</em> is improbable —
+  that trend is published prior art. What has never been established is whether it is sharp enough,
+  pair by pair, to beat multiplying every prediction by one constant. <span class="tag inf">inferred</span></p></div>
+  <figure>
+  <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Three bars: uncorrected, globally rescaled, distance-corrected, with error bars; bar three must clear bar two">
+    <text x="16" y="18" font-family="var(--mono)" font-size="10.5" fill="var(--accent)">THE FIGURE THAT DECIDES IT — calibration error, held-out screen</text>
+    <line x1="70" y1="186" x2="700" y2="186" stroke="var(--line)" stroke-width="1.6"/>
+    <line x1="70" y1="186" x2="70" y2="40" stroke="var(--line)" stroke-width="1.6"/>
+    <text x="28" y="118" font-family="var(--mono)" font-size="9" fill="var(--dim)"
+          transform="rotate(-90 28 118)" text-anchor="middle">error (lower better)</text>
+    <rect x="130" y="56" width="110" height="130" rx="4" fill="var(--ink)" opacity=".55"/>
+    <line x1="185" y1="46" x2="185" y2="68" stroke="var(--dim)" stroke-width="1.6"/>
+    <text x="185" y="204" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--dim)">uncorrected</text>
+    <rect x="310" y="112" width="110" height="74" rx="4" fill="var(--warn)" opacity=".85"/>
+    <line x1="365" y1="100" x2="365" y2="126" stroke="var(--dim)" stroke-width="1.6"/>
+    <text x="365" y="204" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--warn)">global rescale</text>
+    <text x="365" y="218" text-anchor="middle" font-family="var(--mono)" font-size="8.5" fill="var(--dim)">the baseline to beat</text>
+    <rect x="490" y="148" width="110" height="38" rx="4" fill="var(--ok)" opacity=".9"/>
+    <line x1="545" y1="138" x2="545" y2="160" stroke="var(--dim)" stroke-width="1.6"/>
+    <text x="545" y="204" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ok)">distance-corrected</text>
+    <path d="M430 132 L 478 150" stroke="var(--accent2)" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="628" y="130" font-family="var(--mono)" font-size="9.5" fill="var(--accent2)">this gap,</text>
+    <text x="628" y="145" font-family="var(--mono)" font-size="9.5" fill="var(--accent2)">with a CI,</text>
+    <text x="628" y="160" font-family="var(--mono)" font-size="9.5" fill="var(--accent2)">is the result</text>
+  </svg>
+  <figcaption>If bar three does not clearly clear bar two, H1 passed and the project still has nothing
+  to say. Better to show this figure than to have a judge find it.</figcaption>
+  </figure>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>The project's real pass/fail does not live in a hypothesis. It lives in a control — the flat
+  multiplier it has to beat.</p></div>
+</section>
+
+<section class="lv" id="L8" data-narr="Where does the data come from? The fitting set is the Fulco CRISPR interference screen with flow-sorted RNA imaging: three thousand seven hundred and forty four candidate element and gene pairs across twenty eight genes in K562 cells. The held-out set is HCR-FlowFISH, over three hundred and twenty five thousand perturbations, released on the ENCODE portal. Different laboratory, different assay, different analysis model. That is deliberate. It is why the transfer test is a real experiment rather than a re-split of one dataset. And all of it is open, so there is no controlled-access application and no approval delay.">
+  <div class="n"><span class="dot"></span>Beat 08 · Where the data is</div>
+  <h2>Two screens, deliberately unrelated</h2>
+  <figure>
+  <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Fitting set and held-out set from different laboratories and assays">
+    <rect x="24" y="26" width="310" height="140" rx="10" fill="var(--panel2)" stroke="var(--accent)" stroke-width="1.6"/>
+    <text x="44" y="52" font-family="var(--mono)" font-size="11" fill="var(--accent)">FITTING SET</text>
+    <text x="44" y="78" font-family="var(--sans)" font-size="14" fill="var(--ink)" font-weight="600">Fulco CRISPRi-FlowFISH</text>
+    <g font-family="var(--mono)" font-size="11" fill="var(--dim)">
+      <text x="44" y="102">3,744 element–gene pairs</text>
+      <text x="44" y="122">28 genes · 5 loci · K562</text>
+      <text x="44" y="142">Lab A · assay A</text>
+    </g>
+    <rect x="426" y="26" width="310" height="140" rx="10" fill="var(--panel2)" stroke="var(--accent2)" stroke-width="1.6"/>
+    <text x="446" y="52" font-family="var(--mono)" font-size="11" fill="var(--accent2)">HELD-OUT SET</text>
+    <text x="446" y="78" font-family="var(--sans)" font-size="14" fill="var(--ink)" font-weight="600">HCR-FlowFISH</text>
+    <g font-family="var(--mono)" font-size="11" fill="var(--dim)">
+      <text x="446" y="102">&gt;325,000 perturbations</text>
+      <text x="446" y="122">ENCODE ENCSR455UGU</text>
+      <text x="446" y="142">Lab B · assay B</text>
+    </g>
+    <path d="M334 96 L 426 96" stroke="var(--warn)" stroke-width="2" marker-end="url(#ar)"/>
+    <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 z" fill="var(--warn)"/></marker></defs>
+    <text x="380" y="86" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--warn)">frozen</text>
+  </svg>
+  <figcaption>The held-out screen is a different laboratory, assay and analysis model — not a random
+  split. That is what makes H2 falsifiable.</figcaption>
+  </figure>
+  <ul class="clean">
+    <li><strong>TSS coordinates</strong> — GENCODE annotations</li>
+    <li><strong>Primary model</strong> — Borzoi or Enformer, open weights</li>
+    <li><strong>Second model</strong> — AlphaGenome, free non-commercial research API</li>
+    <li><strong>Decision layer</strong> — GWAS Catalog / ClinVar, or AlphaGenome Atlas precomputed scores</li>
+  </ul>
+  <div class="fore"><span class="lbl">One open tension — Tarun's call, not a fair rule</span>
+  <p>His own project context authorises TCGA/GDC, GEO, cBioPortal, NCBI/GenBank and IGV.
+  <strong>ENCODE and Zenodo are not on that list.</strong> Both are open and credible and both satisfy
+  CSEF's credible-source requirement, so this is a self-imposed constraint. <span class="tag read">read</span></p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>Every number comes from a public URL anyone can re-download, which is also why the whole thing
+  costs nothing.</p></div>
+</section>
+
+<section class="lv" id="L9" data-narr="The method is a fit and transfer design in six moves. Predict: compute the distance from element midpoint to transcription start site, then score reference sequence against sequence with the element removed. Characterise: on the fitting set only, compute the predicted to measured ratio and regress it on log distance. Fit: isotonic regression, cross-checked with a monotone spline so sparse distance bins cannot manufacture a false pattern. Freeze and transfer: apply the frozen correction to the held-out screen, with no refitting. Control: label shuffle, within-screen split, and global rescale. Bootstrap: confidence intervals on every metric, and a gain whose interval includes zero is reported as unresolved.">
+  <div class="n"><span class="dot"></span>Beat 09 · The approach</div>
+  <h2>Fit, freeze, transfer — in six moves</h2>
+  <figure>
+  <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Six-step pipeline from prediction through bootstrap">
+    <g font-family="var(--mono)" font-size="10">
+      <rect x="10"  y="60" width="108" height="56" rx="8" fill="var(--panel2)" stroke="var(--accent)"/>
+      <text x="64" y="84" text-anchor="middle" fill="var(--accent)">1 PREDICT</text>
+      <text x="64" y="100" text-anchor="middle" fill="var(--dim)">ablate + score</text>
+      <rect x="132" y="60" width="108" height="56" rx="8" fill="var(--panel2)" stroke="var(--accent)"/>
+      <text x="186" y="84" text-anchor="middle" fill="var(--accent)">2 CHARACTERISE</text>
+      <text x="186" y="100" text-anchor="middle" fill="var(--dim)">ratio ~ log dist</text>
+      <rect x="254" y="60" width="108" height="56" rx="8" fill="var(--panel2)" stroke="var(--accent)"/>
+      <text x="308" y="84" text-anchor="middle" fill="var(--accent)">3 FIT</text>
+      <text x="308" y="100" text-anchor="middle" fill="var(--dim)">isotonic</text>
+      <rect x="376" y="60" width="118" height="56" rx="8" fill="var(--panel2)" stroke="var(--warn)" stroke-width="1.8"/>
+      <text x="435" y="84" text-anchor="middle" fill="var(--warn)">4 FREEZE →</text>
+      <text x="435" y="100" text-anchor="middle" fill="var(--dim)">no refitting</text>
+      <rect x="508" y="60" width="108" height="56" rx="8" fill="var(--panel2)" stroke="var(--accent2)"/>
+      <text x="562" y="84" text-anchor="middle" fill="var(--accent2)">5 CONTROL</text>
+      <text x="562" y="100" text-anchor="middle" fill="var(--dim)">3 baselines</text>
+      <rect x="630" y="60" width="120" height="56" rx="8" fill="var(--panel2)" stroke="var(--ok)"/>
+      <text x="690" y="84" text-anchor="middle" fill="var(--ok)">6 BOOTSTRAP</text>
+      <text x="690" y="100" text-anchor="middle" fill="var(--dim)">CIs on all</text>
+    </g>
+    <text x="380" y="30" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--dim)">
+      fitting set only ←——————————————→ held-out set</text>
+    <line x1="10" y1="40" x2="370" y2="40" stroke="var(--accent)" stroke-width="2" opacity=".4"/>
+    <line x1="390" y1="40" x2="750" y2="40" stroke="var(--accent2)" stroke-width="2" opacity=".4"/>
+    <text x="380" y="160" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--dim)">
+      reported: slope → 1 · mean absolute calibration error · Spearman — overall AND per distance decile</text>
+    <text x="380" y="184" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--warn)">
+      controls: label-shuffle (must kill the gain) · within-screen split (ceiling) · global rescale (baseline to beat)</text>
+  </svg>
+  <figcaption>Per-decile reporting matters: a fix that works only in the middle of the distance range
+  would otherwise hide inside an average.</figcaption>
+  </figure>
+  <div class="fore"><span class="lbl">What this forecloses</span>
+  <p>Three specific cheats — a gain that is really an artifact of binning (move 3), a gain that is
+  really overfitting (move 4), and a gain that is really just rescaling everything by a constant (move 5).</p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>Freeze the correction before it ever sees the second dataset, and the second dataset becomes an
+  experiment instead of a victory lap.</p></div>
+</section>
+
+<section class="lv" id="L23" data-narr="One trap inside the method deserves naming, because a sharp judge will find it. Isotonic regression does not find a monotone relationship. It imposes one. Its entire solution space consists of monotone functions, so returning a non-monotone answer is not unlikely, it is structurally impossible. Here is what that means in practice. Take twenty bins of pure noise, with no distance relationship whatsoever, raw Spearman plus zero point one four with a p value of zero point five five, if anything trending slightly upward. Run isotonic regression and it returns a clean monotone decline of twenty percent. Across two thousand noise runs, ninety six percent produced some apparent decline, with a median of thirty three percent. A method that can only produce one answer cannot be evidence for that answer. Now, the monotone spline. It is also monotone constrained, so it does not test monotonicity either, and running it does not escape the circle. What it genuinely tests is whether the shape is an artifact of the estimator. Isotonic produces hard steps wherever noise happened to create a violation, and a spline is smooth and cannot manufacture a cliff. If both show a gentle glide the shape is robust. If isotonic shows a dramatic cliff and the spline shows a smooth slope, that cliff was binning, not biology. So what can actually say no? Two things, and they are already in the plan. The label shuffle control: shuffle the labels, destroy any true relationship, refit, and apply the frozen correction to held-out data. Isotonic will still produce a handsome staircase, but that staircase should produce zero improvement. And bootstrap confidence intervals: if the band at two kilobases overlaps the band at six hundred, no decline has been established whatever the point estimate looks like. The one line version. Isotonic regression tells you what shape the decline has, assuming there is one. The shuffle control and the bootstrap intervals are what tell you whether there is one.">
+  <div class="n"><span class="dot"></span>Beat 09b · The monotone trap <span class="tag v2">new in V3</span></div>
+  <h2>A method that can only give one answer is not evidence for that answer</h2>
+  <p class="lead">Isotonic regression does not <em>find</em> a monotone relationship. It
+  <strong>imposes</strong> one. Its entire solution space consists of monotone functions, so returning
+  a non-monotone answer is not unlikely — it is structurally impossible.</p>
+  <figure>
+  <svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Pure noise fed to isotonic regression returns a descending staircase">
+    <text x="16" y="16" font-family="var(--mono)" font-size="10.5" fill="var(--accent2)">FED PURE NOISE — 20 bins, no relationship at all</text>
+    <line x1="60" y1="150" x2="700" y2="150" stroke="var(--line)" stroke-width="1.4"/>
+    <line x1="60" y1="150" x2="60" y2="36" stroke="var(--line)" stroke-width="1.4"/>
+    <g fill="var(--dim)">
+      <circle cx="90" cy="83" r="3.4"/><circle cx="122" cy="58" r="3.4"/><circle cx="154" cy="69" r="3.4"/>
+      <circle cx="186" cy="120" r="3.4"/><circle cx="218" cy="114" r="3.4"/><circle cx="250" cy="61" r="3.4"/>
+      <circle cx="282" cy="142" r="3.4"/><circle cx="314" cy="65" r="3.4"/><circle cx="346" cy="66" r="3.4"/>
+      <circle cx="378" cy="98" r="3.4"/><circle cx="410" cy="114" r="3.4"/><circle cx="442" cy="115" r="3.4"/>
+      <circle cx="474" cy="118" r="3.4"/><circle cx="506" cy="99" r="3.4"/><circle cx="538" cy="95" r="3.4"/>
+      <circle cx="570" cy="91" r="3.4"/><circle cx="602" cy="50" r="3.4"/><circle cx="634" cy="66" r="3.4"/>
+      <circle cx="666" cy="85" r="3.4"/><circle cx="690" cy="51" r="3.4"/>
+    </g>
+    <polyline points="78,74 170,74 170,95 700,95" fill="none" stroke="var(--accent2)" stroke-width="2.6"/>
+    <text x="196" y="68" font-family="var(--mono)" font-size="10" fill="var(--accent2)">isotonic fit — a confident 20% decline</text>
+    <text x="196" y="112" font-family="var(--mono)" font-size="9" fill="var(--dim)">20 points collapsed into 2 levels</text>
+    <text x="60" y="176" font-family="var(--mono)" font-size="9.5" fill="var(--dim)">raw data: Spearman ρ = +0.141, p = 0.55 — no trend, if anything slightly upward</text>
+    <text x="60" y="194" font-family="var(--mono)" font-size="9.5" fill="var(--warn)">over 2,000 pure-noise runs: 96.2% produced an apparent decline, median 33%</text>
+    <text x="60" y="218" font-family="var(--mono)" font-size="9.5" fill="var(--ok)">measured in this session with scikit-learn, not asserted</text>
+  </svg>
+  <figcaption>The staircase fits noise with R² = 0.081 and still looks, plotted, like a decay curve.
+  That is not a malfunction — it is the method working as designed. <span class="tag read">read</span></figcaption>
+  </figure>
+  <p><strong>Why the staircase appears.</strong> Isotonic runs Pool Adjacent Violators: walk left to
+  right, and wherever a value rises when it should fall, average it with its neighbour.</p>
+  <p>Raw ratios <code>0.80, 0.60, 0.65, 0.45, 0.30, 0.20</code> — the 0.60 → 0.65 is an uptick, so PAVA
+  pools that pair into 0.625 each, giving <code>0.80, 0.625, 0.625, 0.45, 0.30, 0.20</code>. That flat
+  pair <em>is</em> a step, and it exists because one bin was noisy. Step edges land wherever noise
+  created a violation, so their positions carry almost no information.</p>
+  <table>
+    <thead><tr><th>Check</th><th>Can it tell you the shape?</th><th>Can it tell you the decline is real?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Isotonic regression</strong></td><td>Yes — assuming one exists</td>
+          <td><span style="color:var(--accent2)">No. Monotone by construction</span></td></tr>
+      <tr><td><strong>Monotone spline</strong></td><td>Yes — and catches estimator artifacts: a cliff
+          isotonic shows but the spline smooths was binning, not biology</td>
+          <td><span style="color:var(--accent2)">No. Also monotone-constrained</span></td></tr>
+      <tr><td><strong>Label-shuffle control</strong></td><td>—</td>
+          <td><span style="color:var(--ok)">Yes. A correction fitted on shuffled labels must give zero
+          gain on held-out data</span></td></tr>
+      <tr><td><strong>Bootstrap intervals</strong></td><td>—</td>
+          <td><span style="color:var(--ok)">Yes. If the band at 2 kb overlaps the band at 600 kb, no
+          decline is established</span></td></tr>
+    </tbody>
+  </table>
+  <div class="fore"><span class="lbl">The question to have an answer ready for</span>
+  <p><em>“How do you know the monotone fit isn't just an artifact of using a monotone method?”</em>
+  The honest answer: the fit doesn't know. The shuffle control does.</p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>Isotonic regression tells you what shape the decline has, assuming there is one. The controls are
+  what tell you whether there is one.</p></div>
+</section>
+
+<section class="lv" id="L10" data-narr="There is one more layer, and the registered title requires it. The title says disease-causing, so the project has to show that correcting magnitudes changes a decision. Take disease-associated noncoding variants, rank them before and after correction, show which ones move, and show that the promoted variants have independent support. Without this, the project proves a statistical point. With it, the project shows that the statistical point changes an answer somebody would act on.">
+  <div class="n"><span class="dot"></span>Beat 10 · The decision layer</div>
+  <h2>Why the title is allowed to say “disease-causing”</h2>
+  <p>Re-rank disease-associated noncoding variants before and after correction. Show which variants
+  change position. Show that promoted variants have independent support.</p>
+  <p>This is what converts a calibration exercise into a clinical claim — and it is non-optional,
+  because the registered title claims it.</p>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>A better-calibrated number is interesting; a different answer at the top of the list is the result.</p></div>
+</section>
+
+<section class="lv" id="L11" data-narr="Every run emits a signed manifest: data URLs, file hashes, model version, code commit. A third party can reproduce and verify every reported number. In the registered plan this reads like good hygiene. It is actually the component Tarun is most qualified to build, and the connection was sitting unnoticed in his resume. At ZK Hack Montreal in 2024 he won the top project award in the Risc Zero bounty for a zero-knowledge proof system that cryptographically verifies a substring of nucleotides is present inside a larger sequence. That is this layer, a year earlier, in a harder setting.">
+  <div class="n"><span class="dot"></span>Beat 11 · Provenance</div>
+  <h2>The component that cannot fail</h2>
+  <p>Each run emits a signed manifest — data URLs, file hashes, model version, code commit — so a third
+  party can reproduce and verify every reported number.</p>
+  <figure>
+  <svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Run inputs hashed into a signed manifest that a third party verifies">
+    <g font-family="var(--mono)" font-size="10">
+      <rect x="14" y="30" width="150" height="88" rx="8" fill="var(--panel2)" stroke="var(--line)"/>
+      <text x="89" y="52" text-anchor="middle" fill="var(--dim)">RUN INPUTS</text>
+      <text x="89" y="72" text-anchor="middle" fill="var(--ink)">data URLs</text>
+      <text x="89" y="88" text-anchor="middle" fill="var(--ink)">model version</text>
+      <text x="89" y="104" text-anchor="middle" fill="var(--ink)">code commit</text>
+      <path d="M164 74 L 226 74" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar2)"/>
+      <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent)"/></marker></defs>
+      <rect x="232" y="42" width="130" height="64" rx="8" fill="var(--panel2)" stroke="var(--accent)"/>
+      <text x="297" y="68" text-anchor="middle" fill="var(--accent)">HASH + SIGN</text>
+      <text x="297" y="86" text-anchor="middle" fill="var(--dim)">manifest</text>
+      <path d="M362 74 L 424 74" stroke="var(--ok)" stroke-width="2" marker-end="url(#ar3)"/>
+      <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 z" fill="var(--ok)"/></marker></defs>
+      <rect x="430" y="42" width="150" height="64" rx="8" fill="var(--panel2)" stroke="var(--ok)"/>
+      <text x="505" y="68" text-anchor="middle" fill="var(--ok)">THIRD PARTY</text>
+      <text x="505" y="86" text-anchor="middle" fill="var(--dim)">re-runs, verifies</text>
+      <rect x="606" y="42" width="140" height="64" rx="8" fill="none" stroke="var(--accent2)" stroke-dasharray="5 4"/>
+      <text x="676" y="64" text-anchor="middle" fill="var(--accent2)">PRIOR ART</text>
+      <text x="676" y="80" text-anchor="middle" fill="var(--dim)">ZK Hack 2024</text>
+      <text x="676" y="94" text-anchor="middle" fill="var(--dim)">IGV Genomics</text>
+    </g>
+  </svg>
+  <figcaption>Independent of H2: the manifests are verifiable whether or not the correction transfers.</figcaption>
+  </figure>
+  <div class="src">Source: <b>Tarun's own prior work</b> — ZK Hack Montreal 2024, Risc-Zero bounty top
+  project, “IGV Genomics”, $200 <span class="tag read">read</span> (resume).
+  Adjacent <b>ChainAim capability</b>: ZK-PRET proof engine, repo <code>zk-pret-test-v3.x</code> — same
+  move conceptually, <strong>different codebase, nothing here maps to it</strong>
+  <span class="tag inf">inferred</span></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>The one component that cannot fail is the one he has already won an award for.</p></div>
+</section>
+
+<section class="lv" id="L12" data-narr="Is this too hard? Look at it dimension by dimension. Conceptually it is genuinely difficult: calibration versus ranking, monotone regression, cross-assay transfer. But compute cost is near zero, no GPU is needed, the data is all open with no access application, and the fitting set fits in memory. The binding constraint is not science and it is not money. It is Python fluency, which is currently introductory.">
+  <div class="n"><span class="dot"></span>Beat 12 · Complexity versus doability</div>
+  <h2>Hard where it should be, cheap everywhere else</h2>
+  <figure>
+  <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Scorecard of eight dimensions rated low to high">
+    <g font-family="var(--mono)" font-size="11">
+      <text x="14" y="18" fill="var(--dim)">DIMENSION</text>
+      <text x="560" y="18" fill="var(--ok)">LOW</text><text x="700" y="18" fill="var(--accent2)">HIGH</text>
+      <g fill="var(--ink)">
+        <text x="14" y="44">Conceptual difficulty</text>
+        <text x="14" y="70">Compute cost</text>
+        <text x="14" y="96">Data access friction</text>
+        <text x="14" y="122">Dataset size</text>
+        <text x="14" y="148">Implementation difficulty</text>
+        <text x="14" y="174">Novelty risk</text>
+        <text x="14" y="200">Problem clarity</text>
+        <text x="14" y="226">Judge legibility</text>
+      </g>
+      <g>
+        <rect x="300" y="33" width="420" height="14" rx="7" fill="var(--accent2)" opacity=".85"/>
+        <rect x="300" y="59" width="70"  height="14" rx="7" fill="var(--ok)" opacity=".85"/>
+        <rect x="300" y="85" width="70"  height="14" rx="7" fill="var(--ok)" opacity=".85"/>
+        <rect x="300" y="111" width="105" height="14" rx="7" fill="var(--ok)" opacity=".85"/>
+        <rect x="300" y="137" width="340" height="14" rx="7" fill="var(--warn)"/>
+        <rect x="300" y="163" width="230" height="14" rx="7" fill="var(--warn)" opacity=".7"/>
+        <rect x="300" y="189" width="400" height="14" rx="7" fill="var(--accent)" opacity=".85"/>
+        <rect x="300" y="215" width="400" height="14" rx="7" fill="var(--accent)" opacity=".85"/>
+      </g>
+      <text x="648" y="148" fill="var(--warn)" font-size="10">← binding</text>
+    </g>
+  </svg>
+  <figcaption>Blue is good news (clear problem, legible result). Pink is the intended difficulty.
+  Amber is the real constraint.</figcaption>
+  </figure>
+  <p><strong>Why the Python gap is crossable, specifically:</strong></p>
+  <ul class="clean">
+    <li>The statistical core is <strong>library calls, not implementations</strong> —
+      <code>sklearn.isotonic.IsotonicRegression</code>, one <code>scipy.stats</code> call for Spearman,
+      a loop with <code>numpy.random.choice</code> for the bootstrap</li>
+    <li><strong>No model is trained.</strong> Weights are downloaded; AlphaGenome is an HTTP API.
+      No architecture to design, no training loop to debug</li>
+    <li>The real work is <strong>data wrangling</strong> — joining a supplementary table to an ENCODE
+      matrix on genomic coordinates. Tedious, learnable, and where the hours actually go</li>
+    <li>Whole pipeline is on the order of <strong>300 lines</strong> of pandas, scikit-learn and scipy
+      <span class="tag inf">inferred</span></li>
+  </ul>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>The hard part of this project is thinking, and the thinking is already done; what is left is
+  careful bookkeeping on public files.</p></div>
+</section>
+
+<section class="lv" id="L13" data-narr="So why can Tarun do this? Not in general terms, but requirement by requirement. The project needs someone who knows what a CRISPR interference screen physically is. He spent two years research shadowing at the Center for DNA Guided Medicine, a CLIA certified high complexity laboratory, doing nucleic acid extraction, PCR, gel electrophoresis, parallel genotyping and SNP assays. The project needs variant to function biology. He took Introduction to Proteogenomics at IIT Bombay, a third year biotechnology course, and placed in the top two percent. The project needs isotonic regression, calibration error and bootstrap confidence intervals. He took Mathematical Foundations for Machine Learning at the Indian Institute of Science, covering eigenvalues, principal component analysis, Bayes theorem, the central limit theorem and gradient descent, alongside AP Calculus BC.">
+  <div class="n"><span class="dot"></span>Beat 13 · Why Tarun can do this</div>
+  <h2>Requirement by requirement, from the documents</h2>
+  <table>
+    <thead><tr><th>What the project demands</th><th>What he already has</th></tr></thead>
+    <tbody>
+      <tr><td>Know what a CRISPRi screen physically <em>is</em></td>
+          <td><strong>Center for DNA Guided Medicine</strong>, Hartford — 2 years research shadowing in a
+          CLIA-certified high-complexity lab. Nucleic acid extraction, PCR/qPCR/RT-PCR, gel
+          electrophoresis, parallel genotyping, SNP assays, liquid robotics, BD Max</td></tr>
+      <tr><td>Variant-to-function biology</td>
+          <td><strong>Introduction to Proteogenomics</strong>, IIT Bombay (NPTEL), 3rd-year BTech level,
+          <strong>top 2%</strong> — GWAS, genotype–phenotype correlation, RNA-seq, ChIP-seq, methylation,
+          pathway enrichment, GSEA</td></tr>
+      <tr><td>Isotonic regression, calibration error, bootstrap CIs</td>
+          <td><strong>Mathematical Foundations for ML</strong>, Indian Institute of Science (NPTEL) —
+          eigenvalues, PCA, SVD, least squares, Bayes, covariance matrices, CLT, gradients, gradient
+          descent, Taylor approximation, linear and logistic regression. Plus <strong>AP Calculus BC</strong></td></tr>
+      <tr><td>Why a noncoding variant matters clinically</td>
+          <td>Pharmacogenetics case studies in psychiatry and cardiology — <strong>CYP2C19</strong> and
+          CYP2D6 variants altering drug metabolism and dosing</td></tr>
+      <tr><td>The provenance layer</td>
+          <td><strong>ZK Hack Montreal 2024 top project</strong> (Risc-Zero) — ZK verification of
+          nucleotide substring presence</td></tr>
+      <tr><td>GEO handling + statistical testing</td><td>miRcore Computational Biology camp</td></tr>
+      <tr><td>Variant calling from sequencing data</td><td>miRcore Biotechnology Sequencing camp</td></tr>
+      <tr><td>CRISPR-Cas mechanism</td><td>Lawrence Hall of Science — Biotech Engineering &amp;
+          Innovations in Genetics</td></tr>
+      <tr><td>Code structure and discipline</td><td><strong>AP Computer Science A</strong> (Java) —
+          class design, selection and iteration algorithms, arrays, recursion</td></tr>
+      <tr><td>Sustained science judgment</td>
+          <td><strong>Physical Sciences Honors Award</strong>, Newington High School ·
+          <strong>Robert Rosen Memorial Science Award</strong>, Academy of Biomedical Sciences 2023 ·
+          4 years in the Academy since grade 7</td></tr>
+    </tbody>
+  </table>
+  <div class="src">All rows <span class="tag read">read</span> from
+  <code>Tarun_Sathya_Resume_Updated-2.docx</code>, <code>Resume Cut 1</code> and
+  <code>Regeneron Context.txt</code>. Certificate scans have no text layer, so exact award wording and
+  dates remain <span class="tag nr">not read</span>.</div>
+  <div class="fore"><span class="lbl">The non-obvious strength</span>
+  <p>Most entrants in this space are purely computational — they treat a CRISPRi screen as a CSV.
+  Tarun has run PCR, genotyping and SNP assays with his own hands in a CLIA lab. When a judge asks
+  <em>why</em> HCR-FlowFISH and CRISPRi-FlowFISH disagree in ways a global rescale cannot fix, the answer
+  is about assay mechanics — and that is exactly what H2 rests on.</p></div>
+  <div class="fore"><span class="lbl">The aligned mentor, already on his own list</span>
+  <p><strong>Dr. Anshul Kundaje</strong>, Stanford — named in Tarun's own document as steering committee
+  co-chair of the <strong>Impact of Genomic Variation on Function (IGVF)</strong> consortium, which sits
+  directly under sequence-to-function variant-effect prediction. The outreach is a field match, not a
+  cold ask. <span class="tag read">read</span></p></div>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>He has held the pipette that generates this kind of data, topped a third-year university course on
+  the biology, learned the mathematics, and already won a prize for cryptographically proving claims
+  about DNA. The project asks him to connect four things he has, not to acquire a fifth.</p></div>
+</section>
+
+<section class="lv" id="L14" data-narr="What could actually kill this? Five things, named up front. One: H2 fails and the correction does not transfer. That is still a real result if the controls are clean. Two: somebody else publishes the correction first. The 2026 benchmark's second version appeared in mid November, and who wrote it is the highest value unknown in the project. Three: AlphaGenome's terms of use may forbid fitting a model on its outputs, which is why the open-weight models are primary. Four: the Python wall. Five: registration itself, which is due tonight.">
+  <div class="n"><span class="dot"></span>Beat 14 · What could kill it</div>
+  <h2>Named before a reviewer finds them</h2>
+  <div class="kill"><span class="num">1</span><div><strong>H2 fails.</strong> The correction does not
+    transfer. Acknowledged in the plan itself. <strong>Still a publishable negative result</strong> with
+    clean controls — “distance-aware correction does not transfer across assays, and here is the
+    evidence” is a real finding.</div></div>
+  <div class="kill"><span class="num">2</span><div><strong>Someone publishes first.</strong> Zenodo v2
+    landed mid-Nov 2026. Who the authors are, and whether a correction is in progress, is
+    <span class="tag nr">not read</span> — the highest-value unknown in the project.</div></div>
+  <div class="kill"><span class="num">3</span><div><strong>AlphaGenome terms.</strong> Reported terms
+    forbid using outputs to train other models; isotonic regression on its outputs may be covered.
+    Actual Terms of Use <span class="tag nr">not read</span>. Mitigated by making Borzoi/Enformer
+    primary — which also earns the title's model-independence claim.</div></div>
+  <div class="kill"><span class="num">4</span><div><strong>The Python wall.</strong> Coordinate joins
+    between a supplementary table and an ENCODE matrix defeat plenty of graduate students.</div></div>
+  <div class="kill"><span class="num">5</span><div><strong>Registration.</strong> All of the above is
+    moot until two things resolve: did Newington High School register with CSEF before 31 Oct 2026, and
+    which teacher has agreed to advise.</div></div>
+</section>
+
+<section class="lv" id="L15" data-narr="Here are the seven punchlines, collected for the board, the abstract and the ninety second judge pitch. Everyone reported the thermometer was wrong; this recalibrates it and checks the recalibration on a thermometer it has never seen. A model can be right about which switches matter and still be wrong about every switch that matters most. Three generations of papers agree on the diagnosis and none wrote a prescription. A correction that only works where it was fitted is not a correction, it is a memory. Freeze the correction before it sees the second dataset, and the second dataset becomes an experiment instead of a victory lap. A better calibrated number is interesting; a different answer at the top of the list is the result. Spearman asks whether the model put them in the right order; the patient needs to know whether the number is right. And the hard part is thinking, which is done; what remains is careful bookkeeping on public files.">
+  <div class="n"><span class="dot"></span>Beat 15 · The punchlines</div>
+  <h2>Ten lines for the board and the 90-second pitch</h2>
+  <ul class="clean">
+    <li>Everyone reported the thermometer was wrong; this recalibrates it and checks the recalibration
+      on a thermometer it has never seen.</li>
+    <li>A model can be right about which switches matter and still be wrong about every switch that
+      matters most.</li>
+    <li>Three generations of papers agree on the diagnosis and none wrote a prescription.</li>
+    <li>A correction that only works where it was fitted is not a correction, it is a memory.</li>
+    <li>Freeze the correction before it sees the second dataset, and the second dataset becomes an
+      experiment instead of a victory lap.</li>
+    <li>A better-calibrated number is interesting; a different answer at the top of the list is the result.</li>
+    <li><span class="tag v2">new in V2</span> The power and the problem are the same sentence: it
+      needs nothing but the DNA, and it was never taught what happens when you cut the DNA.</li>
+    <li><span class="tag v2">new in V2</span> Spearman asks whether the model put them in the right
+      order. The patient needs to know whether the number is right.</li>
+    <li><span class="tag v2">new in V2</span> The model is not guessing wildly at long range. It is
+      hedging, and a hedge always points toward zero.</li>
+    <li>The hard part is thinking, and the thinking is done; what remains is careful bookkeeping on
+      public files.</li>
+  </ul>
+</section>
+
+<section class="lv" id="L16" data-narr="Finally, what is not known. The author group behind the 2026 benchmark. AlphaGenome's actual terms of use. The exact wording on fifteen credential certificates, which are scanned images with no text layer. The column structures of both screens, confirmed open. Author lists for four references. And one undecided item that shapes everything downstream: which college track is real. This document is written for the AI and computational biomedical framing, because that is what his own cover letter argues for.">
+  <div class="n"><span class="dot"></span>Beat 16 · Not read, and open</div>
+  <h2>The gaps, shown rather than omitted</h2>
+  <ul class="clean">
+    <li><span class="tag nr">not read</span> Author group behind Zenodo 24198935 v2 — the live
+      competitive risk</li>
+    <li><span class="tag nr">not read</span> AlphaGenome Terms of Use, read directly</li>
+    <li><span class="tag nr">not read</span> Exact wording and dates on all 15 credential certificates
+      (scanned images, no text layer)</li>
+    <li><span class="tag nr">not read</span> Fulco supplementary table and ENCSR455UGU column structures</li>
+    <li><span class="tag nr">not read</span> Complete author lists for references 2–6; Gasperini screen
+      citation; ISEF 2027 rules-book research window</li>
+    <li><strong>Open conflict:</strong> volunteer hours, 55 vs 120, between two cuts of the resume</li>
+    <li><strong>Undecided:</strong> CSEF category — life science (judged 11 Mar) vs physical science (12 Mar)</li>
+    <li><strong>Undecided:</strong> college track. Written here for the <strong>AI / computational-biomedical</strong>
+      framing, per the trajectory his own cover letter argues</li>
+  </ul>
+  <div class="punch"><span class="lbl">Punchline</span>
+  <p>An omitted uncertainty reads as a lie once found, so every gap is on the page.</p></div>
+</section>
+
+<footer>
+  <div><strong>V3</strong> · Visual narrative · V1 written 2026-11-30, V2 and V3 2026-12-01 ·
+    Companion text: <code>09-project-case-V1.md</code></div>
+  <div><strong>New in V3:</strong> five further beats — <strong>01b</strong> the spine of the whole
+    argument as one chain, <strong>03a</strong> what “distance” actually means and why it is a proxy,
+    <strong>07b</strong> the three hypotheses worked through with concrete numbers, <strong>07c</strong>
+    the five things H1 can come back as and the control that really decides the project, and
+    <strong>09b</strong> the monotone trap, demonstrated on noise rather than asserted.
+    <strong>Everything in V1 and V2 is carried over unchanged.</strong></div>
+  <div><strong>Added in V2:</strong> three beats — <strong>03b</strong> what a sequence-to-function
+    model is and why “from DNA alone” matters, <strong>04b</strong> what Spearman correlation measures
+    and cannot see, and <strong>04c</strong> why the shortfall grows with distance — plus two further
+    punchlines. <strong>All sixteen V1 beats are carried over unchanged</strong>, with their original
+    ids, so existing narration clips still map.</div>
+  <div>Tarun Sathya · Newington High School · Connecticut Science &amp; Engineering Fair 2027</div>
+  <div>Sources read this session: 11 files in <code>DESIGN\</code>, both resumes, NPTEL relevance note,
+    <code>Regeneron Context.txt</code>, <code>MircoreContext.txt</code>, <code>BerkeleyContext.txt</code>,
+    <code>VERSIONS.md</code>, <code>AUDIO-MANIFEST-SPEC.md</code></div>
+  <div>Claim tags: <span class="tag read">read</span> opened this session ·
+    <span class="tag inf">inferred</span> reasoning on a verified fact ·
+    <span class="tag nr">not read</span> gap left open</div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var beats = Array.prototype.slice.call(document.querySelectorAll('section.lv'));
+  var voiceSel = document.getElementById('voice');
+  var speedSel = document.getElementById('speed');
+  var themeSel = document.getElementById('theme');
+  var playAll  = document.getElementById('playAll');
+  var vstat    = document.getElementById('vstat');
+  var manifest = null, current = null, audio = null, queue = [], running = false;
+
+  var VOICES = [
+    {id:'tarun-a',      label:'Tarun-Voice-1-American · A (as recorded)', real:true},
+    {id:'tarun-b',      label:'Tarun · B (cloned, his accent)',           real:false},
+    {id:'tarun-c',      label:'Tarun · C (cloned, American)',             real:false},
+    {id:'am-synthetic', label:'American synthetic (nobody’s voice)', real:false},
+    {id:'browser',      label:'Browser voice (your OS)',                  real:false}
+  ];
+
+  /* theme */
+  themeSel.onchange = function(){ document.documentElement.setAttribute('data-theme', themeSel.value); };
+  document.documentElement.setAttribute('data-theme','slate');
+
+  function countFor(id){
+    if(id==='browser') return beats.length;
+    if(!manifest || !manifest[id]) return 0;
+    return Object.keys(manifest[id]).length;
+  }
+
+  function buildVoiceMenu(){
+    voiceSel.innerHTML='';
+    VOICES.forEach(function(v){
+      var n = countFor(v.id);
+      var o = document.createElement('option');
+      o.value = v.id;
+      o.textContent = v.label + (v.id==='browser' ? '' :
+        (n ? '  ('+n+' of '+beats.length+' beats)' : '  — not available'));
+      voiceSel.appendChild(o);
+    });
+    voiceSel.value = 'browser';
+    VOICES.some(function(v){ if(v.id!=='browser' && countFor(v.id)>0){ voiceSel.value=v.id; return true; } });
+    reportStatus();
+  }
+
+  function reportStatus(){
+    var id = voiceSel.value, n = countFor(id);
+    var v = VOICES.filter(function(x){return x.id===id;})[0];
+    if(id==='browser'){ vstat.innerHTML = 'Narration: your OS speech voice, all '+beats.length+' beats. <span class="bad">Not anyone’s real voice.</span>'; return; }
+    if(!n){ vstat.innerHTML = 'Narration: <span class="bad">no clips recorded for this voice yet</span> — falling back to the browser voice for every beat.'; return; }
+    var tail = n < beats.length ? ' Beats without a clip fall back to the browser voice for that beat only.' : '';
+    vstat.innerHTML = 'Narration: '+n+' of '+beats.length+' beats have real audio.' +
+      (v && v.real ? ' Voice A is Tarun reading, not a clone.' : ' <span class="bad">Synthetic voice.</span>') + tail;
+  }
+  voiceSel.onchange = reportStatus;
+
+  function stop(){
+    if(audio){ audio.pause(); audio = null; }
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+    if(current) current.classList.remove('playing');
+    current = null;
+  }
+
+  function speakBrowser(text, done){
+    if(!window.speechSynthesis){ done(); return; }
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = parseFloat(speedSel.value);
+    u.onend = done; u.onerror = done;
+    window.speechSynthesis.speak(u);
+  }
+
+  function playBeat(sec, done){
+    stop();
+    current = sec; sec.classList.add('playing');
+    sec.scrollIntoView({behavior:'smooth', block:'start'});
+    var text = sec.getAttribute('data-narr') || '';
+    var id = voiceSel.value;
+    var src = (manifest && manifest[id] && manifest[id][sec.id]) ? manifest[id][sec.id] : null;
+    if(id!=='browser' && src){
+      audio = new Audio(src);
+      audio.playbackRate = parseFloat(speedSel.value);
+      audio.onended = done;
+      audio.onerror = function(){
+        vstat.innerHTML = 'Narration: clip failed to load — <code>'+src+'</code>. Using browser voice for this beat.';
+        speakBrowser(text, done);
+      };
+      audio.play().catch(function(){ speakBrowser(text, done); });
+    } else {
+      speakBrowser(text, done);
+    }
+  }
+
+  function runQueue(){
+    if(!running || !queue.length){ running=false; stop(); playAll.classList.remove('on'); playAll.textContent='▶ Play all'; return; }
+    playBeat(queue.shift(), runQueue);
+  }
+
+  playAll.onclick = function(){
+    if(running){ running=false; queue=[]; stop(); playAll.classList.remove('on'); playAll.textContent='▶ Play all'; return; }
+    queue = beats.slice(); running = true;
+    playAll.classList.add('on'); playAll.textContent='■ Stop';
+    runQueue();
+  };
+
+  /* per-beat play button */
+  beats.forEach(function(sec){
+    var b = document.createElement('button');
+    b.textContent='▶ Play this beat';
+    b.style.marginTop='6px';
+    b.onclick = function(){ running=false; queue=[]; playAll.classList.remove('on'); playAll.textContent='▶ Play all'; playBeat(sec, function(){ stop(); }); };
+    sec.appendChild(b);
+  });
+
+  fetch('audio/manifest.json').then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){ manifest = j; buildVoiceMenu(); })
+    .catch(function(){ manifest = null; buildVoiceMenu(); });
+})();
+</script>
+</body>
+</html>

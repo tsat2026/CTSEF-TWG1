@@ -1,0 +1,16 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.ipynb text eol=lf
+*.html text eol=lf
+*.txt text eol=lf
+*.gz binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.bed text eol=lf
+
+# keep upstream data byte-for-byte (fingerprints in DATA/SOURCE.md)
+DATA/** -text

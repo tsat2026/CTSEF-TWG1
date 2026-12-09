@@ -1,0 +1,39 @@
+# run: python -I scripts/h2b.py   cwd=CTSEFProject   2026-12-09T02:47:42Z   python 3.13.18 pandas 3.0.5 numpy 2.5.3 scipy 1.18.1 sklearn 1.9.1
+========================================================================================
+MODEL Borzoi   fit n=379 (Gasperini)   test n=46 (Fulco, >70kb: 3)
+                                 variant    MACE med_ratio spearman
+                                     raw  2.9886     0.174   0.4679
+global rescale (mean-matched) [BASELINE]  1.5467     0.955   0.4679
+                     distance correction   1.497     0.716   0.4619
+     --- level given to held-out set ---                           
+                  level only [BASELINE2]  1.5849     1.376   0.4679
+                  level + distance SHAPE  1.4389     1.032   0.4619
+  ENDPOINT distance vs global     dMACE -0.0497  95% [-0.1815,+0.0800]  -> INCONCLUSIVE
+  ENDPOINT shape vs level-only    dMACE -0.1460  95% [-0.2749,-0.0197]  -> BEATS
+  SHUFFLE  distance               dMACE median -0.0564 95% [-0.1347,+0.0000] -> FAILS
+  SHUFFLE  shape                  dMACE median -0.0655 95% [-0.1483,-0.0041] -> FAILS
+  median ratio by band (1.00 = perfect):
+ band  n   raw  level_only  level_plus_shape
+<10kb 20 0.349       2.764             1.959
+10-30 17 0.152       1.202             0.888
+30-70  6 0.040       0.316             0.260
+>70kb  3 0.016       0.123             0.187
+========================================================================================
+MODEL AlphaGenome2   fit n=386 (Gasperini)   test n=49 (Fulco, >70kb: 6)
+                                 variant    MACE med_ratio spearman
+                                     raw  1.6024     0.515   0.6486
+global rescale (mean-matched) [BASELINE]  1.3079     0.997   0.6486
+                     distance correction  1.2921     0.715   0.6492
+     --- level given to held-out set ---                           
+                  level only [BASELINE2]  1.3898     1.479   0.6486
+                  level + distance SHAPE  1.2335     1.061   0.6492
+  ENDPOINT distance vs global     dMACE -0.0158  95% [-0.1311,+0.1039]  -> INCONCLUSIVE
+  ENDPOINT shape vs level-only    dMACE -0.1563  95% [-0.2687,-0.0425]  -> BEATS
+  SHUFFLE  distance               dMACE median -0.0394 95% [-0.1091,+0.0005] -> OK (spans 0)
+  SHUFFLE  shape                  dMACE median -0.0787 95% [-0.1785,-0.0062] -> FAILS
+  median ratio by band (1.00 = perfect):
+ band  n   raw  level_only  level_plus_shape
+<10kb 20 0.743       2.137             1.532
+10-30 17 0.329       0.947             0.679
+30-70  6 0.192       0.551             0.453
+>70kb  6 0.147       0.422             0.474

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSEF 2027 Research Plan — Trustworthy Genomic AI</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#fffefb; --panel2:#efece4; --ink:#1a1a18; --dim:#5d5c55;
+  --line:#ddd8cc; --accent:#0f6b8c; --accent2:#a3123f;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --bar:56px;
+}
+html[data-theme="slate"]{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--ink:#e6edf3;--dim:#9aa7b4;
+  --line:#2a3340;--accent:#4cc9f0;--accent2:#f72585}
+html[data-theme="midnight"]{--bg:#0b1020;--panel:#141a2e;--panel2:#1b2340;--ink:#e8ecf8;--dim:#98a2c0;
+  --line:#2b3454;--accent:#7dd3fc;--accent2:#f0abfc}
+html[data-theme="forest"]{--bg:#0c1410;--panel:#14201a;--panel2:#1b2b23;--ink:#e3ece6;--dim:#93a89c;
+  --line:#27392f;--accent:#5eead4;--accent2:#fb7185}
+html[data-theme="sepia"]{--bg:#f4ecdf;--panel:#fdf8ef;--panel2:#ebe0cd;--ink:#2b2318;--dim:#6b5d49;
+  --line:#ddd0b8;--accent:#9a5b1e;--accent2:#9d2235}
+html[data-theme="ink"]{--bg:#fff;--panel:#fff;--panel2:#f5f5f5;--ink:#000;--dim:#444;
+  --line:#bbb;--accent:#000;--accent2:#000}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.68;
+     -webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-wrap:break-word}
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in oklab,var(--bg) 93%,transparent);
+     backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;padding:0 26px;height:var(--bar);display:flex;
+        align-items:center;gap:20px}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+       color:var(--ink);white-space:nowrap;font-weight:600}
+nav{display:flex;gap:17px;overflow-x:auto;scrollbar-width:none;margin-right:auto}
+nav::-webkit-scrollbar{display:none}
+nav a{font-size:13.5px;color:var(--dim);text-decoration:none;white-space:nowrap;padding:3px 0;
+      border-bottom:1.5px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+select{font-family:var(--sans);font-size:12.5px;color:var(--ink);background:var(--panel2);
+       border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:46px 26px 110px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.17em;text-transform:uppercase;
+         color:var(--accent2);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(25px,3.6vw,34px);line-height:1.2;margin:0 0 10px;
+   font-weight:600;letter-spacing:-.01em}
+.meta{font-family:var(--mono);font-size:12px;color:var(--dim);margin:0 0 30px}
+.titlecard{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+           border-radius:0 11px 11px 0;padding:20px 24px;margin:0 0 10px}
+.titlecard .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;
+                color:var(--accent);display:block;margin-bottom:9px}
+.titlecard p{font-family:var(--serif);font-size:19px;font-style:italic;line-height:1.45;margin:0;
+             max-width:none}
+.titlecard .chars{font-family:var(--mono);font-size:11px;font-style:normal;color:var(--dim);
+                  display:block;margin-top:10px}
+h2{font-family:var(--serif);font-size:clamp(19px,2.5vw,24px);margin:54px 0 2px;font-weight:600;
+   padding-top:26px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--bar) + 16px);
+   position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:58px;height:1px;background:var(--accent)}
+.count{font-family:var(--mono);font-size:11px;color:var(--dim);margin:0 0 18px;font-style:italic}
+p{margin:0 0 16px;font-size:16px;max-width:70ch}
+p b.lead{font-weight:650;color:var(--ink)}
+a.cite{color:var(--accent);text-decoration:none;font-variant-numeric:tabular-nums;
+       border-bottom:1px dotted var(--accent);padding:0 1px}
+a.cite:hover{background:var(--panel2)}
+ol.refs{padding-left:26px;margin:14px 0 18px}
+ol.refs li{font-size:14.6px;margin-bottom:12px;color:var(--ink);line-height:1.6;max-width:72ch}
+ol.refs li:target{background:var(--panel2);border-radius:5px;
+                  box-shadow:0 0 0 7px var(--panel2)}
+.closing{font-size:14.6px;color:var(--dim);max-width:72ch}
+footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--line);
+       font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9}
+@media (max-width:760px){ nav{display:none} .wrap{padding:34px 18px 70px} }
+@media print{
+  .bar{display:none} .wrap{padding:0;max-width:none} html{scroll-behavior:auto}
+  body{background:#fff;color:#000;font-size:11pt}
+  h2{break-after:avoid;border-top:1px solid #999} h2::before{background:#000}
+  p,ol.refs li{break-inside:avoid} a.cite{color:#000;border:none}
+  .titlecard{border:1px solid #999;border-left:3px solid #000}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <span class="brand">Research Plan</span>
+  <nav>
+    <a href="#b1">Problem</a><a href="#b2">Hypothesis</a>
+    <a href="#b3">Method</a><a href="#b4">Bibliography</a>
+  </nav>
+  <select id="theme" aria-label="Theme">
+    <option value="paper">Paper</option>
+    <option value="sepia">Sepia</option>
+    <option value="slate">Slate</option>
+    <option value="midnight">Midnight</option>
+    <option value="forest">Forest</option>
+    <option value="ink">Ink (print)</option>
+  </select>
+</div></div>
+
+<div class="wrap">
+<p class="eyebrow">Connecticut Science &amp; Engineering Fair 2027</p>
+<h1>CSEF 2027 Research Plan</h1>
+<p class="meta">2026-11-30</p>
+
+<div class="titlecard">
+  <span class="lbl">Title</span>
+  <p>Trustworthy Genomic AI: Deterministic Correction of Distance-Dependent Error in AI Prediction
+  of Disease-Causing Regulatory Variants, with Independent Validation and Provenance.
+  <span class="chars">176 characters</span></p>
+</div>
+
+<h2 id="b1">Block 1 · Problem or question being addressed</h2>
+<p class="count">267 words</p>
+<p>Most disease-associated genetic variation lies outside genes, in regulatory elements called
+enhancers that can sit hundreds of kilobases from the gene they control. Deciding which noncoding
+variant in a patient's genome matters therefore requires predicting how much an enhancer contributes
+to a gene's expression, not merely whether it does.</p>
+<p>Deep learning models now predict this from DNA sequence alone. The newest, such as AlphaGenome,
+read a megabase and outperform prior models on most variant-effect benchmarks
+<a class="cite" href="#r3">[3]</a>.</p>
+<p>These models share a documented failure. Karollus and colleagues found that Enformer captures
+promoter determinants but misses the causal effects of enhancers, particularly at medium and long
+distances <a class="cite" href="#r2">[2]</a>. Later work reproduced the same distance decay
+independently <a class="cite" href="#r5">[5]</a>. Benchmarking six sequence-to-function models
+against CRISPR interference screens found that all underpredict knockdown magnitude, and that the
+shortfall widens with enhancer-to-gene distance <a class="cite" href="#r6">[6]</a>.</p>
+<p>So the models rank enhancers approximately correctly while systematically shrinking the size of
+their effects.</p>
+<p><b class="lead">Why this matters now.</b> Large budgets now follow a few groups' AI models in
+judging which genetic variants matter. Those verdicts are rarely checked independently. A
+confidently wrong magnitude misdirects patients and research alike. Knowing where they can be
+trusted, and where they cannot, turns that power into dependable medicine.</p>
+<p>Measuring this bias is established. Correcting it is not: the benchmarks quantify the gap and
+stop there. My question is whether the bias can be corrected by a rule that transfers — fitted on
+one laboratory's dataset, then applied unchanged to a dataset produced by a different laboratory
+using a different assay — and whether every number produced can be made reproducible and
+independently checkable.</p>
+
+<h2 id="b2">Block 2 · Hypothesis</h2>
+<p class="count">168 words</p>
+<p><b class="lead">H1. The shortfall is structured, not noise.</b> The discrepancy between predicted
+and measured effect magnitude varies systematically with enhancer-to-transcription-start-site
+distance, and that relationship can be estimated as a monotone function from a single dataset.
+Whether that shortfall is bias or variance is itself a result. This fails if no reliable distance
+dependence survives accounting for measurement error.</p>
+<p><b class="lead">H2. The correction transfers.</b> A distance-aware correction fitted on one
+dataset and applied unchanged to a dataset from a different laboratory using a different assay will
+reduce magnitude error, moving the slope of measured on predicted effects toward 1 and lowering mean
+absolute calibration error. This fails if the correction improves only the dataset it was fitted on.
+The project lives or dies here: a correction can learn one assay's artifacts rather than a property
+of the model.</p>
+<p><b class="lead">H3. Correcting magnitudes does not cost ranking.</b> Spearman correlation between
+predicted and measured effects will not degrade materially after correction. This fails if it does,
+which would make the correction a bad trade.</p>
+
+<h2 id="b3">Block 3 · Method or procedure</h2>
+<p class="count">385 words</p>
+<p>No chemicals, drugs, biological materials, human participants or animals are involved, so
+concentrations and dosages are not applicable. All work is computational, using published
+measurements and public sequence data, performed on a personal computer and on free or low-cost
+hosted computing services.</p>
+<p><b class="lead">Design.</b> A fit-and-transfer test. The correction is estimated on one dataset
+and applied, without refitting, to a second dataset never examined during fitting.</p>
+<p><b class="lead">Datasets.</b> Fitting set: the Fulco et al. CRISPR interference screen with
+flow-sorted RNA fluorescence in situ hybridisation, covering 3,744 candidate element–gene pairs
+across 28 genes in five genomic regions in K562 cells <a class="cite" href="#r1">[1]</a>. Held-out
+set: the HCR-FlowFISH screen, over 325,000 perturbations, released on the ENCODE portal under
+accession ENCSR455UGU <a class="cite" href="#r4">[4]</a>. A different laboratory, assay and analysis
+model, so transfer is tested rather than re-split. Other published screens or assays may be
+substituted if needed.</p>
+<p><b class="lead">Prediction.</b> For each element–gene pair I compute the distance from element
+midpoint to annotated transcription start site using GENCODE annotations, then generate predicted
+effects by scoring reference sequence against sequence with the element ablated. The primary model
+is Borzoi or Enformer, whose weights are openly released; AlphaGenome may serve as a second model
+where its terms of use permit. Model version, output head and run date are recorded.</p>
+<p><b class="lead">Bias characterisation.</b> For the fitting set I compute the predicted-to-measured
+ratio per pair and regress it on log distance, fitting a monotone function by isotonic regression
+with a monotone spline as cross-check, so that sparse distance bins cannot produce non-monotone
+artifacts.</p>
+<p><b class="lead">Correction.</b> Inverting the fitted function gives a multiplicative correction
+depending only on distance.</p>
+<p><b class="lead">Transfer and scoring.</b> The frozen correction is applied to the held-out screen.
+Before and after correction I report the slope of measured on predicted effect, mean absolute
+calibration error, and Spearman rank correlation, overall and within distance bins.</p>
+<p><b class="lead">Controls.</b> A label-shuffle control destroys the distance relationship and
+should remove any gain. A within-screen random-split fit gives the optimistic upper bound. A single
+global rescaling is the naive baseline that the distance-aware correction must beat.</p>
+<p><b class="lead">Uncertainty.</b> Pairs are bootstrapped to give confidence intervals on every
+metric; a gain whose interval includes zero is reported as unresolved.</p>
+<p><b class="lead">Provenance.</b> Each run emits a signed manifest listing data URLs, file hashes,
+model version and code commit, so that a third party can reproduce and verify every reported
+number.</p>
+
+<h2 id="b4">Block 4 · Bibliography</h2>
+<p class="count">153 words. Six references, all peer-reviewed journals or primary repositories.</p>
+<ol class="refs">
+  <li id="r1">Fulco CP, Nasser J, Jones TR, et al. Activity-by-contact model of enhancer–promoter
+    regulation from thousands of CRISPR perturbations. <i>Nature Genetics</i>. 2019;51(12):1664–1669.
+    doi:10.1038/s41588-019-0538-0</li>
+  <li id="r2">Karollus A, Mauermeier T, Gagneur J. Current sequence-based models capture gene
+    expression determinants in promoters but mostly ignore distal enhancers. <i>Genome Biology</i>.
+    2023;24:56. doi:10.1186/s13059-023-02899-9</li>
+  <li id="r3">Avsec Ž, Latysheva N, Cheng J, et al. Advancing regulatory variant effect prediction
+    with AlphaGenome. <i>Nature</i>. 2026;649:1206–1218. doi:10.1038/s41586-025-10014-0</li>
+  <li id="r4">Reilly SK, Gosai SJ, Gutierrez A, et al. Direct characterization of cis-regulatory
+    elements and functional dissection of complex genetic associations using HCR–FlowFISH.
+    <i>Nature Genetics</i>. 2021;53:1166–1176. doi:10.1038/s41588-021-00900-4. Data: ENCODE accession
+    ENCSR455UGU</li>
+  <li id="r5">Toneyan S, Koo PK. Interpreting cis-regulatory interactions from large-scale deep
+    neural networks. <i>Nature Genetics</i>. 2024;56:2517–2527. doi:10.1038/s41588-024-01923-3</li>
+  <li id="r6">Murphy A, Koo PK. Benchmarking sequence-to-function models on distal enhancer effects
+    with CRISPR interference screens. <i>Zenodo</i>. 2026. doi:10.5281/zenodo.24198935</li>
+</ol>
+<p class="closing">All six satisfy CSEF's requirement for credible sources: five journal articles
+and a Zenodo deposit with a persistent identifier.</p>
+
+<footer>Tarun Sathya · Connecticut Science &amp; Engineering Fair 2027</footer>
+</div>
+
+<script>
+(function(){
+  var sel=document.getElementById('theme'),root=document.documentElement;
+  try{var s=localStorage.getItem('csef-plan-theme');if(s){root.setAttribute('data-theme',s);sel.value=s;}}catch(e){}
+  sel.addEventListener('change',function(){
+    root.setAttribute('data-theme',sel.value);
+    try{localStorage.setItem('csef-plan-theme',sel.value);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# run: python -I scripts/h2.py   cwd=CTSEFProject   2026-12-09T02:47:38Z   python 3.13.18 pandas 3.0.5 numpy 2.5.3 scipy 1.18.1 sklearn 1.9.1
+======================================================================================
+MODEL: Borzoi
+  FIT   on Gasperini n=379  distance 1.0-259 kb
+  TEST  on Fulco     n=46  distance 1.3-106 kb
+        Fulco pairs >70kb: 3
+
+  global rescale factor learned on Gasperini: x4.53
+  distance correction range on Fulco: x3.85 to x8.33
+
+                   variant  MACE_log2  median_ratio  slope_meas_on_pred  spearman
+       raw (no correction)     2.9886         0.174               1.845    0.4679
+global rescale  [BASELINE]     1.5651         0.788               0.407    0.4679
+       distance correction     1.4970         0.716               0.478    0.4619
+
+  PRIMARY ENDPOINT  dMACE = MACE(distance) - MACE(global) = -0.0681
+    95% bootstrap CI [-0.1529, +0.0110]  -> INCONCLUSIVE (CI spans 0)
+  SHUFFLE CONTROL   dMACE median -0.0730  95% [-0.1569, -0.0208]  -> CONTROL FAILS
+
+  median ratio by band on the HELD-OUT set (1.00 = perfect):
+ band  n   raw  global_  distance
+<10kb 20 0.349    1.583     1.359
+10-30 17 0.152    0.688     0.616
+30-70  6 0.040    0.181     0.180
+>70kb  3 0.016    0.071     0.130
+======================================================================================
+MODEL: AlphaGenome2
+  FIT   on Gasperini n=386  distance 1.0-504 kb
+  TEST  on Fulco     n=49  distance 1.3-106 kb
+        Fulco pairs >70kb: 6
+
+  global rescale factor learned on Gasperini: x1.17
+  distance correction range on Fulco: x1.37 to x2.78
+
+                   variant  MACE_log2  median_ratio  slope_meas_on_pred  spearman
+       raw (no correction)     1.6024         0.515               0.826    0.6486
+global rescale  [BASELINE]     1.4610         0.603               0.705    0.6486
+       distance correction     1.2921         0.715               0.597    0.6492
+
+  PRIMARY ENDPOINT  dMACE = MACE(distance) - MACE(global) = -0.1688
+    95% bootstrap CI [-0.2618, -0.0731]  -> BEATS baseline
+  SHUFFLE CONTROL   dMACE median -0.1935  95% [-0.2615, -0.1528]  -> CONTROL FAILS
+
+  median ratio by band on the HELD-OUT set (1.00 = perfect):
+ band  n   raw  global_  distance
+<10kb 20 0.743    0.871     1.032
+10-30 17 0.329    0.386     0.458
+30-70  6 0.192    0.225     0.305
+>70kb  6 0.147    0.172     0.320
