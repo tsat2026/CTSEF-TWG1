@@ -100,3 +100,51 @@ Each line below has more than one defensible answer, and each changes the result
   prints counts for all 32, up to 73. The two measures have not been reconciled.
 - ENCFF616PUW and ENCFF080DPJ size and MD5 are unknown; both ENCODE page fetches failed.
 - The project has not been run end to end from a clean clone by a third party.
+
+---
+
+## 8. Added 2026-12-20, later session — factual only
+
+Sections 1-7 above are unchanged. The following are additions, not revisions.
+
+### 8.1 Items now closed
+
+- **Curated vs built counts.** Reconciled exactly; no discrepancy exists. See
+  `analysis/26-count-reconciliation-V1.md`.
+- **Overlap between sources.** Zero shared pairs between the 69, the 56 and Morris's 32.
+
+### 8.2 Items now known to be wrong as previously recorded
+
+- The merged declared test is **125 pairs** (69 + 56) under the filters that built the 69, not
+  the ~172 previously recorded. 172 counts `Significant` rows against a set built on
+  `Regulated`.
+- HCT116 under consistent filters is 20 pairs, 12 beyond 70 kb, median 93 kb, 3 genes — not
+  "40 sig, 29 >70kb, median 142 kb".
+- The two curated benchmark `.tsv.gz` files are present in the repo, not uncommitted.
+
+### 8.3 Addition to section 6, item 5 (bootstrap unit)
+
+Section 6 item 5 offers "by pair or by enhancer". The 56 non-K562 pairs have 54 distinct
+elements and 24 distinct genes; HCT116's 20 pairs measure 3 genes. An enhancer-level resample
+on these pairs is very nearly a pair-level resample. A third option, resampling by gene, is
+therefore available and is not currently listed. No choice is made here.
+
+### 8.4 What ran on 2026-12-20, later session
+
+| What ran | Script | Output |
+|---|---|---|
+| Count reconciliation and overlap check | ad hoc, from the committed benchmark file | `analysis/26-count-reconciliation-V1.md` |
+| Build of 56 non-K562 input tables, 4 runs | `MORRIS/make_morris_inputs.py`, unmodified | `BLIND/inputs_{GM12878,HCT116,Jurkat,WTC11}/` |
+
+### 8.5 Lost, not recovered
+
+The specification-curve work from earlier on 2026-12-20 was never committed and its container
+is gone: `spec_curve.py` and the 48-row `spec_curve_results.csv` no longer exist. The frozen
+Gasperini fit (intercept +2.396636095536679, slope −0.6991691943691843, slope_se
+0.12004789608467711, level_mean −0.6613081270536667, level_median −0.15828877799726554) is
+recorded in a handoff note and is reconstructible. Any re-run is a new run and dated as such.
+
+### 8.6 Still open, unchanged
+
+Section 6's thirteen choices remain blank. Added to them: whether the inclusion criterion is
+`Regulated` or `Significant`, and whether Borzoi is in scope alongside AlphaGenome 2.

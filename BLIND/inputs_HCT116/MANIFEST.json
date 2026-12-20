@@ -1,0 +1,144 @@
+{
+  "created_utc": "2026-12-20T22:53:09+00:00",
+  "script": "make_morris_inputs.py",
+  "args": {
+    "benchmark": "/mnt/user-data/uploads/CTSEF-TWG1/DATA/CRISPR_comparison/resources/crispr_data/EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz",
+    "gene_bounds": "/mnt/user-data/uploads/CTSEF-TWG1/DATA/CRISPR_comparison/resources/genome_annotations/CollapsedGeneBounds.hg38.bed",
+    "dataset_label": "HCT116",
+    "cell_type": "HCT116",
+    "regulated_only": true,
+    "seq_len": 524288,
+    "min_enh_dist": 990,
+    "low_power_col": "PowerAtEffectSize25",
+    "low_power_threshold": 0.5,
+    "tss_source": "collapsed",
+    "exon_source": "ensembl",
+    "ensembl_server": "https://rest.ensembl.org",
+    "ensembl_sleep": 0.1,
+    "ensembl_timeout": 30,
+    "out_dir": "inputs_HCT116"
+  },
+  "counts": {
+    "rows_with_label_and_celltype": 396,
+    "selected_after_regulated_filter": 34,
+    "missing_gene_bounds": 0,
+    "dropped_out_of_window": 14,
+    "dropped_near_promoter": 0,
+    "kept_pairs": 20,
+    "kept_unique_genes": 3,
+    "kept_unique_elements": 20,
+    "kept_low_power_flagged": 0,
+    "max_dist_mismatch_vs_benchmark_bp": 2,
+    "pairs_tss_sources_differ_gt_1kb": 18,
+    "exon_fetch_failures": 0
+  },
+  "dropped": [
+    {
+      "gene": "CCND1",
+      "ensg": "ENSG00000110092",
+      "enh_loc": "chr11:69298418-69298918",
+      "enh_dist": 342437,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "CCND1",
+      "ensg": "ENSG00000110092",
+      "enh_loc": "chr11:69352659-69353159",
+      "enh_dist": 288196,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "KITLG",
+      "ensg": "ENSG00000049130",
+      "enh_loc": "chr12:88925805-88926669",
+      "enh_dist": 345764,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "KITLG",
+      "ensg": "ENSG00000049130",
+      "enh_loc": "chr12:88931434-88932039",
+      "enh_dist": 351263,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "KITLG",
+      "ensg": "ENSG00000049130",
+      "enh_loc": "chr12:88932398-88932898",
+      "enh_dist": 352175,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "KITLG",
+      "ensg": "ENSG00000049130",
+      "enh_loc": "chr12:88934324-88935250",
+      "enh_dist": 354314,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "KITLG",
+      "ensg": "ENSG00000049130",
+      "enh_loc": "chr12:88960042-88961364",
+      "enh_dist": 380230,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "MYC",
+      "ensg": "ENSG00000136997",
+      "enh_loc": "chr8:127214912-127216131",
+      "enh_dist": 520548,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "MYC",
+      "ensg": "ENSG00000136997",
+      "enh_loc": "chr8:127216182-127216682",
+      "enh_dist": 519637,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "MYC",
+      "ensg": "ENSG00000136997",
+      "enh_loc": "chr8:127222542-127223400",
+      "enh_dist": 513098,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "MYC",
+      "ensg": "ENSG00000136997",
+      "enh_loc": "chr8:127225050-127225884",
+      "enh_dist": 510602,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "MYC",
+      "ensg": "ENSG00000136997",
+      "enh_loc": "chr8:127246766-127248045",
+      "enh_dist": 488664,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "MYC",
+      "ensg": "ENSG00000136997",
+      "enh_loc": "chr8:127265431-127267142",
+      "enh_dist": 469783,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "MYC",
+      "ensg": "ENSG00000136997",
+      "enh_loc": "chr8:129710072-129711049",
+      "enh_dist": 1974491,
+      "reason": "outside seq_len//2"
+    }
+  ],
+  "missing_gene_bounds": [],
+  "exon_fetch_failures": [],
+  "sha256": {
+    "EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz": "7783534a5ecd0a3b4bccb1923d60c0507536afb81dc0c886392667df4e5ffd38",
+    "CollapsedGeneBounds.hg38.bed": "d5830e39439f56dd2f3e6f70372673c1d8d9a1a35c898d8810fba1b76adeaa87",
+    "Morris_pairs_hg38.csv": "cd8502b7965992039c99499a6831348c00ccd68ea4bd13fb2cafc88a3f089aec",
+    "Morris_gene_tss_hg38.csv": "7bfbb59a8a71146ac24587fc6538bcd77c6a5f8e5430c01ab418906e613c3158",
+    "Morris_gene_exons_hg38.csv": "0d0088f042e6abf22057fdbd20da6c5aec5737c90f4735aa2903442693f85ec1"
+  }
+}

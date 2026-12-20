@@ -1,0 +1,53 @@
+{
+  "created_utc": "2026-12-20T22:53:32+00:00",
+  "script": "make_morris_inputs.py",
+  "args": {
+    "benchmark": "/mnt/user-data/uploads/CTSEF-TWG1/DATA/CRISPR_comparison/resources/crispr_data/EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz",
+    "gene_bounds": "/mnt/user-data/uploads/CTSEF-TWG1/DATA/CRISPR_comparison/resources/genome_annotations/CollapsedGeneBounds.hg38.bed",
+    "dataset_label": "WTC11_DC_TAP",
+    "cell_type": "WTC11",
+    "regulated_only": true,
+    "seq_len": 524288,
+    "min_enh_dist": 990,
+    "low_power_col": "PowerAtEffectSize25",
+    "low_power_threshold": 0.5,
+    "tss_source": "collapsed",
+    "exon_source": "ensembl",
+    "ensembl_server": "https://rest.ensembl.org",
+    "ensembl_sleep": 0.1,
+    "ensembl_timeout": 30,
+    "out_dir": "inputs_WTC11"
+  },
+  "counts": {
+    "rows_with_label_and_celltype": 1921,
+    "selected_after_regulated_filter": 15,
+    "missing_gene_bounds": 0,
+    "dropped_out_of_window": 1,
+    "dropped_near_promoter": 0,
+    "kept_pairs": 14,
+    "kept_unique_genes": 11,
+    "kept_unique_elements": 13,
+    "kept_low_power_flagged": 0,
+    "max_dist_mismatch_vs_benchmark_bp": 2,
+    "pairs_tss_sources_differ_gt_1kb": 3,
+    "exon_fetch_failures": 0
+  },
+  "dropped": [
+    {
+      "gene": "CEBPB",
+      "ensg": "ENSG00000172216",
+      "enh_loc": "chr20:49888429-49888928",
+      "enh_dist": 301905,
+      "reason": "outside seq_len//2"
+    }
+  ],
+  "missing_gene_bounds": [],
+  "exon_fetch_failures": [],
+  "sha256": {
+    "EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz": "7783534a5ecd0a3b4bccb1923d60c0507536afb81dc0c886392667df4e5ffd38",
+    "CollapsedGeneBounds.hg38.bed": "d5830e39439f56dd2f3e6f70372673c1d8d9a1a35c898d8810fba1b76adeaa87",
+    "Morris_pairs_hg38.csv": "e0100b45317d0e7db9b55fb07bd71245170a620ed300c12212c523af49e942b3",
+    "Morris_gene_tss_hg38.csv": "4d346c20f2085f496f83863bf0fbc40e2b4c327b8ee5f30681e90344e79be1ae",
+    "Morris_gene_exons_hg38.csv": "e9b6b175bdd5c76e7fb69400f69c546807088364fa3a82d49078653856dc60e5"
+  }
+}
