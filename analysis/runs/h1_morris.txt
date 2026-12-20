@@ -1,0 +1,57 @@
+======================================================================================
+Gasperini / AlphaGenome2  (FIT SET)
+  rows=438  usable=438
+  distance kb: min=1.03  median=32.1  max=505.1
+  wrong sign (pred<=0 while measured>0): 52 of 438
+  --- positive-both subset n=386
+  ratio pred/meas median=0.854  -> model predicts ~1.17x too small
+  logratio vs log10(dist): Spearman=-0.169 p=0.000843 | Pearson=-0.285 p=1.22e-08
+  SLOPE=-0.699 +/- 0.120 per decade (p=1.22e-08) -> ratio x0.50 per 10x distance
+                      n  med_kb  med_ratio
+enh_dist                                  
+(1029.999, 7760.0]   97     3.5   0.889860
+(7760.0, 26721.0]    96    16.0   0.910417
+(26721.0, 68633.5]   96    44.9   0.945437
+(68633.5, 504085.0]  97   116.1   0.515732
+  shortfall worsens 1.73x nearest->farthest quartile
+
+======================================================================================
+Fulco / AlphaGenome2  (first test)
+  rows=63  usable=63
+  distance kb: min=1.30  median=14.0  max=105.8
+  wrong sign (pred<=0 while measured>0): 14 of 63
+  --- positive-both subset n=49
+  ratio pred/meas median=0.515  -> model predicts ~1.94x too small
+  logratio vs log10(dist): Spearman=-0.606 p=3.94e-06 | Pearson=-0.609 p=3.35e-06
+  SLOPE=-1.237 +/- 0.235 per decade (p=3.35e-06) -> ratio x0.29 per 10x distance
+                      n  med_kb  med_ratio
+enh_dist                                  
+(1296.999, 4489.0]   13     2.8   0.853510
+(4489.0, 19723.0]    12     8.6   0.705997
+(19723.0, 27414.0]   12    23.7   0.230058
+(27414.0, 105832.0]  12    65.5   0.146664
+  shortfall worsens 5.82x nearest->farthest quartile
+
+======================================================================================
+Morris / AlphaGenome2  (HELD OUT)
+  rows=32  usable=32
+  distance kb: min=3.66  median=52.8  max=249.1
+  wrong sign (pred<=0 while measured>0): 6 of 32
+  --- positive-both subset n=26
+  ratio pred/meas median=0.610  -> model predicts ~1.64x too small
+  logratio vs log10(dist): Spearman=-0.404 p=0.0408 | Pearson=-0.404 p=0.0405
+  SLOPE=-1.024 +/- 0.473 per decade (p=0.0405) -> ratio x0.36 per 10x distance
+                     n  med_kb  med_ratio
+enh_dist                                 
+(3657.999, 13354.0]  7     5.8   1.403107
+(13354.0, 39590.0]   6    31.2   2.061856
+(39590.0, 98648.5]   6    58.8   0.474129
+(98648.5, 249076.0]  7   118.1   0.441954
+  shortfall worsens 3.17x nearest->farthest quartile
+
+======================================================================================
+H1 SUMMARY  (slope < 0 = shortfall worsens with distance)
+set                                       n    slope     se         p     rho    p(rho) med ratio
+Gasperini / AlphaGenome2  (FIT SET)     386   -0.699  0.120  1.22e-08  -0.169  0.000843     0.854
+Fulco / AlphaGenome2  (first test)       49   -1.237  0.235  3.35e-06  -0.606  3.94e-06     0.515
+Morris / AlphaGenome2  (HELD OUT)        26   -1.024  0.473    0.0405  -0.404    0.0408     0.610

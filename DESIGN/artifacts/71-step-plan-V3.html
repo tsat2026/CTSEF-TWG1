@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTSEF-TWG1 — Step Plan V3 (18 Dec 2026)</title>
+<style>
+  :root{
+    --ink:#15191e; --mut:#5c6672; --line:#e2e6ea; --bg:#fbfcfd; --card:#fff;
+    --done:#0f7b4f; --donebg:#e6f4ed; --new:#9a4b00; --newbg:#fdf0e3;
+    --carry:#2b5c9b; --carrybg:#e8f0fa; --block:#9b2226; --blockbg:#fdeaea;
+    --ai:#3a4a7a; --aibg:#eceffa; --man:#7a3a5e; --manbg:#faecf4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
+  h1{font-size:25px;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--mut);font-size:14px}
+  h2{font-size:17px;margin:34px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:26px 0 10px}
+  .note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--new);
+    padding:14px 16px;border-radius:5px;margin:16px 0;font-size:14.5px}
+  .note b{color:var(--new)}
+  .chg{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0;margin:14px 0;overflow:hidden}
+  .chg div{padding:11px 15px;border-bottom:1px solid var(--line);font-size:14.5px}
+  .chg div:last-child{border-bottom:none}
+  .chg .k{font-weight:600}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:14px}
+  th{background:#f3f5f7;text-align:left;padding:9px 11px;font-size:11.5px;
+    text-transform:uppercase;letter-spacing:.05em;color:var(--mut);border-bottom:1px solid var(--line)}
+  td{padding:11px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.n{font-variant-numeric:tabular-nums;font-weight:700;color:var(--mut);width:34px}
+  .chip{display:inline-block;padding:2px 8px;border-radius:11px;font-size:11px;
+    font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+  .c-done{background:var(--donebg);color:var(--done)}
+  .c-new{background:var(--newbg);color:var(--new)}
+  .c-carry{background:var(--carrybg);color:var(--carry)}
+  .c-block{background:var(--blockbg);color:var(--block)}
+  .c-ai{background:var(--aibg);color:var(--ai)}
+  .c-man{background:var(--manbg);color:var(--man)}
+  .why{color:var(--mut);font-size:13px;margin-top:4px}
+  .ver{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .v-y{color:var(--done)} .v-n{color:var(--block)} .v-p{color:var(--new)}
+  .script{background:var(--card);border:1px solid var(--line);border-radius:6px;
+    padding:4px 0;margin:14px 0}
+  .script .s{padding:13px 16px;border-bottom:1px solid var(--line)}
+  .script .s:last-child{border-bottom:none}
+  .script .t{font-weight:700;font-size:13px;margin-bottom:5px}
+  .script p{margin:0;font-size:14.5px;color:#2b333c}
+  .audio{background:var(--blockbg);border:1px solid #f3c9ca;border-radius:6px;
+    padding:14px 16px;margin:14px 0;font-size:14.5px}
+  .audio b{color:var(--block)}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+    color:var(--mut);font-size:12.5px}
+  @media print{body{background:#fff}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Trustworthy Genomic AI — Step Plan V3</h1>
+  <div class="sub">
+    CTSEF-TWG1 &middot; Tarun Sathya &middot; V1 13 Dec &middot; V2 17 Dec &middot; <b>V3 18 Dec 2026, 01:45 ET</b><br>
+    Repo <code>C:\sathya\CHAINAIM3003\mcp-servers\TARUN\RESEARCH\CTSEF-TWG1</code> &middot; main @ fa72615, tag 1.1.0<br>
+    Base: handoff &sect;10 (steps 1&ndash;5) + 8 steps from the 13 Dec novelty check + 7 steps from the 17 Dec repo audit + 8 steps from the 18 Dec AlphaGenome run. All prior content retained.
+  </div>
+</header>
+
+<div class="note">
+  <b>V1 (13 Dec): nothing has been run and the repo is untouched.</b> No file was edited, nothing was
+  downloaded, no commit was made. Every step below is pending unless marked done.
+</div>
+
+<div class="note" style="border-left-color:#9b2226">
+  <b style="color:#9b2226">V2 (17 Dec) &mdash; repo audited directly, four days on. Still nothing run.</b>
+  Read from disk today, not from memory:
+  every directory in the repo is still stamped <b>13 Dec 2026 20:05 ET</b>, the clone time.
+  <code>.git</code> was <em>accessed</em> 17 Dec 00:05 (a git command ran) but nothing was written.
+  There is no <code>HELDOUT/</code> directory and no <code>MORRIS/results/</code> &mdash;
+  <b>the GPU run has not started.</b> <code>.gitignore</code> was read in full and still has
+  <b>no <code>*.hic</code> line</b>. <code>MORRIS/inputs/</code> is built, as the handoff said.
+  <br><br>
+  The refinement you remember is real, but it happened in conversation and in the analysis
+  &mdash; <b>not in files, and not after submission.</b> That gap is what V2 is mostly about.
+</div>
+
+<h2>What changed in this session</h2>
+<div class="chg">
+  <div><span class="k">Core novelty claim is too strong.</span> The handoff says &ldquo;No published work
+    corrects this.&rdquo; Distance-dependent underprediction is now documented prior art. What stays
+    defensible is narrower: a <em>frozen</em> correction, a <em>blind transfer</em> test, and the
+    finding that slope shapes differ between screens.</div>
+  <div><span class="k">H4 was already run &mdash; in 2019.</span> Fulco 2019 Fig. S9 compared ABC with the
+    Contact term replaced by Hi-C loops, contact domains, or distance functions. Distance-only
+    functions nearly matched real Hi-C (0.63&ndash;0.64 vs 0.65 AUPRC).</div>
+  <div><span class="k">But H4's premise is weaker than 2019 implied.</span> That result used 5 kb Hi-C,
+    which cannot resolve sub-5 kb pairs at all. Micro-C later found loops invisible to Hi-C, and
+    ENCODE 4 published motif-resolution Intact Hi-C. <em>So H4's technical premise is more alive;
+    its novelty is more dead.</em></div>
+  <div><span class="k">ENCFF616PUW is the wrong file.</span> It is a 5 kb-era in-situ map. If H4 ever
+    runs, the input should be ENCODE 4 Intact Hi-C or Micro-C for K562. Its size and MD5 were never
+    retrieved &mdash; ENCODE returned a client error on both the file page and its JSON form.</div>
+  <div><span class="k">D3's boundary question is partly pre-empted.</span> A multicenter CRISPRi analysis
+    already reports that 86% of significant CREs sit in the same TAD as their target gene and have
+    larger effect sizes than cross-TAD ones. D3 must now ask a conditional question.</div>
+  <div><span class="k">D1 is crowded.</span> ClinGen-method calibrations of AlphaGenome scores appeared
+    as preprints in Oct 2026. The deeper blocker is data: local-PPV needs pathogenic/benign labels,
+    and CRISPRi pairs have effect sizes, not clinical labels.</div>
+  <div><span class="k">A correction to my own earlier claim.</span> I said the 13 Dec ABC test was
+    &ldquo;almost guaranteed&rdquo; to come back null. That was wrong. Distance explains only ~60% of
+    log ABC's variance; the rest is activity and the per-gene normalizer, which were free to show up.
+    &ldquo;Activity adds nothing beyond distance&rdquo; is a real finding and stands.</div>
+</div>
+
+
+<h2>The finding that matters: the submitted plan no longer matches the project</h2>
+<div class="note" style="border-left-color:#9b2226">
+  <b style="color:#9b2226">Read today from
+  <code>DESIGN\03-research-plan-v5-SUBMITTED.txt</code>.</b> Five material differences between what
+  was submitted to CSEF and what the analysis actually does. This is a compliance question, not a
+  science question, and it outranks every research direction below.
+</div>
+<table>
+  <tr><th>The submitted plan says</th><th>What was actually done</th><th>Severity</th></tr>
+  <tr><td>Fitting set is Fulco's CRISPRi-FlowFISH in K562, 141 pairs at FDR&lt;0.05</td>
+      <td>Fit set switched to <b>Gasperini</b>; Fulco became the <em>test</em> set</td>
+      <td><span class="chip c-block">Material</span></td></tr>
+  <tr><td>Held-out set is the HCR-FlowFISH screen, ENCODE <b>ENCSR455UGU</b></td>
+      <td><b>Never used.</b> Held-out became Fulco, then a planned pool of five K562 screens
+          (Morris, Xie, Klann, Reilly, DC-TAP)</td>
+      <td><span class="chip c-block">Material</span></td></tr>
+  <tr><td>Fit a monotone function by <b>isotonic regression</b> or a comparable estimator,
+          cross-checked with a monotone spline</td>
+      <td>Isotonic <b>rejected</b> &mdash; it failed the shuffle control (71% of span survived for
+          Borzoi, 84% for AG2). Unconstrained <b>linear</b> fit used. No spline cross-check.</td>
+      <td><span class="chip c-new">Defensible</span></td></tr>
+  <tr><td>Of the fitting set, &ldquo;the 109 decreases are modelled, <b>the 32 increases reported
+          separately</b>&rdquo;</td>
+      <td>Wrong-sign pairs are <b>dropped from the analysis entirely</b> &mdash; 17/63 Fulco,
+          38/417 Gasperini for Borzoi</td>
+      <td><span class="chip c-block">Promise unmet</span></td></tr>
+  <tr><td>Primary model is Borzoi or Enformer; AlphaGenome &ldquo;may serve as a second where its
+          terms permit&rdquo;</td>
+      <td>Borzoi and AlphaGenome 2 both reported as co-primary, and the p-values are not corrected
+          for testing two models</td>
+      <td><span class="chip c-new">Needs stating</span></td></tr>
+</table>
+<div class="note">
+  <b>The consequence for D3.</b> The submitted plan already promised that the increases would be
+  reported separately. So characterising the wrong-sign pairs is not an optional new research
+  direction &mdash; <b>it is an unmet commitment in the approved plan.</b> That makes D3 both the
+  most novel direction and the one that closes a compliance gap. It is now the clear first choice
+  for Tarun's own contribution.
+</div>
+<div class="note">
+  <b>Also found:</b> <code>DESIGN\submitted\</code> holds three candidate plan documents
+  (<code>CSEF 2027 Research Plan-v4.docx</code>, the same as <code>.pdf</code>, and
+  <code>03-research-plan-v5-FINAL.pdf</code>) plus
+  <code>Form3-Risk-Assessment-TarunSathya-UNSIGNED-v2.pdf</code>. Two open items follow: which
+  document is operative, and that <b>Form 3 is still unsigned in both versions</b>.
+</div>
+
+<div class="note" style="border-left-color:#0f7b4f">
+  <b style="color:#0f7b4f">V3 &mdash; 18 Dec, 01:40 ET: the project has its first held-out predictions.</b>
+  AlphaGenome 2 ran on all <b>32 Morris pairs</b> through the hosted API, on Colab free tier, with
+  <b>no GPU and no AWS spend</b>. 32:21 runtime, ~61 s/pair. Raw correlations on the held-out screen:
+  Pearson 0.2769 (p=0.125), Spearman 0.3240 (p=0.070).
+  <br><br>
+  <b>What this is not:</b> it is <em>not</em> the H2 test. No corrected prediction, no MACE, no slope,
+  no baseline comparison has been computed. These are raw model-vs-measured correlations only.
+  <br><br>
+  <b>The GPU is still needed</b> &mdash; for Borzoi, which has no API and runs from local weights.
+  Half the blind test is still missing.
+</div>
+
+<div class="note" style="border-left-color:#0f7b4f">
+  <b style="color:#0f7b4f">Update 17 Dec, 23:31 ET &mdash; step 22 cleared.</b> Advisor is updated and
+  no SRC notice is needed. The held-out set therefore stays as the pooled K562 screens, and
+  <b>GPU work is no longer blocked</b>. AWS is being explored first of the three compute options.
+  Two items are <em>not</em> cancelled by this: the deviation log (step 21), because judges read the
+  submitted plan directly, and the wrong-sign report (step 23), because the submitted plan itself
+  promised the increases would be reported separately.
+</div>
+
+
+<h2>Engineering findings from the 18 Dec run</h2>
+<p style="font-size:14.5px;color:#5c6672">Each of these is a real constraint discovered by running the
+thing, not a guess. They belong in the methods section &mdash; they are why the run happened where it did.</p>
+<table>
+  <tr><th>Finding</th><th>Consequence</th></tr>
+  <tr><td><b>pysam cannot build on Windows.</b> It compiles htslib from source and fails on
+      <code>'.' is not recognized as an internal or external command</code>.</td>
+      <td><code>crispri_eval/datasets.py</code> imports pysam at module level, so <b>no model run of any
+      kind &mdash; Borzoi or AlphaGenome &mdash; can happen on the Windows machine.</b> Linux only.</td></tr>
+  <tr><td><b>AlphaGenome client needs Python &ge; 3.11.</b> The local machine has 3.10.4.</td>
+      <td>Second independent reason Windows was out. Colab runs 3.13.18.</td></tr>
+  <tr><td><b>Installing the client upgrades pandas to 3.x.</b></td>
+      <td>Pinned back with <code>pandas&lt;3</code> (resolved 2.3.3). The published fitting-set predictions
+      were produced on pandas 2; running the held-out half on a different major version is an avoidable
+      variable in a reproducibility-focused project.</td></tr>
+  <tr><td><b>Upstream reads the whole genome into RAM.</b>
+      <code>get_genome</code> does <code>f_out.write(f_in.read())</code> &mdash; a single 3.1 GB object.</td>
+      <td>With the default 4 DataLoader workers each doing this, the VM was OOM-killed. Worked around by
+      streaming the decompression with <code>shutil.copyfileobj</code> and running
+      <code>--num_workers 1</code>. <b>A genuine upstream limitation worth reporting.</b></td></tr>
+  <tr><td><b><code>prefetch_factor</code> is passed unconditionally.</b></td>
+      <td>So <code>--num_workers 0</code> raises <code>ValueError</code>; the working setting is
+      <code>--num_workers 1 --prefetch_factor 1</code>.</td></tr>
+  <tr><td><b>AlphaGenome 2 uses a 1,048,576 bp context</b> &mdash; double Borzoi's 524,288.</td>
+      <td>Explains the memory pressure, and is why all 32 Morris pairs fit AG2 while Borzoi's narrower
+      reach excluded 3 of the 35.</td></tr>
+  <tr><td><b>Windows <code>Compress-Archive</code> writes backslash path separators.</b></td>
+      <td>Linux <code>unzip</code> produces flat files named <code>MORRIS\\inputs\\...</code> instead of a
+      tree. Needed a Python unzip that rewrites separators.</td></tr>
+</table>
+
+<h2>Steps</h2>
+
+<h3>Completed</h3>
+<table>
+  <tr><th class="n">#</th><th>Step</th><th>Status</th><th>Who</th></tr>
+  <tr>
+    <td class="n">1</td>
+    <td><b>Novelty check on D1&ndash;D4 before any build</b>
+      <div class="why">Done 13 Dec. Verdicts: D1 crowded &rarr; reword; D2 open &rarr; lead;
+        D3 open but needs conditioning; D4 likely open, lightly checked (one search).</div></td>
+    <td><span class="chip c-done">Done</span></td>
+    <td><span class="chip c-ai">AI</span></td>
+  </tr>
+</table>
+
+<h3>New &mdash; added from this session</h3>
+<table>
+  <tr><th class="n">#</th><th>Step</th><th>Status</th><th>Who</th></tr>
+  <tr><td class="n">2</td>
+    <td><b>Read ENCODE-rE2G Supplementary Note 6 and Fig. 4b</b>
+      <div class="why">The decisive check for whether H4 lives. Papers report &ldquo;3D
+        Contacts/Distance&rdquo; as one lumped category, which hides the exact comparison needed:
+        does measured contact add anything over modelled distance? Do this before any H4 decision.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-ai">AI</span></td></tr>
+  <tr><td class="n">3</td>
+    <td><b>Reword the core novelty claim</b>
+      <div class="why">Replace &ldquo;no published work corrects this&rdquo; with the narrow claim:
+        frozen correction + blind transfer + differing slope shapes. Cite Karollus 2023,
+        Nadal Vidal 2026, Drusinsky &amp; Pollard 2026 as prior art.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">4</td>
+    <td><b>Demote H4 from the critical path; do not download ENCFF616PUW</b>
+      <div class="why">Keep H4 in the record as cited background. Removes the 19 GB download
+        entirely. Revisit only if step 2 shows contact beats distance in rE2G.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">5</td>
+    <td><b>Recondition D3's boundary question</b>
+      <div class="why">Known: cross-TAD pairs have smaller measured effects. So D3 must ask whether
+        the <em>model's sign errors</em> concentrate across boundaries <em>beyond</em> what that
+        effect-size difference already explains.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">6</td>
+    <td><b>Reword D1 and solve the labelled-set problem</b>
+      <div class="why">Narrow the claim to &ldquo;not done for corrected effect-size magnitude on
+        CRISPRi data.&rdquo; Then decide where pathogenic/benign labels would come from &mdash;
+        without them, supporting/moderate/strong has nothing to anchor to.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">7</td>
+    <td><b>Verify the remaining unsourced handoff figures</b>
+      <div class="why">The &gt;70% figure is now confirmed from ABC's own docs. The
+        AUPRC 0.60 / 0.57 / 0.56 line in &sect;6 is still unverified &mdash; find it or flag it.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-ai">AI</span></td></tr>
+  <tr><td class="n">8</td>
+    <td><b>Finish the D4 novelty check</b>
+      <div class="why">Only one search was run. Before committing to BCL11A, check specifically for
+        existing Borzoi or Enformer comparisons against Canver's saturating mutagenesis map.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-ai">AI</span></td></tr>
+  <tr><td class="n">9</td>
+    <td><b>Decide D4's role: correction test or disease anchor</b>
+      <div class="why">Tiling one enhancer tests base-level attribution, not distance-dependent
+        magnitude. Distance barely varies inside a single enhancer, so the correction may not apply.
+        Recommend treating D4 as the disease anchor, not a test of the correction.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+</table>
+
+<h3>Carried from handoff &sect;10 &mdash; unchanged</h3>
+<table>
+  <tr><th class="n">#</th><th>Step</th><th>Status</th><th>Who</th></tr>
+  <tr><td class="n">10</td>
+    <td><b>Add <code>*.hic</code> to .gitignore</b>
+      <div class="why">Still pending. <b>Confirmed 17 Dec by reading the file:</b> <code>.gitignore</code>
+        has no <code>*.hic</code> line. Do this before any Hi-C file can land inside the repo, even
+        though step 4 removes the download from the plan.</div></td>
+    <td><span class="chip c-carry">Carried</span></td><td><span class="chip c-ai">AI</span></td></tr>
+  <tr><td class="n">11</td>
+    <td><b>Verify the MD5 of the already-downloaded ENCFF080DPJ</b>
+      <div class="why">Downloaded 13 Dec; verification never reported back, and still not reported as of
+        17 Dec. Expected MD5 <code>17a4977bb78e267f77199e915ec9243b</code>. Note the file sits
+        outside the repo, so I cannot check it from here. One step at a time, on confirmation.</div></td>
+    <td><span class="chip c-carry">Carried</span></td><td><span class="chip c-man">Manual &mdash; Sathya</span></td></tr>
+  <tr><td class="n">12</td>
+    <td><b>Power simulation</b>
+      <div class="why">Scope changes if H4 is demoted &mdash; the full-contact and loop-yes/no variants
+        may no longer be needed. Re-scope to D2 and D3 on the ~101 blind pairs.</div></td>
+    <td><span class="chip c-carry">Carried</span></td><td><span class="chip c-ai">AI</span></td></tr>
+  <tr><td class="n">13</td>
+    <td><b>Pre-analysis plan &mdash; dated and signed by Mr. Courtemanche before any new run</b>
+      <div class="why">Primary = pooled K562 blind H2. Secondary = H2b cross-cell-type.
+        Exploratory = D3. H4 moves to cited background. Must absorb steps 3, 5, 6.</div></td>
+    <td><span class="chip c-block">Gate</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">14</td>
+    <td><b>Save V12 hub + V3 explainer into the repo; commit and tag 1.2.0</b>
+      <div class="why">Both are still outside the repo. Single-line chained PowerShell, no Claude
+        attribution in the commit.</div></td>
+    <td><span class="chip c-carry">Carried</span></td><td><span class="chip c-ai">AI</span></td></tr>
+</table>
+
+
+<h3>New &mdash; added 17 Dec from the repo audit</h3>
+<table>
+  <tr><th class="n">#</th><th>Step</th><th>Status</th><th>Who</th></tr>
+  <tr><td class="n">20</td>
+    <td><b>Confirm which document is the operative submitted plan</b>
+      <div class="why">Three candidates sit in <code>DESIGN\submitted\</code>. Everything in
+        steps 21&ndash;23 depends on knowing which one CSEF holds. Ask the registration chair if
+        unsure.</div></td>
+    <td><span class="chip c-block">Blocks 21&ndash;23</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">21</td>
+    <td><b>Write a dated deviation log: submitted plan vs actual method</b>
+      <div class="why">One row per difference in the table above, each with the reason and the date
+        decided. This is the document that turns a deviation into documented science rather than a
+        discrepancy a judge finds.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">22</td>
+    <td><b>Ask Mr. Courtemanche whether the deviations need an SRC notice</b>
+      <div class="why"><b>Cleared 17 Dec 2026:</b> Sathya reports the advisor is updated and no SRC
+        notice is needed. <b>Consequence: GPU spend is unblocked</b> &mdash; the pooled K562 held-out
+        set stands, so Morris compute is not at risk of being discarded. Steps 21 and 23 survive this
+        on their own merits (judges read the submitted plan even when the SRC does not act).</div></td>
+    <td><span class="chip c-done">Cleared</span></td><td><span class="chip c-man">Manual &mdash; done</span></td></tr>
+  <tr><td class="n">23</td>
+    <td><b>Reinstate the wrong-sign pairs &mdash; D3 is now required, not optional</b>
+      <div class="why">The submitted plan promised the increases would be reported separately. Report
+        them: count, distance distribution, and whether they concentrate anywhere. This is the one
+        research step runnable today on data already in the repo, with no GPU and no download.</div></td>
+    <td><span class="chip c-new">Do first</span></td><td><span class="chip c-ai">AI</span></td></tr>
+  <tr><td class="n">24</td>
+    <td><b>Get Form 3 signed</b>
+      <div class="why">Both <code>v1</code> and <code>v2</code> in <code>DESIGN\submitted\</code> are
+        still marked UNSIGNED. Needs a wet or digital signature before the fair.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">25</td>
+    <td><b>Decide whether ENCSR455UGU should be restored as the held-out set</b>
+      <div class="why">It is the set the submitted plan names and it was never used. Either restore it
+        or record why the pooled K562 screens replace it. Power was the stated reason &mdash; put that
+        in writing with the numbers (33% Morris alone vs ~82% pooled).</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">26</td>
+    <td><b>Build the held-out scaffolding before any GPU time is bought</b>
+      <div class="why">Nothing exists yet: no <code>HELDOUT/</code> directory, no
+        <code>make_heldout_inputs.py</code>, no <code>heldout_dataset.py</code>,
+        no <code>check_heldout.py</code>. <code>MORRIS/inputs/</code> is built, so wave 0 could smoke-test
+        with <code>--limit 2</code> once a GPU exists. Do not start until step 22 clears.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-ai">AI</span></td></tr>
+</table>
+
+
+<h3>New &mdash; added 18 Dec after the AlphaGenome run</h3>
+<table>
+  <tr><th class="n">#</th><th>Step</th><th>Status</th><th>Who</th></tr>
+  <tr><td class="n">27</td>
+    <td><b>Save the results into the repo and fix <code>.gitignore</code></b>
+      <div class="why"><code>.gitignore</code> currently has <code>MORRIS/results/</code>, written for large
+        Borzoi outputs. These two files are tiny and are the project's first real result &mdash; they must
+        not be ignored. Needs an exception in the <em>same</em> commit, or git silently drops them.</div></td>
+    <td><span class="chip c-new">Do first</span></td><td><span class="chip c-ai">AI</span></td></tr>
+  <tr><td class="n">28</td>
+    <td><b>Commit and tag the first held-out result</b>
+      <div class="why">Single-line chained PowerShell, commits as Tarun, no Claude attribution.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-ai">AI</span></td></tr>
+  <tr><td class="n">29</td>
+    <td><b>Test H1 on Morris independently &mdash; no new compute</b>
+      <div class="why">Does the predicted-to-measured ratio shrink with distance on this screen too? That is
+        a regression on the 32 rows already in hand. <b>An independent replication of H1 on a screen it was
+        never fitted on</b> &mdash; and it needs no GPU, no API, no download.</div></td>
+    <td><span class="chip c-new">Highest value</span></td><td><span class="chip c-ai">AI</span></td></tr>
+  <tr><td class="n">30</td>
+    <td><b>The H2 blind test &mdash; gated on the pre-analysis plan</b>
+      <div class="why">Apply the frozen Gasperini correction unchanged, compute MACE before and after, and
+        compare against the global-rescale baseline. <b>This is the moment the hypothesis passes or fails.</b>
+        Do not run it before the thresholds are written down and the plan is signed &mdash; running it first
+        and setting thresholds after is exactly what a pre-analysis plan exists to prevent.</div></td>
+    <td><span class="chip c-block">Gate: step 13</span></td><td><span class="chip c-man">Manual &mdash; Tarun decides</span></td></tr>
+  <tr><td class="n">31</td>
+    <td><b>Explain the ranking drop: 0.6486 &rarr; 0.3240</b>
+      <div class="why">AG2's Spearman was 0.6486 on Gasperini and is 0.3240 here. Composition is the obvious
+        suspect &mdash; Morris carries 10 pairs beyond 100 kb where prediction is hardest &mdash; but that is a
+        hypothesis, not an answer. Test it by recomputing Spearman within matched distance bands.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-ai">AI</span></td></tr>
+  <tr><td class="n">32</td>
+    <td><b>Run Borzoi on the same 32 Morris pairs &mdash; still needs a GPU</b>
+      <div class="why">Borzoi has no API; it runs from local weights and needs CUDA. H1, H2 and H3 are all
+        reported for both models, so <b>an AlphaGenome-only held-out test covers half the claim.</b>
+        Colab paid GPU or AWS g5, same Linux setup as tonight.</div></td>
+    <td><span class="chip c-new">Needs GPU</span></td><td><span class="chip c-ai">AI + manual launch</span></td></tr>
+  <tr><td class="n">33</td>
+    <td><b>Build inputs for the other 69 K562 pairs</b>
+      <div class="why">Xie 36, Klann 16, Reilly 8, DC-TAP 9. Morris 32 + these = the ~101-pair pooled primary
+        test. Power is ~33% with Morris alone versus ~82% pooled &mdash; tonight's p=0.070 is what 33% power
+        looks like. Generalise <code>make_morris_inputs.py</code> with <code>--dataset</code>.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-ai">AI</span></td></tr>
+  <tr><td class="n">34</td>
+    <td><b>Record the environment in the provenance manifest</b>
+      <div class="why">pandas 2.3.3, Python 3.13.18, alphagenome client version, <code>--api_model_version
+        ALL_FOLDS</code>, condition <code>EFO:0002067</code>, upstream commit <code>3628b604</code>. The
+        submitted plan promises &ldquo;a signed manifest ... so a third party can reproduce every number.&rdquo;
+        The runner already writes some of this; check it captured all of it.</div></td>
+    <td><span class="chip c-new">New</span></td><td><span class="chip c-ai">AI</span></td></tr>
+</table>
+
+<h3>Ownership &mdash; handoff &sect;8, unchanged</h3>
+<table>
+  <tr><th class="n">#</th><th>Step</th><th>Status</th><th>Who</th></tr>
+  <tr><td class="n">15</td><td>Redo the core H1 regression by hand in Excel on ~20 Gasperini rows
+    (slope should come out near &minus;0.64)</td>
+    <td><span class="chip c-carry">Carried</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">16</td><td>Write the pre-analysis plan in his own words, with his own choices</td>
+    <td><span class="chip c-carry">Carried</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">17</td><td>Keep a dated decision notebook</td>
+    <td><span class="chip c-carry">Carried</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">18</td><td>Pick ONE of D1&ndash;D4 as his contribution <span class="why"
+    style="display:inline">&mdash; current recommendation: D2 + D3, with D4 as disease anchor</span></td>
+    <td><span class="chip c-carry">Carried</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+  <tr><td class="n">19</td><td>Disclose AI assistance accurately on ISEF Form 2A</td>
+    <td><span class="chip c-carry">Carried</span></td><td><span class="chip c-man">Manual &mdash; Tarun</span></td></tr>
+</table>
+
+<h2>Citation ledger</h2>
+<table>
+  <tr><th>Claim</th><th>Source</th><th>Checked</th></tr>
+  <tr><td>Power law explains &gt;70% of variance in Hi-C (in situ, 5 kb) and is sufficient for good
+    performance, especially short-range</td><td>ABC documentation, Detailed Methods</td>
+    <td><span class="ver v-y">Verified</span></td></tr>
+  <tr><td>Power law explains 69% of the variance of Hi-C contact frequency</td>
+    <td>Fulco 2019, supplement</td><td><span class="ver v-y">Verified</span></td></tr>
+  <tr><td>Contact term replaced by loops / domains / distance functions; 0.63 and 0.64 vs 0.65 AUPRC</td>
+    <td>Fulco 2019, Fig. S9 + Supp. Note 4</td><td><span class="ver v-y">Verified</span></td></tr>
+  <tr><td>Hi-C matrix may be substituted with an averaged matrix or a distance&ndash;contact function</td>
+    <td>Fulco 2019, via Bioinformatics 2023 review</td><td><span class="ver v-y">Verified</span></td></tr>
+  <tr><td>86% of significant CREs are in the same TAD as their target gene, with larger effect sizes
+    than cross-TAD</td><td>Multicenter integrated analysis of noncoding CRISPRi screens,
+    Nat Methods 2024</td><td><span class="ver v-y">Verified</span></td></tr>
+  <tr><td>Top feature categories are 3D Contacts/Distance and Enhancer Activity</td>
+    <td>ENCODE-rE2G, Nature 2026, Extended Data</td><td><span class="ver v-y">Verified</span></td></tr>
+  <tr><td>Enformer strongly underestimates the enhancer's importance for gene expression</td>
+    <td>Karollus et al., Genome Biology 2023, Fig. 5</td><td><span class="ver v-y">Verified</span></td></tr>
+  <tr><td>Models often fail to predict the correct direction of effect (across individuals)</td>
+    <td>Nat Genet 2023, s41588-023-01574-w</td><td><span class="ver v-y">Verified</span></td></tr>
+  <tr><td>AlphaGenome miscalibration tracks distance to TSS, &rho; = &minus;0.80</td>
+    <td>Nadal Vidal, Preprints.org July 2026</td>
+    <td><span class="ver v-p">Preprint, not peer-reviewed</span></td></tr>
+  <tr><td>AlphaGenome underestimates causal variants; underestimated ones enriched far from target gene</td>
+    <td>Drusinsky &amp; Pollard, NeurIPS 2026</td><td><span class="ver v-p">Abstract only</span></td></tr>
+  <tr><td>ClinGen-method calibration of AlphaGenome for six non-coding classes</td>
+    <td>Two preprints, Oct 2026</td><td><span class="ver v-p">Preprint, not peer-reviewed</span></td></tr>
+  <tr><td>Micro-C found ~20,000 loops invisible to Hi-C, many enhancer&ndash;promoter</td>
+    <td>Commercial method-selection guide</td>
+    <td><span class="ver v-n">Secondary source &mdash; needs primary</span></td></tr>
+  <tr><td>CTCF insulator barrier counts used as an rE2G feature</td>
+    <td>Third-party ENCODE 4 summary page</td>
+    <td><span class="ver v-n">Secondary source &mdash; needs primary</span></td></tr>
+  <tr><td>K562 AUPRC 0.60 cell-type Hi-C / 0.57 avg Hi-C / 0.56 power law</td>
+    <td>Handoff &sect;6, attributed to ABC docs</td>
+    <td><span class="ver v-n">Not verified</span></td></tr>
+  <tr><td>ENCFF616PUW file size and MD5</td><td>ENCODE file page</td>
+    <td><span class="ver v-n">Not retrieved &mdash; client error</span></td></tr>
+  <tr><td>Repo untouched since the 13 Dec 20:05 clone; no HELDOUT/, no MORRIS/results/;
+    .gitignore has no *.hic</td><td>Read from disk, 17 Dec 2026</td>
+    <td><span class="ver v-y">Verified</span></td></tr>
+  <tr><td>Submitted plan names Fulco as fitting set, ENCSR455UGU as held-out, isotonic regression,
+    and the 32 increases &ldquo;reported separately&rdquo;</td>
+    <td>DESIGN\03-research-plan-v5-SUBMITTED.txt, read in full 17 Dec</td>
+    <td><span class="ver v-y">Verified</span></td></tr>
+  <tr><td>Form 3 risk assessment still unsigned in v1 and v2</td>
+    <td>Filenames in DESIGN\submitted\, 17 Dec</td>
+    <td><span class="ver v-y">Verified (filename)</span></td></tr>
+  <tr><td>Which of the three plan documents CSEF actually holds</td><td>&mdash;</td>
+    <td><span class="ver v-n">Unknown</span></td></tr>
+  <tr><td>AlphaGenome 2 on 32 Morris pairs: Pearson 0.2769 (p=0.125), Spearman 0.3240 (p=0.070);
+    32:21 runtime; condition EFO:0002067; 12 tracks (9 measured, 3 imputed)</td>
+    <td>Run output, 18 Dec 2026, Colab</td><td><span class="ver v-y">Verified (own run)</span></td></tr>
+  <tr><td>pysam cannot build on Windows; AlphaGenome client needs Python &ge;3.11;
+    upstream get_genome reads 3.1 GB into RAM</td>
+    <td>Run errors and upstream source, read 17&ndash;18 Dec</td>
+    <td><span class="ver v-y">Verified</span></td></tr>
+  <tr><td>Whether the 0.6486 &rarr; 0.3240 Spearman drop is distance composition or a real
+    cross-screen difference</td><td>&mdash;</td><td><span class="ver v-n">Untested</span></td></tr>
+</table>
+
+<h2>Narration script</h2>
+<div class="audio">
+  <b>No audio attached.</b> This session has no speech-synthesis tool, and the connector directory
+  shows ElevenLabs as not installed. Voice C is a clone held in that account, so it also needs its
+  voice ID. The script below is the text to be read; the audio slot stays empty rather than mocked.
+</div>
+<div class="script">
+  <div class="s"><div class="t">Opening</div><p>This is the step plan for the Trustworthy Genomic AI
+    project, as it stands on the thirteenth of December. Nothing has been run yet and the repository
+    has not been touched. One step is finished, eight are new, and ten carry over unchanged.</p></div>
+  <div class="s"><div class="t">Step 1 &mdash; the novelty check</div><p>The first step was to check
+    whether anyone had already done the four research directions. The answer changed the project.
+    The claim that no published work corrects distance-dependent underprediction is too strong. Three
+    separate groups have now documented that underprediction. What remains genuinely new is narrower:
+    freezing a correction, testing it blind on a second screen, and finding that the slope shapes
+    differ between screens.</p></div>
+  <div class="s"><div class="t">Steps 2 to 4 &mdash; the folding hypothesis</div><p>The hypothesis about
+    three-dimensional folding turned out to have been tested in two thousand nineteen, by the same
+    paper that produced the dataset being used. Replacing distance with real contact data barely
+    changed performance. But that test used five-kilobase data, which cannot see short-range contacts
+    at all, and better data has since appeared. So the idea is more alive technically and more crowded
+    for novelty. The decision waits on reading one supplementary analysis from the ENCODE successor
+    model. Meanwhile the nineteen-gigabyte download comes off the plan, because that file is from the
+    wrong era anyway.</p></div>
+  <div class="s"><div class="t">Steps 5 and 6 &mdash; sharpening two directions</div><p>The direction
+    about wrong-sign predictions needs a sharper question, because it is already known that pairs
+    crossing a boundary have smaller measured effects. The question has to be whether the model's sign
+    errors concentrate across boundaries beyond what that already explains. The clinical calibration
+    direction needs a different fix: it requires variants labelled pathogenic or benign, and the
+    current data has effect sizes instead.</p></div>
+  <div class="s"><div class="t">Steps 7 to 9 &mdash; finishing the checks</div><p>One figure carried in
+    the handoff is now confirmed from the primary source. Another is still unverified and should be
+    found or flagged. The fourth research direction was only checked once and needs a proper search.
+    And a decision is needed on whether the sickle-cell work tests the correction or simply anchors the
+    project to a real therapy &mdash; the recommendation is the second.</p></div>
+  <div class="s"><div class="t">Steps 10 to 14 &mdash; the carried work</div><p>The gitignore line is
+    still missing. The checksum of the already-downloaded file was never reported back. The power
+    simulation needs rescoping. The pre-analysis plan must be dated and signed before any new run, and
+    it has to absorb the rewording from steps three, five and six. Finally, two artifacts are still
+    outside the repository and need saving and tagging.</p></div>
+  <div class="s"><div class="t">Steps 15 to 19 &mdash; ownership</div><p>These stay with Tarun. Redo the
+    core regression by hand. Write the plan in his own words. Keep a dated decision notebook. Pick one
+    direction as his own contribution. And disclose the AI assistance accurately on the entry form.</p></div>
+  <div class="s"><div class="t">Close of V1</div><p>The single blocking item is the pre-analysis plan. Nothing
+    new should run before it is signed.</p></div>
+  <div class="s"><div class="t">V2 opening &mdash; four days later</div><p>Four days have passed and the
+    repository has not changed. Every folder still carries the timestamp of the clone. There is no
+    results folder and no held-out folder, so the compute run never started. The ignore file still
+    does not mention folding files. The download checksum was never reported.</p></div>
+  <div class="s"><div class="t">V2 &mdash; what the audit found</div><p>Reading the submitted research plan
+    against what the analysis actually does turned up five differences. The plan says the correction
+    is fitted on one screen; the work fits it on a different one. The plan names a specific held-out
+    screen that was never used. The plan specifies a particular curve-fitting method that was later
+    rejected for failing its own control. The plan promises that the predictions pointing the wrong
+    way would be reported separately, and they are currently dropped. And the plan names one primary
+    model where two are now reported.</p></div>
+  <div class="s"><div class="t">V2 &mdash; why that is good news</div><p>Four of those five are defensible,
+    because each was decided for a reason that can be written down and dated. The fifth is different:
+    the promise to report the wrong-direction predictions is unmet. That turns the most interesting
+    research direction into an obligation, which is the cleanest possible position to be in. It needs
+    no graphics card, no download, and no new data.</p></div>
+  <div class="s"><div class="t">V3 &mdash; the first held-out result</div><p>On the eighteenth of December the
+    model ran on all thirty-two held-out pairs through the hosted interface, on a free cloud notebook, with no
+    graphics card and no cloud spending. It took thirty-two minutes. The raw agreement between prediction and
+    measurement came out around a third, which is not statistically significant at this sample size.</p></div>
+  <div class="s"><div class="t">V3 &mdash; what it does and does not settle</div><p>It settles that the pipeline
+    works end to end on a screen the correction has never seen. It settles nothing about the hypothesis itself,
+    because the correction has not yet been applied and the error measure has not been computed. It also leaves
+    half the claim untested, because the second model has no hosted interface and still needs a graphics card.</p></div>
+  <div class="s"><div class="t">V3 close</div><p>The next genuinely new result costs nothing: testing whether the
+    distance pattern reappears on this screen, using only the numbers already in hand. The decisive test, the one
+    that passes or fails the hypothesis, waits for the plan to be signed.</p></div>
+  <div class="s"><div class="t">V2 close</div><p>The order is now: confirm which plan document is
+    operative, write the deviation log, take it to the advisor, and in parallel report the
+    wrong-direction pairs. Nothing involving a graphics card should be bought until the advisor has
+    seen the deviation log.</p></div>
+</div>
+
+<footer>
+  Step Plan V3 &middot; all V1 and V2 content and all prior content from handoff &sect;&sect;8 and 10 retained,
+  new steps added on top.
+  Claims marked not verified have not been read at their primary source. No files were edited and no
+  commands were run to produce this page.
+</footer>
+
+</div>
+</body>
+</html>
