@@ -1,0 +1,88 @@
+{
+  "created_utc": "2026-12-20T23:27:05+00:00",
+  "script": "make_morris_inputs.py",
+  "args": {
+    "benchmark": "/mnt/user-data/uploads/CTSEF-TWG1/DATA/CRISPR_comparison/resources/crispr_data/EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz",
+    "gene_bounds": "/mnt/user-data/uploads/CTSEF-TWG1/DATA/CRISPR_comparison/resources/genome_annotations/CollapsedGeneBounds.hg38.bed",
+    "dataset_label": "Xie",
+    "cell_type": "K562",
+    "regulated_only": true,
+    "seq_len": 524288,
+    "min_enh_dist": 990,
+    "low_power_col": "PowerAtEffectSize25",
+    "low_power_threshold": 0.5,
+    "tss_source": "collapsed",
+    "exon_source": "ensembl",
+    "ensembl_server": "https://rest.ensembl.org",
+    "ensembl_sleep": 0.1,
+    "ensembl_timeout": 30,
+    "out_dir": "inputs_Xie"
+  },
+  "counts": {
+    "rows_with_label_and_celltype": 441,
+    "selected_after_regulated_filter": 42,
+    "missing_gene_bounds": 0,
+    "dropped_out_of_window": 6,
+    "dropped_near_promoter": 0,
+    "kept_pairs": 36,
+    "kept_unique_genes": 21,
+    "kept_unique_elements": 31,
+    "kept_low_power_flagged": 2,
+    "max_dist_mismatch_vs_benchmark_bp": 2,
+    "pairs_tss_sources_differ_gt_1kb": 1,
+    "exon_fetch_failures": 0
+  },
+  "dropped": [
+    {
+      "gene": "AUNIP",
+      "ensg": "ENSG00000127423",
+      "enh_loc": "chr1:26377452-26379163",
+      "enh_dist": 518849,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "TMEM54",
+      "ensg": "ENSG00000121900",
+      "enh_loc": "chr1:31928713-31929213",
+      "enh_dist": 972477,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "ZNF276",
+      "ensg": "ENSG00000158805",
+      "enh_loc": "chr16:88769534-88771459",
+      "enh_dist": 950489,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "STXBP5",
+      "ensg": "ENSG00000164506",
+      "enh_loc": "chr6:146875908-146877348",
+      "enh_dist": 327730,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "MYC",
+      "ensg": "ENSG00000136997",
+      "enh_loc": "chr8:128044629-128045447",
+      "enh_dist": 308969,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "MSN",
+      "ensg": "ENSG00000147065",
+      "enh_loc": "chrX:66005342-66006525",
+      "enh_dist": 338289,
+      "reason": "outside seq_len//2"
+    }
+  ],
+  "missing_gene_bounds": [],
+  "exon_fetch_failures": [],
+  "sha256": {
+    "EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz": "7783534a5ecd0a3b4bccb1923d60c0507536afb81dc0c886392667df4e5ffd38",
+    "CollapsedGeneBounds.hg38.bed": "d5830e39439f56dd2f3e6f70372673c1d8d9a1a35c898d8810fba1b76adeaa87",
+    "Morris_pairs_hg38.csv": "42df6217c47cbbf1cc81e7ba72a773fce3e3e38c4aad12c49d5578ad3609d6b5",
+    "Morris_gene_tss_hg38.csv": "d8689735965a5d808c328cdd0124421c8b6a85b34532cc4d254b3881b1043610",
+    "Morris_gene_exons_hg38.csv": "afb14642839de82120a10eec266f3234d078c96ac7f534a860863ac4dc90322b"
+  }
+}

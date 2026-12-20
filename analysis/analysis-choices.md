@@ -148,3 +148,30 @@ recorded in a handoff note and is reconstructible. Any re-run is a new run and d
 
 Section 6's thirteen choices remain blank. Added to them: whether the inclusion criterion is
 `Regulated` or `Significant`, and whether Borzoi is in scope alongside AlphaGenome 2.
+
+### 8.7 ENCSR455UGU — the registered held-out set, still unresolved
+
+`DESIGN/03-research-plan-v5-SUBMITTED.txt` names the held-out set as "the HCR-FlowFISH screen,
+ENCODE accession ENCSR455UGU". It has never been obtained and no swap decision is recorded.
+
+Verified: the string ENCSR455UGU appears in exactly one file in this repository — this one. The
+curated benchmark carries no ENCODE accessions; its `Reference` column holds publication
+strings only (Reilly et al. 2021, Klann et al. 2021, Xie et al. 2019, Ray et al. 2025,
+Guckelberger et al. 2024, Nasser et al. 2021, Morris et al. 2023).
+
+Not verified: section 5 of this file records ENCSR455UGU as having "8 in benchmark", which is
+exactly the Reilly count. If HCR-FlowFISH corresponds to Reilly et al. 2021, the registered
+held-out set is already inside the 69 as its curated 8 pairs. An attempt to confirm this
+against `encodeproject.org/experiments/ENCSR455UGU/` on 2026-12-20 returned a client error and
+retrieved nothing. The correspondence is therefore **unconfirmed and must not be asserted**
+until the ENCODE record is read directly.
+
+Note the interaction with section 6 item 3: all 8 Reilly pairs are flagged low-power. If
+low-power pairs are excluded, the Reilly screen is removed in full. See
+`analysis/28-blind-69-rebuild-V1.md` section 4.
+
+### 8.8 The blind set is now complete in the repository
+
+The 69 K562 pairs were rebuilt and committed; all eight screens are now under `BLIND/`.
+125 pairs, 72 distinct genes, 117 distinct elements, 23 low-power flagged, 35 beyond 70 kb.
+No model has been run on any of them. See `analysis/28-blind-69-rebuild-V1.md`.

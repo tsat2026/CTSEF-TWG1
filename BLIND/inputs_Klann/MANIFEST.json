@@ -1,0 +1,81 @@
+{
+  "created_utc": "2026-12-20T23:27:36+00:00",
+  "script": "make_morris_inputs.py",
+  "args": {
+    "benchmark": "/mnt/user-data/uploads/CTSEF-TWG1/DATA/CRISPR_comparison/resources/crispr_data/EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz",
+    "gene_bounds": "/mnt/user-data/uploads/CTSEF-TWG1/DATA/CRISPR_comparison/resources/genome_annotations/CollapsedGeneBounds.hg38.bed",
+    "dataset_label": "Klann",
+    "cell_type": "K562",
+    "regulated_only": true,
+    "seq_len": 524288,
+    "min_enh_dist": 990,
+    "low_power_col": "PowerAtEffectSize25",
+    "low_power_threshold": 0.5,
+    "tss_source": "collapsed",
+    "exon_source": "ensembl",
+    "ensembl_server": "https://rest.ensembl.org",
+    "ensembl_sleep": 0.1,
+    "ensembl_timeout": 30,
+    "out_dir": "inputs_Klann"
+  },
+  "counts": {
+    "rows_with_label_and_celltype": 33,
+    "selected_after_regulated_filter": 21,
+    "missing_gene_bounds": 0,
+    "dropped_out_of_window": 5,
+    "dropped_near_promoter": 0,
+    "kept_pairs": 16,
+    "kept_unique_genes": 15,
+    "kept_unique_elements": 15,
+    "kept_low_power_flagged": 11,
+    "max_dist_mismatch_vs_benchmark_bp": 2,
+    "pairs_tss_sources_differ_gt_1kb": 9,
+    "exon_fetch_failures": 0
+  },
+  "dropped": [
+    {
+      "gene": "MRPL4",
+      "ensg": "ENSG00000105364",
+      "enh_loc": "chr19:10934951-10936375",
+      "enh_dist": 683699,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "ADGRE2",
+      "ensg": "ENSG00000127507",
+      "enh_loc": "chr19:14355708-14356714",
+      "enh_dist": 422330,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "STX18",
+      "ensg": "ENSG00000168818",
+      "enh_loc": "chr4:5003097-5003889",
+      "enh_dist": 461427,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "GMPR",
+      "ensg": "ENSG00000137198",
+      "enh_loc": "chr6:15299497-15299997",
+      "enh_dist": 938833,
+      "reason": "outside seq_len//2"
+    },
+    {
+      "gene": "DOLPP1",
+      "ensg": "ENSG00000167130",
+      "enh_loc": "chr9:129742911-129743411",
+      "enh_dist": 662057,
+      "reason": "outside seq_len//2"
+    }
+  ],
+  "missing_gene_bounds": [],
+  "exon_fetch_failures": [],
+  "sha256": {
+    "EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz": "7783534a5ecd0a3b4bccb1923d60c0507536afb81dc0c886392667df4e5ffd38",
+    "CollapsedGeneBounds.hg38.bed": "d5830e39439f56dd2f3e6f70372673c1d8d9a1a35c898d8810fba1b76adeaa87",
+    "Morris_pairs_hg38.csv": "2f1341af2e66c9a3783ffa669600507bb266a56dbb948fab9d304e930a881c38",
+    "Morris_gene_tss_hg38.csv": "58ba0da33693b2b6a9810bf39c98791f9caa8d2948998bb98263ada4dfeb7b9f",
+    "Morris_gene_exons_hg38.csv": "5fef0c1f1bcc764773b9c68585ff3bba2be93299a9cb314e246fe7329ba2323c"
+  }
+}

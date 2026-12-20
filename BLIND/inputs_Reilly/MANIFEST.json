@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-12-20T23:27:50+00:00",
+  "script": "make_morris_inputs.py",
+  "args": {
+    "benchmark": "/mnt/user-data/uploads/CTSEF-TWG1/DATA/CRISPR_comparison/resources/crispr_data/EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz",
+    "gene_bounds": "/mnt/user-data/uploads/CTSEF-TWG1/DATA/CRISPR_comparison/resources/genome_annotations/CollapsedGeneBounds.hg38.bed",
+    "dataset_label": "Reilly",
+    "cell_type": "K562",
+    "regulated_only": true,
+    "seq_len": 524288,
+    "min_enh_dist": 990,
+    "low_power_col": "PowerAtEffectSize25",
+    "low_power_threshold": 0.5,
+    "tss_source": "collapsed",
+    "exon_source": "ensembl",
+    "ensembl_server": "https://rest.ensembl.org",
+    "ensembl_sleep": 0.1,
+    "ensembl_timeout": 30,
+    "out_dir": "inputs_Reilly"
+  },
+  "counts": {
+    "rows_with_label_and_celltype": 8,
+    "selected_after_regulated_filter": 8,
+    "missing_gene_bounds": 0,
+    "dropped_out_of_window": 0,
+    "dropped_near_promoter": 0,
+    "kept_pairs": 8,
+    "kept_unique_genes": 6,
+    "kept_unique_elements": 8,
+    "kept_low_power_flagged": 8,
+    "max_dist_mismatch_vs_benchmark_bp": 2,
+    "pairs_tss_sources_differ_gt_1kb": 2,
+    "exon_fetch_failures": 0
+  },
+  "dropped": [],
+  "missing_gene_bounds": [],
+  "exon_fetch_failures": [],
+  "sha256": {
+    "EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz": "7783534a5ecd0a3b4bccb1923d60c0507536afb81dc0c886392667df4e5ffd38",
+    "CollapsedGeneBounds.hg38.bed": "d5830e39439f56dd2f3e6f70372673c1d8d9a1a35c898d8810fba1b76adeaa87",
+    "Morris_pairs_hg38.csv": "20e857750aadfd10a1e0b89d8852b3a12ecd5eb99219e9e5c3725778840a9cf3",
+    "Morris_gene_tss_hg38.csv": "46c34bb35f1854594f0a4c56666572d099073d4f87b76538c423541935b714b3",
+    "Morris_gene_exons_hg38.csv": "f33ab507617940f48ff49a3c467d5c4bbf350da7b2ad5f6dc01a4ae5e0643f13"
+  }
+}
