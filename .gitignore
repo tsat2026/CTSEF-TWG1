@@ -6,12 +6,20 @@ venv/
 # outputs you create when rerunning (the committed logs in analysis/runs stay)
 *-RERUN-local.xlsx
 rerun-*.txt
-# Morris GPU run outputs and caches (large; regenerate)
-MORRIS/results/
+# Morris run outputs and caches (large; regenerate)
+# NOTE: git will not descend into an ignored directory, so the small committed
+# result files are un-ignored level by level rather than with a single rule.
+MORRIS/results/*
+!MORRIS/results/test_Morris_alphagenome/
+MORRIS/results/test_Morris_alphagenome/*
+!MORRIS/results/test_Morris_alphagenome/*.csv
+!MORRIS/results/test_Morris_alphagenome/*.txt
 .cache/
 *.fa
 *.fa.gz
 *.fai
+# Hi-C contact maps (large; download on demand)
+*.hic
 # OS / editor
 Thumbs.db
 desktop.ini
