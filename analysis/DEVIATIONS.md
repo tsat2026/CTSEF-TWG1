@@ -100,3 +100,91 @@ reported as 1.
 **Note.** This also means the 125th row will appear in prediction outputs. That is expected and
 harmless: predictions for an excluded pair are generated and then not scored. The coverage check
 in the run sheet should expect **125 of 125 scored, 124 analysed**.
+
+---
+
+## D1-CLOSE — preconditions 2 and 3 satisfied
+
+**Date:** 2026-12-26. **Closes:** the two unmet conditions in D1.
+
+**Condition 2 — gene-level bootstrap and pair-inclusion switch.** Both now exist in
+`analysis/scripts/spec_curve.py`. The bootstrap resamples whole gene clusters; because MACE
+is a mean of per-row absolute log ratios, a cluster resample reduces to summing per-cluster
+totals, which makes it a vector operation. Inclusion is a flag pair
+(`--include-low-power` / `--exclude-low-power` with `--low-power-cut`, default 0.5).
+
+**Condition 3 — MACE power simulated on the real gene-cluster structure.** Run on 26 Dec:
+3,000 simulations, 400 bootstrap resamples each, the blind set's own cluster structure
+(71 genes over 124 pairs, largest 10, median 1), variance components from the fitting set.
+Documented in `analysis/32-spec-curve-and-power-V1.md`.
+
+**Verification that the pipeline is sound:** `spec_curve.py --selftest` reproduces all five
+frozen constants from the fitting-set predictions to within 1e-9. **PASS.**
+
+**The run remains held on one item:** the `--score` path is deliberately unimplemented. It
+is written when the first screen's predictions exist and validated against a fitting-set
+number first. Implementing an untested scoring path would repeat D1's fault exactly.
+
+---
+
+## D4 — the declared design is underpowered, and this was not known at freeze
+
+**Found:** 2026-12-26, by the power simulation condition 3 required.
+**Found by:** assistant. **Severity:** changes how the result must be reported.
+
+**What the declaration assumes.** Section 6 states that H2 is supported if Design B beats
+the level-only-on-target comparator with a gene-clustered interval excluding zero, and that
+"underpowered" is a permitted conclusion.
+
+**What the simulation shows.** At full transfer fidelity — the frozen tilt holding
+completely in the target screens — the declared procedure rejects in **25.0%** of
+simulations. Three times in four it returns an interval containing zero even when H2 is
+true.
+
+| Transfer fidelity | True dMACE | Rejection rate |
+|---|---|---|
+| 0.00 | +0.0706 | 0.001 |
+| 0.50 (true dMACE ≈ 0) | +0.0012 | 0.032 |
+| 1.00 (full transfer) | −0.0685 | **0.250** |
+
+The test's **size is correct** — 0.032 against a nominal one-sided 0.025 at the point where
+true dMACE crosses zero. The procedure is not faulty; the design is underpowered. Pair-level
+bootstrap gives 0.303, so the gene unit costs about five points of power, which is the
+honest price of the clustering and was accepted in §8.12 in advance.
+
+**Driver.** Intraclass correlation 0.481, design effect 1.359, effective n 91 of 124,
+against a fitting-set residual sd of 1.48 on the natural-log ratio scale.
+
+**Action taken.** No change to the frozen specification. Sections 4 to 6 stand as tagged.
+What changes is the reporting commitment, recorded here before any blind pair is scored:
+
+1. A null result will **not** be reported as evidence against transfer. At 25% power it is
+   the expected outcome either way.
+2. The reported result is the **effect estimate with its gene-clustered interval**, not a
+   reject / do-not-reject verdict.
+3. The power figure is stated wherever the result is stated.
+
+**Why this belongs in the deviation log rather than being quietly absorbed.** The whole
+purpose of §8.12's precondition 3 was to learn this before the run rather than after. It
+was learned late — after the tag, which is D1 — but it was learned before any blind pair was
+scored, which is the thing that actually matters.
+
+---
+
+## D5 — variance estimator corrected before use
+
+**Date:** 2026-12-26. **Severity:** caught before it affected any reported number.
+
+The first variance decomposition written for the power simulation estimated the
+between-gene term as the variance of group means. On a set with 226 singleton genes out of
+291, that is badly biased: a singleton's group mean is its residual, so the estimator
+returned a between-gene sd of 1.492 against a total residual sd of 1.476 and an intraclass
+correlation of 0.889 — an artifact of cluster sizes, not a property of the data. It also
+injected more total noise than the data contains, understating power.
+
+Replaced with the standard unequal-size one-way ANOVA estimator before any figure was
+reported. Corrected values: between-gene sd 1.0245, within-gene sd 1.0642, ICC 0.481,
+design effect 1.359. Both the wrong and the corrected figures are tabulated in
+`analysis/32-spec-curve-and-power-V1.md` §2 so the correction is visible rather than hidden.
+
+No result was published under the wrong estimator.
