@@ -17,6 +17,40 @@ To get the full repos (code included, needed only for a local Morris GPU run), c
 git clone https://github.com/Al-Murphy/seq2func_crispri_eval.git; git -C seq2func_crispri_eval checkout 3628b6044da053e4109e603be14f6086c4c823a1
 ```
 
+## Model output terms — separate from, and additional to, the repository licences
+
+The MIT licences in the table above cover the upstream **repositories**: their code,
+their structure and their authors' own analysis. They do **not** cover the model
+outputs those repositories redistribute, and they cannot. A third party's MIT licence
+cannot grant rights in Google's AlphaGenome output.
+
+**AlphaGenome.** Every file matching `*AlphaGenome*` under
+`seq2func_crispri_eval/results/`, and the Morris AlphaGenome results under `MORRIS/`,
+is AlphaGenome Output and is bound by the AlphaGenome Output Terms of Use
+(https://deepmind.google.com/science/alphagenome/output-terms, effective 9 October
+2026) regardless of how it was obtained. Anyone using the output is bound, including
+users who received it through this repository or through the upstream MIT-licensed
+repository.
+
+Under those terms "Output Derivatives" means anything substantially derived from
+Output. That includes `analysis/frozen_fit.json`, whose constants were fitted on
+AlphaGenome 2 Gasperini output, and every corrected prediction, figure and table
+computed from it.
+
+The required notice, the list of affected files, and the modifications made are
+recorded in `LEGALLY_BINDING_TERMS_OF_USE.txt` at the repository root. Any onward
+distribution must carry that notice.
+
+**Summary of the restrictions:** non-commercial use only; not on behalf of a commercial
+organization; not for clinical purposes or as a basis for medical or professional
+advice; credentials are personal and must not be shared even within an organization;
+training models that function in a similar manner to AlphaGenome places the resulting
+weights under the separate AlphaGenome Model Parameters Terms of Use.
+
+**Other models.** Borzoi, Cerberus, Enformer and NTv3 outputs in this repository carry
+their own upstream licence terms, which have not been reviewed here. Only AlphaGenome
+has been checked against its publisher's terms as of 26 December 2026.
+
 ## File fingerprints (SHA-256)
 
 Every file below was checked against the git blob at the commit above: all 47 identical to upstream.

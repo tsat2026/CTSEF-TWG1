@@ -1,0 +1,83 @@
+LEGALLY BINDING TERMS OF USE
+============================
+
+By using this information, you agree to AlphaGenome Output Terms of Use found at
+http://deepmind.google.com/science/alphagenome/output-terms
+
+-------------------------------------------------------------------------------
+WHAT THIS APPLIES TO
+-------------------------------------------------------------------------------
+
+This repository contains AlphaGenome Output and AlphaGenome Output Derivatives.
+Under the AlphaGenome Output Terms of Use, "Output Derivatives" means any visual
+representations, computational predictions, descriptions, modifications, copies
+or adaptations substantially derived from Output. The notice above therefore
+covers both the prediction files and everything fitted, computed or drawn from
+them, including but not limited to:
+
+AlphaGenome Output (prediction files)
+  DATA/seq2func_crispri_eval/results/test_Gasperini_alphagenome/
+      Gasperini_AlphaGenome2_api_rna_seq_results.csv
+      Gasperini_AlphaGenome2_api_with_imputed_rna_seq_results.csv
+      Gasperini_AlphaGenome_base_rna_seq_results.csv
+  DATA/seq2func_crispri_eval/results/test_Fulco_alphagenome/
+      Fulco_AlphaGenome2_api_rna_seq_results.csv
+      Fulco_AlphaGenome2_api_with_imputed_rna_seq_results.csv
+      Fulco_AlphaGenome_base_rna_seq_results.csv
+  MORRIS/results/test_Morris_alphagenome/
+      Morris_AlphaGenome2_api_rna_seq_results.csv
+
+AlphaGenome Output Derivatives
+  analysis/frozen_fit.json
+      The frozen correction constants were fitted on AlphaGenome 2 Gasperini
+      output and are therefore Output Derivatives in their own right.
+  analysis/*.md
+      Analysis notes reporting figures computed from that output.
+  Any corrected predictions, calibration figures, tables or charts in this
+      repository or in work published from it.
+
+-------------------------------------------------------------------------------
+MODIFICATIONS MADE TO OUTPUT
+-------------------------------------------------------------------------------
+
+The Output Terms require notice of any modifications made to Output. The
+modifications made in this repository are:
+
+  1. Filtering. Rows are restricted to pairs where the predicted effect, the
+     measured effect and the element-to-TSS distance are all positive. On the
+     Gasperini AlphaGenome 2 set this retains 386 of 438 rows.
+
+  2. Derived quantities. For each retained pair the ratio of predicted to
+     measured effect, its natural logarithm, and log10 of the distance to the
+     transcription start site are computed.
+
+  3. A fitted correction. A linear fit of the log ratio on log10 distance,
+     whose constants are recorded in analysis/frozen_fit.json, and corrected
+     predictions produced by applying it.
+
+No prediction value in the files listed above has been altered. All
+modifications are downstream computations recorded in analysis/.
+
+-------------------------------------------------------------------------------
+USE RESTRICTIONS CARRIED FORWARD
+-------------------------------------------------------------------------------
+
+The "Use restrictions" section of the AlphaGenome Output Terms of Use applies to
+this material and is carried forward to any subsequent user. In summary, and
+without replacing the full terms: non-commercial use only; not on behalf of a
+commercial organization; not for clinical purposes or as a basis for medical or
+other professional advice; not to mislead as to origin, expertise or capability;
+and any onward distribution must carry this same notice.
+
+AlphaGenome Output is a prediction with varying confidence, provided as-is, and
+is for theoretical modelling only. It is not intended, validated or approved for
+clinical use.
+
+-------------------------------------------------------------------------------
+This notice concerns AlphaGenome material only. The MIT licences covering the
+upstream repositories are recorded separately in DATA/SOURCE.md and are not
+affected by, and do not displace, the terms above.
+
+Output Terms version applicable: effective 9 October 2026, the version in force
+when the output in this repository was generated.
+Notice added: 26 December 2026.
