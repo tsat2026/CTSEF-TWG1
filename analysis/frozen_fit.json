@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Frozen distance-dependent shrinkage correction for the CTSEF-TWG1 blind run. These values are LOADED, never refitted. Refitting on the blind pairs destroys the blind test.",
+  "status": "COMPLETE. Design A fully frozen. Design B frozen except the per-screen level, which is estimated on the target screen by declared rule.",
+  "frozen_on": "2026-12-26",
+  "provenance": {
+    "recorded_in": "analysis/analysis-choices.md, lines 143-144",
+    "fitting_set": "Gasperini",
+    "model": "AlphaGenome 2 (api_rna_seq)",
+    "n_pairs": 386,
+    "row_set_definition": "438 scored Gasperini pairs minus 52 wrong-sign pairs",
+    "verified_by": "All five constants reproduced bit-for-bit on 2026-12-26 from DATA/seq2func_crispri_eval/results/test_Gasperini_alphagenome/Gasperini_AlphaGenome2_api_rna_seq_results.csv using the construction in analysis/scripts/h1.py: dropna on [enh_dist,y_delta,pred_delta], filter y_delta>0 & pred_delta>0 & enh_dist>0 (438 rows -> 52 wrong-sign -> 386 fitting pairs), lr = log(pred_delta)-log(y_delta), ld = log10(enh_dist), scipy.stats.linregress(ld, lr). Formulas checked against analysis/scripts/h2b.py and h2final.py."
+  },
+  "variables": {
+    "ld": "log10(distance from element to TSS, in bp) - column distanceToTSS",
+    "lr": "log(predicted_effect) - log(measured_effect)",
+    "raw": "uncorrected predicted effect (pred_delta)",
+    "meas": "measured effect (y_delta)"
+  },
+  "fit": {
+    "intercept": 2.396636095536679,
+    "slope": -0.6991691943691843,
+    "slope_se": 0.12004789608467711,
+    "level_mean": -0.6613081270536667,
+    "level_median": -0.15828877799726554,
+    "mean_ld_fitting_set": 4.373682718314461,
+    "shape_centering_constant": -0.6613081270536667
+  },
+  "designs": {
+    "A_height_and_tilt": {
+      "role": "secondary",
+      "formula": "corrected = raw * exp(-(intercept + slope * ld))",
+      "source": "analysis/scripts/h2final.py line 30 and line 48",
+      "applicable_now": true,
+      "note": "Carries both the assay-level offset (height) and the distance dependence (tilt). Transfers the fitting set's level to a new screen, which is the thing Design B avoids."
+    },
+    "B_tilt_only": {
+      "role": "PRIMARY",
+      "formula": "corrected = raw * exp(-(shape(ld) - shape_centering_constant) - level)",
+      "where": {
+        "shape(ld)": "intercept + slope * ld",
+        "shape_centering_constant": "-0.6613081270536667 - identical to level_mean by the OLS identity mean(fitted) == mean(response)",
+        "level": "estimated on the target screen per level_definition - NOT a frozen constant"
+      },
+      "source": "analysis/scripts/h2b.py line 40 (c_shape = raw*exp(-f_c-lvl)) and line 63 (shape term mean-centred before use)",
+      "applicable_now": true,
+      "note": "Centring removes the height, leaving only the tilt. The level is then supplied separately rather than carried over from the fitting set.",
+      "critical_note": "Because the centring constant equals level_mean exactly, setting level = level_mean makes Design B algebraically IDENTICAL to Design A: corrected = raw*exp(-(shape - level_mean) - level_mean) = raw*exp(-shape). Design B is therefore only a distinct design when the level comes from somewhere other than the fitting set's mean - in practice, estimated on the target screen. That choice is NOT a frozen constant and must be declared explicitly in the declaration before the run. DECIDED: the level is taken from the target screen. Design B is therefore NOT fully pre-specified by constants: one parameter per screen is estimated on blind data. This must be disclosed. It also requires the level-only-on-target comparator (see comparators) so that the shape's contribution can be separated from the re-levelling.",
+      "level_source": "TARGET SCREEN (decided 2026-12-26)",
+      "level_definition": "level = mean over the target screen of [ lr - (shape(ld) - shape_centering_constant) ], i.e. the mean residual in natural-log space after the frozen centred shape has been applied. Estimated SEPARATELY PER SCREEN, not pooled across the eight."
+    }
+  },
+  "required_missing": [],
+  "open_choices_not_frozen_here": {
+    "inclusion_criterion": "decision 1 still open; primary is low-power pairs INCLUDED",
+    "gm12878_provenance": "decision 5 still open; affects 14 pairs"
+  },
+  "endpoint": {
+    "primary": "MACE = mean(abs(log2(corrected / measured)))",
+    "source": "analysis/scripts/h2b.py line 26",
+    "secondary": "slope of lr on ld, compared against the frozen slope using a two-sided z test on the pooled standard error (np.hypot of the two stderrs)",
+    "secondary_source": "analysis/scripts/h2final.py lines 52-54"
+  },
+  "rules": {
+    "do_not_refit": "No script in the blind run may call linregress, polyfit or any estimator on blind pairs to obtain these constants. The constants come from this file only.",
+    "bootstrap_unit": "gene",
+    "models_in_scope": [
+      "AlphaGenome",
+      "Borzoi",
+      "Cerberus",
+      "Enformer",
+      "NTv3"
+    ]
+  },
+  "comparators": {
+    "primary": {
+      "name": "level-only fitted on the target screen",
+      "formula": "corrected = raw * exp(-level)   with level estimated on the target screen as mean(lr)",
+      "source": "analysis/scripts/h2b.py line 40 (c_lvlonly)",
+      "why": "Design B and this comparator both get a target-fitted level. The ONLY difference between them is the frozen shape. The difference in MACE is therefore the shape's contribution, which is what H2 is about."
+    },
+    "secondary": {
+      "name": "global mean from the fitting set",
+      "formula": "corrected = raw * exp(-level_mean)",
+      "source": "analysis/scripts/h2b.py line 35 (c_glob)",
+      "why": "What a naive user would apply with no access to the target screen. Shows total benefit, not the shape's share."
+    }
+  }
+}
