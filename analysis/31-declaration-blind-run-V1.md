@@ -48,7 +48,7 @@ recorded so the expectation is on the record rather than claimed afterwards.
 | --- | --- |
 | Pairs | 124 |
 | Screens | GM12878, HCT116, Jurkat, K562_DC_TAP, Klann, Reilly, WTC11, Xie |
-| Low-power pairs (`PowerAtEffectSize25` = 0) | 22 |
+| Low-power pairs (`PowerAtEffectSize25` < 0.5, = `low_power_flag`) | 22 |
 | Pairs beyond 70 kb | 34 |
 | Distinct genes | 71 |
 | Distinct elements | 116 |
@@ -58,6 +58,28 @@ script. Per-screen input hashes are recorded in each `BLIND/inputs_<Screen>/MANI
 
 PTGER4 was dropped from an earlier 125-pair version: `chromStart` equals `chromEnd`
 (zero-length element) and `PowerAtEffectSize25` is 0.0. Recorded in `analysis/27`.
+
+> **CORRECTION, 2026-12-26 — see `analysis/DEVIATIONS.md` entries D2 and D3.**
+>
+> Two errors in this section as frozen, both found by direct count across the eight input
+> files and both recorded rather than silently fixed.
+>
+> **D2.** This table originally gave the low-power criterion as `PowerAtEffectSize25 = 0`.
+> That is wrong. The criterion is `< 0.5`, matching the `low_power_flag` column and §8.12 of
+> `analysis-choices.md`. The count of 22 was correct; the rule printed beside it was not.
+> Under the literal criterion only 9 pairs would have been flagged, and 13 pairs with power
+> strictly between 0 and 0.5 would have been wrongly treated as adequately powered.
+>
+> **D3.** PTGER4 was recorded as dropped but **was never removed from the input files**.
+> The eight folders hold **125** rows, with GM12878 holding 15. The input files are not
+> modified, because their hashes are the evidence that the registered set predates the result.
+> PTGER4 is instead excluded at scoring time by explicit key — screen `GM12878`, gene
+> `PTGER4`, `chr5`, `chromStart == chromEnd == 40490507` — with the excluded count reported
+> as 1. Prediction outputs will therefore contain 125 rows of which 124 are analysed, and the
+> coverage check should expect 125 scored / 124 analysed, not 124 / 124.
+>
+> Neither correction changes any decision, endpoint, comparator or decision rule in sections
+> 4 to 6. They correct how this section describes the registered set.
 
 ---
 
@@ -205,6 +227,15 @@ These remain open. The run cannot start until each is closed.
 | 6 | AlphaGenome output Terms of Use | Unread. Only the FAQ has been checked. Affects whether AlphaGenome results may be published. |
 
 ---
+
+> **AMENDMENT, 2026-12-26 — see `analysis/DEVIATIONS.md` entry D1.**
+>
+> This document was tagged `1.4.0` with two of §8.12's four stated preconditions unmet: the
+> gene-level bootstrap does not exist in any script in this repository, and the MACE endpoint
+> has not been power-simulated against the real gene-cluster structure. Until both are done,
+> the intervals required by section 6 cannot be computed as specified, and there is no basis
+> for distinguishing a null result from an underpowered one. The tag has not been moved or
+> recreated. **No blind pair may be scored until both are complete.**
 
 ## 8 · Deviation policy
 
