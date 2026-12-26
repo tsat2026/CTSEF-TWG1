@@ -101,3 +101,28 @@ significant counts 21 / 40 / 7 / 35 and median distances 45 / 142 / 27 / 59 kb f
 GM12878 / HCT116 / Jurkat / WTC11.
 
 Not previously recorded: of those 2,460 rows, **72 are `Regulated`**, against 103 `Significant`.
+
+---
+
+## 9. Added 2026-12-24 — the Reilly row, and git tracking
+
+**The 8 Reilly rows in section 4 are ENCSR455UGU**, the held-out set named in the submitted
+plan. Confirmed from Reilly et al. 2021, *Nature Genetics*, doi 10.1038/s41588-021-00900-4,
+PMID 34326544, whose data-availability statement gives ENCODE accession ENCSR455UGU for that
+screen. See `analysis/29-model-comparison-and-pair-inclusion-V1.md` section 4.
+
+The submitted plan describes that set as 141 pairs. The curated benchmark carries 8 of them,
+after the benchmark's own curation and this repository's filter cascade. The reduction from 141
+to 8 is the benchmark's curation, not a loss in this project. All 8 are flagged low-power.
+
+**Git tracking, now settled.** Section 2 recorded that the two `.tsv.gz` are present in the repo
+and not matched by `.gitignore`, but did not confirm they are tracked. Both are tracked:
+`.git/index` was parsed directly on 2026-12-24 and holds 225 entries including
+
+```
+DATA/CRISPR_comparison/resources/crispr_data/EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz
+DATA/CRISPR_comparison/resources/crispr_data/EPCrisprBenchmark_combined_data.training_K562.GRCh38.tsv.gz
+```
+
+`.gitattributes` also carries a deliberate `DATA/** -text` rule to keep upstream data
+byte-for-byte. The benchmark is reproducible from a clean clone. This item is closed.
