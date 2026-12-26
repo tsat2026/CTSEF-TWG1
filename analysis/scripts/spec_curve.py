@@ -86,6 +86,14 @@ def build_parser():
     b.add_argument("--alpha", type=float, default=0.05, help="two-sided level")
     b.add_argument("--seed", type=int, default=20261226, help="RNG seed; recorded in output")
 
+    v = p.add_argument_group("scoring")
+    v.add_argument("--pairs-from", choices=["blind", "none"], default="blind",
+                   help="blind joins predictions to BLIND inputs; none scores a spent screen alone")
+    v.add_argument("--validate", action="store_true",
+                   help="check the computed MACE values against the published h2b.py figures")
+    v.add_argument("--i-have-validated", action="store_true",
+                   help="required before --score will touch blind predictions")
+
     x = p.add_argument_group("exclusions required by the declaration")
     x.add_argument("--exclude-key", action="append",
                    default=["GM12878:PTGER4:chr5:40490507"],
@@ -334,18 +342,197 @@ def run_power(args):
     return 0
 
 
+def load_predictions(spec):
+    """Prediction CSVs in the pipeline's own schema: gene_id, enh_loc, enh_dist,
+    y_delta, pred_delta. Accepts a file, a folder, or a glob."""
+    if os.path.isdir(spec):
+        files = sorted(glob.glob(os.path.join(spec, "**", "*_results.csv"), recursive=True))
+    else:
+        files = sorted(glob.glob(spec))
+    files = [f for f in files if not os.path.basename(f).startswith("ALL_shards")]
+    if not files:
+        sys.exit(f"FATAL: no prediction CSVs matched {spec!r}")
+    frames = []
+    for f in files:
+        d = pd.read_csv(f)
+        d["_src"] = os.path.basename(f)
+        frames.append(d)
+    d = pd.concat(frames, ignore_index=True)
+    key = ["gene_id", "enh_loc"] if "gene_id" in d.columns else ["ENSG", "enh_loc"]
+    before = len(d)
+    d = d.drop_duplicates(subset=key, keep="first")
+    if len(d) != before:
+        print(f"  note: dropped {before - len(d)} duplicate pair rows across shards")
+    print(f"  loaded {len(d)} prediction rows from {len(files)} file(s)")
+    return d
+
+
+def prepare_scoring_frame(args):
+    """Returns (frame, report). Frame carries raw, meas, ld and a cluster column."""
+    pred = load_predictions(args.predictions)
+    gcol = "gene_id" if "gene_id" in pred.columns else "ENSG"
+    report = {"prediction_rows": len(pred)}
+
+    if args.pairs_from == "blind":
+        screens = args.screens.split(",") if args.screens else None
+        pairs = load_blind_pairs(args.blind, screens)
+        pairs, _ = apply_key_exclusions(pairs, args.exclude_key, args.no_key_exclusions)
+        pairs, rep = apply_inclusion(pairs, args)
+        report.update(rep)
+        m = pairs.merge(pred, left_on=["ENSG", "enh_loc"], right_on=[gcol, "enh_loc"],
+                        how="inner", suffixes=("", "_pred"))
+        report["joined"] = len(m)
+        unmatched = rep["analysed"] - len(m)
+        if unmatched:
+            print(f"  WARNING: {unmatched} analysed pair(s) have no prediction yet")
+        m["cluster_gene"] = m["ENSG"]
+        m["cluster_element"] = m["element_id"]
+    else:
+        m = pred.copy()
+        m["cluster_gene"] = m[gcol]
+        m["cluster_element"] = m["enh_loc"]
+        report["joined"] = len(m)
+
+    before = len(m)
+    m = m[(m.y_delta > 0) & (m.pred_delta > 0) & (m.enh_dist > 0)].copy()
+    report["dropped_undefined_ratio"] = before - len(m)
+    report["scored"] = len(m)
+    m["ld"] = np.log10(m.enh_dist)
+    m["lr"] = np.log(m.pred_delta) - np.log(m.y_delta)
+    return m.reset_index(drop=True), report
+
+
+def shape_function(args, fz, fit, ld_out):
+    """Returns (shape_at_ld_out, centering_constant).
+
+    linear   - the FROZEN constants. Nothing is estimated.
+    isotonic - a monotone shape refit on the FITTING set only. Permitted because the
+               fitting set is spent; it is a specification axis, not the primary.
+    """
+    if args.shape_model == "linear":
+        a, b = fz["fit"]["intercept"], fz["fit"]["slope"]
+        return a + b * ld_out, fz["fit"]["shape_centering_constant"]
+    from sklearn.isotonic import IsotonicRegression
+    iso = IsotonicRegression(increasing=False, out_of_bounds="clip")
+    iso.fit(fit.ld.values, fit.lr.values)
+    return iso.predict(ld_out), float(np.mean(iso.predict(fit.ld.values)))
+
+
 def run_score(args):
     print("=" * 78)
-    print("SCORE - blind run")
+    print("SCORE")
     print("=" * 78)
     if not args.predictions:
-        sys.exit("FATAL: --score needs --predictions. Blind predictions do not exist yet;\n"
-                 "       run --selftest and --power first, then the Colab inference.")
-    sys.exit("NOT YET IMPLEMENTED: blind predictions do not exist, so the scoring path\n"
-             "cannot be tested against real output. Implementing it untested would be the\n"
-             "same fault as the gene-level bootstrap that tag 1.4.0 assumed existed.\n"
-             "Write this path when the first screen's predictions land, and validate it\n"
-             "by reproducing a fitting-set number before trusting a blind one.")
+        sys.exit("FATAL: --score needs --predictions.")
+    if args.pairs_from == "blind" and not args.i_have_validated:
+        sys.exit(
+            "REFUSED: scoring blind predictions requires --i-have-validated.\n"
+            "  Run the validation first, on a spent screen where the answer is known:\n"
+            "    --score --validate --pairs-from none --shape-model isotonic \\\n"
+            "            --predictions DATA/.../Fulco_AlphaGenome2_api_rna_seq_results.csv\n"
+            "  It must reproduce the published h2b.py figures. Only then pass\n"
+            "  --i-have-validated. An untested scoring path is the fault DEVIATIONS.md D1\n"
+            "  records; this guard exists so it cannot recur silently.")
+
+    fz = load_frozen(args.frozen)
+    fit = load_fitting_set(args.fitting)
+    m, report = prepare_scoring_frame(args)
+    print(f"  {report}")
+    if len(m) == 0:
+        sys.exit("FATAL: nothing left to score.")
+
+    raw = m.pred_delta.values
+    meas = m.y_delta.values
+    ld = m.ld.values
+
+    shape, cc = shape_function(args, fz, fit, ld)
+    lvl_target = float(np.mean(np.log(raw) - np.log(meas)))   # target-screen level
+    gm_fit = fz["fit"]["level_mean"]                            # fitting-set global mean
+
+    variants = {
+        "raw": raw,
+        "global-mean (fitting set)": raw * np.exp(-gm_fit),
+        "level-only (target screen)": raw * np.exp(-lvl_target),
+        "A: height+tilt (frozen)": raw * np.exp(-shape),
+        "B: tilt only + target level": raw * np.exp(-(shape - cc) - lvl_target),
+    }
+    print(f"\n  level estimated on the target data: {lvl_target:+.4f}"
+          f"   (fitting-set level_mean {gm_fit:+.4f})")
+    rows = [dict(variant=k, MACE=round(mace(v, meas), 4),
+                 median_ratio=round(float(np.median(v / meas)), 3))
+            for k, v in variants.items()]
+    print("\n" + pd.DataFrame(rows).to_string(index=False))
+
+    chosen = variants["B: tilt only + target level"] if args.design == "B" \
+        else variants["A: height+tilt (frozen)"]
+    comp = variants["level-only (target screen)"] if args.comparator == "level-only" \
+        else variants["global-mean (fitting set)"]
+
+    delta = (np.abs(np.log2(chosen / meas)) - np.abs(np.log2(comp / meas)))
+    d0 = float(delta.mean())
+
+    rng = np.random.default_rng(args.seed)
+    col = {"gene": "cluster_gene", "element": "cluster_element"}.get(args.bootstrap_unit)
+    if col:
+        groups = m[col]
+        uniq = groups.unique()
+        order = np.concatenate([np.flatnonzero((groups == g).values) for g in uniq])
+        sizes = np.array([int((groups == g).sum()) for g in uniq])
+        starts = np.concatenate([[0], np.cumsum(sizes)[:-1]])
+        csum = np.add.reduceat(delta[order], starts)
+        draw = rng.integers(0, len(uniq), size=(args.n_boot, len(uniq)))
+        stat = csum[draw].sum(axis=1) / sizes[draw].sum(axis=1)
+        print(f"\n  bootstrap unit: {args.bootstrap_unit} "
+              f"({len(uniq)} clusters over {len(m)} pairs, largest {sizes.max()})")
+    else:
+        idx = rng.integers(0, len(m), size=(args.n_boot, len(m)))
+        stat = delta[idx].mean(axis=1)
+        print(f"\n  bootstrap unit: pair ({len(m)} pairs)")
+    lo, hi = np.percentile(stat, [100 * args.alpha / 2, 100 * (1 - args.alpha / 2)])
+    verdict = "BEATS" if hi < 0 else ("WORSE" if lo > 0 else "INCONCLUSIVE")
+    print(f"  PRIMARY  Design {args.design} vs {args.comparator}: "
+          f"dMACE {d0:+.4f}  95% [{lo:+.4f},{hi:+.4f}]  -> {verdict}")
+    if verdict == "INCONCLUSIVE":
+        print("  Reminder (DEVIATIONS.md D4): at ~25% power an inconclusive interval is the")
+        print("  expected outcome whether or not the tilt transfers. Report the interval.")
+
+    s = stats.linregress(m.ld, m.lr)
+    se = float(np.hypot(s.stderr, fz["fit"]["slope_se"]))
+    z = (s.slope - fz["fit"]["slope"]) / se if se > 0 else np.nan
+    p = 2 * stats.norm.sf(abs(z)) if se > 0 else np.nan
+    print(f"\n  SECONDARY  slope here {s.slope:+.4f}  vs frozen {fz['fit']['slope']:+.4f}"
+          f"   diff {s.slope - fz['fit']['slope']:+.4f} +/- {se:.4f}  z={z:+.2f}  p={p:.3g}"
+          f"  -> {'SHAPES DIFFER' if p < args.alpha else 'no detected difference'}")
+
+    if args.validate:
+        print("\n" + "-" * 78)
+        print("  VALIDATION against the published h2b.py figures (AlphaGenome2 on Fulco)")
+        ref = {"level-only (target screen)": 1.3898, "B: tilt only + target level": 1.2335,
+               "global-mean (fitting set)": 1.3079, "raw": 1.6024}
+        ok = True
+        for k, exp in ref.items():
+            got = mace(variants[k], meas)
+            same = abs(got - exp) < 5e-4
+            ok &= same
+            print(f"    {k:30s} got {got:.4f}  expected {exp:.4f}  {'OK' if same else 'MISMATCH'}")
+        d_exp = -0.1563
+        same = abs(d0 - d_exp) < 5e-4
+        ok &= same
+        print(f"    {'dMACE shape vs level-only':30s} got {d0:+.4f}  expected {d_exp:+.4f}"
+              f"  {'OK' if same else 'MISMATCH'}")
+        print(f"\n  VALIDATION: {'PASS' if ok else 'FAIL'}")
+        if not ok:
+            return 1
+
+    if args.out:
+        pd.DataFrame(rows).assign(
+            primary_dMACE=d0, ci_lo=lo, ci_hi=hi, verdict=verdict,
+            design=args.design, shape=args.shape_model, comparator=args.comparator,
+            bootstrap=args.bootstrap_unit, seed=args.seed, n_scored=len(m)
+        ).to_csv(args.out, index=False)
+        print(f"\n  wrote {args.out}")
+    return 0
+
 
 # ---------------------------------------------------------------- main
 

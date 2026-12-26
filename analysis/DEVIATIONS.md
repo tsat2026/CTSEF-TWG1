@@ -188,3 +188,31 @@ design effect 1.359. Both the wrong and the corrected figures are tabulated in
 `analysis/32-spec-curve-and-power-V1.md` §2 so the correction is visible rather than hidden.
 
 No result was published under the wrong estimator.
+
+
+---
+
+## D1-CLOSE-2 — the scoring path implemented and validated
+
+**Date:** 2026-12-26. **Closes:** the last item held open under D1-CLOSE.
+
+`spec_curve.py --score` is implemented. It reproduces every published `h2b.py` figure for
+AlphaGenome 2 on the spent Fulco screen exactly — raw 1.6024, global-mean 1.3079,
+level-only 1.3898, Design B 1.2335, dMACE −0.1563, and Design A at 1.2921 matching the
+published distance correction. Validation **PASS**, recorded in
+`analysis/32-spec-curve-and-power-V1.md`.
+
+**A guard was added rather than relying on discipline.** `--score` refuses blind
+predictions unless `--i-have-validated` is passed, and prints the validation command when
+it refuses. Verified to refuse. The fault D1 records was code trusted because a document
+claimed it existed; this makes the claim checkable by the program itself.
+
+**Observations from the spent screen, explicitly not blind results.** Under the primary
+linear specification Fulco gives dMACE −0.3144 (95% [−0.4563, −0.1867], 18 gene clusters
+over 49 pairs), better than the isotonic refit's −0.1563. And the secondary slope test
+reports SHAPES DIFFER on Fulco (−1.2370 vs frozen −0.6992, p = 0.041) while MACE improves.
+Both endpoints disagreeing is therefore a live possibility in the blind run, and section 6
+of the declaration makes the primary the test.
+
+**All four §8.12 preconditions are now satisfied.** The run is no longer blocked by this
+project's own documentation. What remains is operational: generating the predictions.

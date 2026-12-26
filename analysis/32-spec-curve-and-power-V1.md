@@ -19,13 +19,52 @@ the command line. Three modes:
 | --- | --- | --- |
 | `--selftest` | Reproduces the frozen fit from the fitting-set predictions and checks it against `frozen_fit.json` | No |
 | `--power` | MACE power simulation on the real gene-cluster structure | No |
-| `--score` | Full blind scoring | **Yes — not yet implemented** |
+| `--score` | Full blind scoring | Yes — **implemented and validated 26 Dec** |
 
-`--score` deliberately exits with an explanation rather than running. Implementing a
-scoring path that has never seen real output would repeat the exact fault D1 records: code
-assumed to exist and work because a document said so. It gets written when the first
-screen's predictions land, and is validated by reproducing a fitting-set number before it
-is trusted with a blind one.
+### The scoring path, and the guard on it
+
+`--score` is implemented. It will **refuse** to touch blind predictions unless
+`--i-have-validated` is passed, and that flag is only honest after the validation below has
+been run and passed. The guard exists because an untested scoring path is exactly the fault
+D1 records — code assumed to work because a document said so.
+
+**Validation, 26 Dec 2026: PASS.** Run against the spent Fulco screen with the isotonic
+shape, where `h2b.py` has published figures:
+
+| Quantity | Computed | Published (`h2b.py`) |
+| --- | --- | --- |
+| raw MACE | 1.6024 | 1.6024 |
+| global-mean (fitting set) | 1.3079 | 1.3079 |
+| level-only (target screen) | 1.3898 | 1.3898 |
+| Design B (tilt only + target level) | 1.2335 | 1.2335 |
+| dMACE, B vs level-only | −0.1563 | −0.1563 |
+
+Design A in isotonic mode also reproduces `h2b.py`'s "distance correction" at 1.2921. The
+bootstrap interval [−0.2695, −0.0387] differs from the published [−0.2749, −0.0197] only by
+RNG seed, with the same verdict.
+
+```
+python analysis/scripts/spec_curve.py --score --validate --pairs-from none \
+    --shape-model isotonic --bootstrap-unit pair --n-boot 4000 \
+    --predictions DATA/seq2func_crispri_eval/results/test_Fulco_alphagenome/Fulco_AlphaGenome2_api_rna_seq_results.csv
+```
+
+### Two observations from the spent screen — NOT blind results
+
+Fulco informed earlier analysis and is spent. Neither of the following is evidence about
+H2; both are previews of patterns the blind run may show.
+
+**The frozen linear shape beats the isotonic refit.** Under the primary specification on
+Fulco, Design B reaches MACE 1.0754 against the isotonic 1.2335, and dMACE −0.3144
+(95% [−0.4563, −0.1867], 18 gene clusters over 49 pairs) against −0.1563. The simpler frozen
+correction outperforms the flexible one refit on the fitting set.
+
+**The two endpoints can disagree.** On Fulco the slope test reports SHAPES DIFFER — −1.2370
+against the frozen −0.6992, difference −0.5379 ± 0.2636, z = −2.04, p = 0.041 — while MACE
+improves substantially. The frozen tilt can reduce magnitude error on a screen even where it
+is not that screen's own tilt. If the blind run shows the same pattern, the primary endpoint
+and the secondary will point in different directions, and the declaration's section 6 treats
+the primary as the test.
 
 **The gene-level bootstrap now exists.** §8.12 stated it did not exist anywhere in the
 repository, and that was true until now. With measured effects on the ratio scale, MACE is
