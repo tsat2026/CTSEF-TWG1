@@ -216,3 +216,44 @@ of the declaration makes the primary the test.
 
 **All four §8.12 preconditions are now satisfied.** The run is no longer blocked by this
 project's own documentation. What remains is operational: generating the predictions.
+
+
+---
+
+## D6 — per-model frozen constants added after the tag
+
+**Date:** 2026-12-26. **Severity:** prevents a confounded result; caught before any blind pair was scored.
+
+**The gap.** `frozen_fit.json` as tagged at `1.4.0` held constants for one model only —
+Gasperini AlphaGenome 2, 386 pairs. The declaration scopes the blind run to all five
+families. Scoring Borzoi, Cerberus, Enformer or NTv3 blind predictions with
+AlphaGenome-derived constants would test cross-architecture transfer and cross-screen
+transfer simultaneously, which is not the question H2 asks.
+
+**Why it matters quantitatively.** Fitting each family's own constants on its Gasperini
+predictions, by the identical procedure in `analysis/scripts/h1.py`:
+
+| Model | n fit | wrong-sign | intercept | slope | level_mean |
+|---|---|---|---|---|---|
+| AlphaGenome 2 | 386 | 52 | +2.3966 | −0.6992 | −0.6613 |
+| Borzoi | 379 | 38 | +1.0760 | −0.6385 | −1.7034 |
+| Cerberus | 384 | 43 | +2.4197 | −1.1245 | −2.5047 |
+| Enformer | 275 | 77 | +3.4597 | −1.2386 | −1.7261 |
+| NTv3 | 321 | 117 | +3.1641 | −1.4666 | −3.2771 |
+
+The tilts span −0.638 to −1.467. Applying AlphaGenome's −0.699 to NTv3 would under-correct
+by more than a factor of two, and the wrong-sign fraction ranges from 9% (Borzoi) to 27%
+(NTv3), so the analysed row counts differ per family as well.
+
+**Action.** A `per_model` block was added to `frozen_fit.json`. The top-level `fit` block is
+unchanged and remains AlphaGenome 2. Each family's blind predictions must be scored with its
+own constants. The OLS identity (centring constant equals `level_mean`) was verified to hold
+for all five.
+
+**Verification that the procedure matched:** refitting AlphaGenome 2 reproduced the tagged
+top-level constants exactly, so the four new fits were produced the same way as the frozen one.
+
+**Why this is a deviation rather than a correction.** The tag froze one model's constants.
+Adding four more after the tag changes what the declaration's "all five families in scope"
+resolves to in practice. It was done before any blind pair was scored, which is what keeps it
+legitimate, but it is a change to frozen material and is recorded as one.
