@@ -257,3 +257,65 @@ top-level constants exactly, so the four new fits were produced the same way as 
 Adding four more after the tag changes what the declaration's "all five families in scope"
 resolves to in practice. It was done before any blind pair was scored, which is what keeps it
 legitimate, but it is a change to frozen material and is recorded as one.
+
+---
+
+## D7 — cell-type conditions resolved; WTC11 cannot be run on AlphaGenome 2
+
+**Date:** 2026-12-26. **Severity:** one silent-wrong-answer path closed; one screen lost.
+
+**What was open.** Section 7 listed the per-screen `--api_condition` terms as unresolved. The
+runner defaults to `EFO:0002067` (K562), correct for Morris and the four K562 screens and wrong
+for the other four, and it emits no warning when the condition does not match the screen's cell
+type. Left as it stood, four screens would have returned K562 predictions filed under another
+cell type's name, with plausible-looking numbers and nothing to flag it.
+
+**Resolved from the model, not from memory.** `dna_client.supported_conditions()` on
+`alphagenome 2.1.0` returns a 2,799-row table of conditions with each output type's imputation
+mode. Recorded in `frozen_fit.json` under `cell_type_conditions`:
+
+| Screen | Cell type | Condition | `rna_seq` |
+|---|---|---|---|
+| Xie, Klann, Reilly, K562_DC_TAP | K562 | `EFO:0002067` | observed |
+| GM12878 | GM12878 | `EFO:0002784` | observed |
+| HCT116 | HCT116 | `EFO:0002824` | observed |
+| Jurkat | Jurkat | `CLO:0007045` | observed |
+| WTC11 | WTC11 | **none** | — |
+
+**Jurkat had two candidates and they are not equivalent.** `EFO:0002796`, named plainly
+"Jurkat", is `imputed_exploratory` — the model imputes that cell type's RNA rather than having
+measured it. `CLO:0007045`, "Jurkat, Clone E6-1 cell", is `observed`. Nasser et al. 2021 used
+Jurkat E6-1, so `CLO:0007045` is both the correct biological match and the measured one. The
+obvious-looking choice would have scored imputed predictions as measured for 7 pairs.
+
+**WTC11 is not supported.** No match for `wtc`, `ipsc`, `pluripotent` or `induced` anywhere in
+the 2,799 conditions; the 33 hits on `stem` are primary cells and tissues, none an iPSC line.
+The AlphaGenome arm is therefore 110 pairs across seven screens:
+
+| Property | With WTC11 | AlphaGenome arm |
+|---|---|---|
+| Pairs | 124 | 110 |
+| Distinct genes | 71 | 61 |
+| Distinct elements | 116 | 103 |
+| Low-power | 22 | 22 |
+| Beyond 70 kb | 34 | 33 |
+| Design effect | 1.350 | 1.374 |
+| Effective n | 91.9 | 80.0 |
+
+The lost pairs are the easy ones — low-power is unchanged and beyond-70 kb falls by one — so the
+arm keeps every hard pair and sheds well-powered close-range ones. Effective n falls about 13%.
+With D4's measured rejection rate of 0.250 at full transfer, this arm is a descriptive estimate
+with an interval, not a test with a fair chance of rejecting. Recorded before the run.
+
+**Action.** Conditions written to `frozen_fit.json` with a rule that a screen may only be run
+with its own condition, and that a screen whose condition is null or whose `rna_seq` is not
+`observed` must not be run and scored as measured. Section 3 of the declaration carries the
+revised composition; section 7 items 6, 7 and 8 are closed and a new item 9 opens WTC11 support
+in the other four families, which is unknown and must be resolved per family.
+
+**Why this is a deviation.** Section 3 as frozen describes a 124-pair set across eight screens.
+The AlphaGenome arm now runs 110 across seven. The input files are unchanged and the exclusion
+is applied per-arm at scoring time, on the same principle as PTGER4, but the registered set's
+effective composition has changed for this arm and that is recorded rather than quietly applied.
+
+**Caught before any blind pair was scored.** No API call has been made against `BLIND/`.

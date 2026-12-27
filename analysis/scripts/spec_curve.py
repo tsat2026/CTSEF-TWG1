@@ -58,6 +58,12 @@ def build_parser():
         help="fitting-set predictions the frozen constants came from")
     d.add_argument("--predictions", default=None,
                    help="blind prediction CSVs, glob or folder (required for --score)")
+    d.add_argument("--model", default=None,
+                   choices=["AlphaGenome2", "Borzoi", "Cerberus", "Enformer", "NTv3"],
+                   help="which family's frozen constants to apply; REQUIRED for --score. "
+                        "Each family has its own intercept/slope in frozen_fit.json per_model. "
+                        "Scoring one family with another's constants confounds cross-architecture "
+                        "with cross-screen transfer (DEVIATIONS.md D6).")
     d.add_argument("--out", default=None, help="write results here as CSV (optional)")
 
     s = p.add_argument_group("specification (defaults = the frozen PRIMARY specification)")
@@ -109,14 +115,35 @@ def mace(corrected, measured):
     return float(np.mean(np.abs(np.log2(corrected / measured))))
 
 
-def load_frozen(path):
+def load_frozen(path, model=None):
+    """Load frozen constants. With `model`, take that family's own block from `per_model`.
+
+    D6: the top-level `fit` is AlphaGenome 2. Applying it to another family's predictions
+    tests cross-architecture and cross-screen transfer at once, which is not what H2 asks.
+    """
     with open(path) as f:
         fz = json.load(f)
-    fit = fz["fit"]
+
+    if model is not None:
+        pm = fz.get("per_model") or {}
+        if model not in pm:
+            sys.exit(f"FATAL: --model {model!r} not in {path}. "
+                     f"Available: {sorted(pm) or '(none - per_model block absent)'}")
+        fit = dict(pm[model])
+        source = f"per_model[{model}]"
+    else:
+        fit = dict(fz["fit"])
+        source = "fit (top-level, AlphaGenome 2)"
+
     need = ["intercept", "slope", "slope_se", "level_mean", "shape_centering_constant"]
     missing = [k for k in need if k not in fit]
     if missing:
-        sys.exit(f"FATAL: {path} is missing {missing}. Refitting is not permitted; fix the file.")
+        sys.exit(f"FATAL: {path} {source} is missing {missing}. "
+                 "Refitting is not permitted; fix the file.")
+
+    fz = dict(fz)
+    fz["fit"] = fit
+    fz["_constants_source"] = source
     return fz
 
 
@@ -195,7 +222,7 @@ def run_selftest(args):
     print("=" * 78)
     print("SELFTEST - reproduce the frozen fit from the fitting-set predictions")
     print("=" * 78)
-    fz = load_frozen(args.frozen)
+    fz = load_frozen(args.frozen, getattr(args, 'model', None))
     m = load_fitting_set(args.fitting)
     print(f"  fitting pairs: {len(m)}")
     s = stats.linregress(m.ld, m.lr)
@@ -256,7 +283,7 @@ def run_power(args):
     print("=" * 78)
     print("POWER - MACE power for the primary endpoint, on the real gene-cluster structure")
     print("=" * 78)
-    fz = load_frozen(args.frozen)
+    fz = load_frozen(args.frozen, getattr(args, 'model', None))
     fit = load_fitting_set(args.fitting)
     vc = variance_components(fit, args)
     print(f"  variance components from the fitting set "
@@ -424,6 +451,10 @@ def run_score(args):
     print("=" * 78)
     if not args.predictions:
         sys.exit("FATAL: --score needs --predictions.")
+    if args.model is None:
+        sys.exit("REFUSED: --score requires --model. Each family has its own frozen constants "
+                 "(frozen_fit.json per_model); scoring with another family's constants "
+                 "confounds cross-architecture with cross-screen transfer. See DEVIATIONS.md D6.")
     if args.pairs_from == "blind" and not args.i_have_validated:
         sys.exit(
             "REFUSED: scoring blind predictions requires --i-have-validated.\n"
@@ -434,7 +465,7 @@ def run_score(args):
             "  --i-have-validated. An untested scoring path is the fault DEVIATIONS.md D1\n"
             "  records; this guard exists so it cannot recur silently.")
 
-    fz = load_frozen(args.frozen)
+    fz = load_frozen(args.frozen, getattr(args, 'model', None))
     fit = load_fitting_set(args.fitting)
     m, report = prepare_scoring_frame(args)
     print(f"  {report}")

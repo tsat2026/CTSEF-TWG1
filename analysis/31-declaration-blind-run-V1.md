@@ -81,6 +81,38 @@ PTGER4 was dropped from an earlier 125-pair version: `chromStart` equals `chromE
 > Neither correction changes any decision, endpoint, comparator or decision rule in sections
 > 4 to 6. They correct how this section describes the registered set.
 
+> **CORRECTION, 2026-12-26 — see `analysis/DEVIATIONS.md` entry D7.**
+>
+> **WTC11 cannot be run on AlphaGenome 2.** The model has no WTC11 condition: querying
+> `supported_conditions()` on `alphagenome 2.1.0` returns 2,799 conditions, none matching
+> `wtc`, `ipsc`, `pluripotent` or `induced`. For the AlphaGenome arm the registered set is
+> therefore **110 pairs across seven screens**, not 124 across eight.
+>
+> | Property | With WTC11 | AlphaGenome arm (without) |
+> | --- | --- | --- |
+> | Pairs | 124 | **110** |
+> | Screens | 8 | **7** |
+> | Distinct genes | 71 | **61** |
+> | Distinct elements | 116 | **103** |
+> | Low-power pairs | 22 | **22** |
+> | Pairs beyond 70 kb | 34 | **33** |
+> | Design effect | 1.350 | **1.374** |
+> | Effective n | 91.9 | **80.0** |
+>
+> The 14 WTC11 pairs are almost all well-powered and close-range: the low-power count is
+> unchanged at 22 and the beyond-70 kb count falls only from 34 to 33. The arm therefore loses
+> easy pairs and keeps every hard one, which makes the transfer test harder, not easier.
+>
+> Effective n falls from 91.9 to 80.0, about 13%. Read together with D4, which already recorded
+> a rejection rate of 0.250 at full transfer, the AlphaGenome arm is a descriptive estimate with
+> an interval, not a test with a fair chance of rejecting. Stated here rather than discovered
+> afterwards.
+>
+> The 14 pairs are **not deleted** from `BLIND/inputs_WTC11/`. They are excluded per-arm at
+> scoring time, by the same principle as PTGER4: input hashes are the evidence that the
+> registered set predates the result. Whether any other family supports WTC11 is an open item
+> under section 7 and must be resolved per family before that family's arm is run.
+
 ---
 
 ## 4 · Primary specification
@@ -224,7 +256,10 @@ These remain open. The run cannot start until each is closed.
 | 3 | ~~Decision 1 — inclusion criterion~~ **CLOSED 2026-12-26.** Specified in section 4a. | Closed |
 | 4 | ~~Decision 5 — GM12878 provenance~~ **CLOSED 2026-12-26.** Pairs stay; exclusion is sensitivity 7. Section 4b. | Closed |
 | 5 | Three reasoning paragraphs in §8.12 of `analysis-choices.md` | Currently drafted straw men awaiting Tarun; not blocking the run, but must be his words before submission |
-| 6 | AlphaGenome output Terms of Use | Unread. Only the FAQ has been checked. Affects whether AlphaGenome results may be published. |
+| 6 | ~~AlphaGenome output Terms of Use~~ **CLOSED 2026-12-26.** Read in full from the official pages; publication is permitted with the prescribed conspicuous notice, saved as `LEGALLY_BINDING_TERMS_OF_USE.txt`. Non-commercial only; credentials are personal and not shareable. | Closed |
+| 7 | ~~Per-screen `--api_condition` ontology terms~~ **CLOSED 2026-12-26.** Read off `supported_conditions()`, recorded in `frozen_fit.json` under `cell_type_conditions`. Jurkat resolved to `CLO:0007045` (Clone E6-1, measured) over `EFO:0002796` (imputed). | Closed. See D7. |
+| 8 | ~~Per-model frozen constants~~ **CLOSED 2026-12-26.** All five families fitted on their own Gasperini predictions; `frozen_fit.json` `per_model`. `spec_curve.py --score` now requires `--model`. | Closed. See D6. |
+| 9 | WTC11 support in the other four families | Open. Each family's arm must resolve this before it is run. Unknown for Borzoi, Cerberus, Enformer, NTv3. |
 
 ---
 

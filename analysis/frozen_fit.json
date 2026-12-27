@@ -158,5 +158,60 @@
       "mean_ld_fitting_set": 4.391862503845292
     }
   },
-  "per_model_note": "Added 2026-12-26 (DEVIATIONS.md D6). The top-level 'fit' block is AlphaGenome 2 and is unchanged. Each family's blind predictions MUST be scored with its OWN constants from this block. Scoring one family's predictions with another family's constants confounds cross-architecture transfer with cross-screen transfer, which is not what H2 asks. The tilts range from -0.638 (Borzoi) to -1.467 (NTv3), so the confound would be large. Fitted by the identical procedure in analysis/scripts/h1.py; AlphaGenome 2 reproduces the frozen top-level values exactly, which is the check that the procedure matched."
+  "per_model_note": "Added 2026-12-26 (DEVIATIONS.md D6). The top-level 'fit' block is AlphaGenome 2 and is unchanged. Each family's blind predictions MUST be scored with its OWN constants from this block. Scoring one family's predictions with another family's constants confounds cross-architecture transfer with cross-screen transfer, which is not what H2 asks. The tilts range from -0.638 (Borzoi) to -1.467 (NTv3), so the confound would be large. Fitted by the identical procedure in analysis/scripts/h1.py; AlphaGenome 2 reproduces the frozen top-level values exactly, which is the check that the procedure matched.",
+  "cell_type_conditions": {
+    "_note": "Resolved 2026-12-26 from dna_client.supported_conditions() on alphagenome 2.1.0 (2799 conditions). Read off the model, never guessed. The runner's --api_condition default is EFO:0002067 (K562): correct for Morris and the four K562 screens, WRONG for the others, and the runner issues no warning. See DEVIATIONS.md D7.",
+    "_source": "alphagenome.models.v2.dna_client.DnaClient.supported_conditions()",
+    "Xie": {
+      "cell_type": "K562",
+      "condition": "EFO:0002067",
+      "rna_seq": "observed"
+    },
+    "Klann": {
+      "cell_type": "K562",
+      "condition": "EFO:0002067",
+      "rna_seq": "observed"
+    },
+    "Reilly": {
+      "cell_type": "K562",
+      "condition": "EFO:0002067",
+      "rna_seq": "observed"
+    },
+    "K562_DC_TAP": {
+      "cell_type": "K562",
+      "condition": "EFO:0002067",
+      "rna_seq": "observed"
+    },
+    "GM12878": {
+      "cell_type": "GM12878",
+      "condition": "EFO:0002784",
+      "rna_seq": "observed"
+    },
+    "HCT116": {
+      "cell_type": "HCT116",
+      "condition": "EFO:0002824",
+      "rna_seq": "observed"
+    },
+    "Jurkat": {
+      "cell_type": "Jurkat",
+      "condition": "CLO:0007045",
+      "rna_seq": "observed",
+      "biosample_name": "Jurkat, Clone E6-1 cell",
+      "rejected_alternative": {
+        "condition": "EFO:0002796",
+        "biosample_name": "Jurkat",
+        "rna_seq": "imputed_exploratory",
+        "why_rejected": "imputed, not measured; Nasser et al. 2021 used Jurkat E6-1, so CLO:0007045 is both the correct match and the measured one"
+      }
+    },
+    "WTC11": {
+      "cell_type": "WTC11",
+      "condition": null,
+      "rna_seq": null,
+      "status": "NOT SUPPORTED by AlphaGenome 2",
+      "evidence": "zero matches for wtc / ipsc / pluripotent / induced across all 2799 supported conditions; the 33 'stem' matches are primary cells and tissues, none an iPSC line",
+      "consequence": "14 pairs excluded from the AlphaGenome arm; blind set 124 -> 110"
+    }
+  },
+  "cell_type_conditions_rule": "A screen may only be run with its own condition from this block. A screen whose condition is null, or whose rna_seq is not 'observed', must not be run and scored as a measured prediction."
 }
