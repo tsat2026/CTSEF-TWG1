@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarun Sathya — Computational Biology Portfolio</title>
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --ink:#e6edf3; --dim:#9aa7b4;
+  --line:#2a3340; --accent:#4cc9f0; --accent2:#f72585; --ok:#34d399; --warn:#fbbf24;
+  --purple:#a78bfa; --orange:#fb923c;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --bar:60px;
+}
+html[data-theme="paper"]{
+  --bg:#f6f4ef; --panel:#fffefb; --panel2:#efece4; --ink:#1a1a18; --dim:#5d5c55;
+  --line:#ddd8cc; --accent:#0f6b8c; --accent2:#a3123f; --ok:#0f7a4f; --warn:#8a5a00;
+  --purple:#6d4bc4; --orange:#b85c10;
+}
+html[data-theme="midnight"]{
+  --bg:#0b1020; --panel:#141a2e; --panel2:#1b2340; --ink:#e8ecf8; --dim:#98a2c0;
+  --line:#2b3454; --accent:#7dd3fc; --accent2:#f0abfc; --ok:#4ade80; --warn:#fcd34d;
+  --purple:#c4b5fd; --orange:#fdba74;
+}
+html[data-theme="forest"]{
+  --bg:#0c1410; --panel:#14201a; --panel2:#1b2b23; --ink:#e3ece6; --dim:#93a89c;
+  --line:#27392f; --accent:#5eead4; --accent2:#fb7185; --ok:#86efac; --warn:#fde047;
+  --purple:#a5b4fc; --orange:#fdba74;
+}
+html[data-theme="sepia"]{
+  --bg:#f4ecdf; --panel:#fdf8ef; --panel2:#ebe0cd; --ink:#2b2318; --dim:#6b5d49;
+  --line:#ddd0b8; --accent:#9a5b1e; --accent2:#9d2235; --ok:#4a6b2a; --warn:#8a5a00;
+  --purple:#6b4fa0; --orange:#a8530f;
+}
+html[data-theme="ink"]{
+  --bg:#ffffff; --panel:#ffffff; --panel2:#f7f7f7; --ink:#000000; --dim:#4a4a4a;
+  --line:#c9c9c9; --accent:#000000; --accent2:#000000; --ok:#000000; --warn:#000000;
+  --purple:#000000; --orange:#000000;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;
+     -webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-wrap:break-word}
+img,svg,table{max-width:100%}
+
+/* ---- sticky bar + in-page nav ---- */
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in oklab,var(--bg) 92%,transparent);
+     backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1020px;margin:0 auto;padding:0 22px;height:var(--bar);
+        display:flex;align-items:center;gap:18px}
+.brand{font-family:var(--mono);font-size:16px;letter-spacing:.11em;text-transform:uppercase;
+       color:var(--ink);white-space:nowrap;flex-shrink:0;font-weight:600}
+nav{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;margin-right:auto;
+    -webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{font-size:14px;color:var(--dim);text-decoration:none;white-space:nowrap;
+      padding:3px 0;border-bottom:1.5px solid transparent;transition:color .15s,border-color .15s}
+nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+select{font-family:var(--sans);font-size:12.5px;color:var(--ink);background:var(--panel2);
+       border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer;flex-shrink:0}
+
+.wrap{max-width:1020px;margin:0 auto;padding:52px 22px 100px}
+
+/* ---- type ---- */
+h1{font-family:var(--serif);font-size:clamp(32px,5.4vw,50px);line-height:1.06;margin:0 0 10px;
+   font-weight:600;letter-spacing:-.018em}
+h2{font-family:var(--serif);font-size:clamp(20px,2.7vw,27px);margin:62px 0 4px;font-weight:600;
+   padding-top:26px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--bar) + 14px);
+   position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:56px;height:1px;background:var(--accent)}
+h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+   color:var(--accent);margin:24px 0 8px}
+p{margin:0 0 15px;font-size:15.5px;max-width:74ch}
+.sub{color:var(--dim);font-size:16.5px;max-width:66ch;line-height:1.6}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+        color:var(--accent2);margin:0 0 16px;max-width:none}
+.meta{font-family:var(--mono);font-size:12px;color:var(--dim);margin:22px 0 0;
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.meta a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+.meta a:hover{border-bottom-color:var(--accent)}
+.dot{opacity:.4}
+
+/* ---- blocks ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0;
+      align-content:start}
+/* awards: 5 cards into a 3-col grid, longest spanning 2 -> one closed rectangle, no orphan row */
+.grid.awards{grid-template-columns:repeat(3,1fr)}
+.grid.awards .wide{grid-column:span 2}
+/* skills: 4 cards as a 2x2 block, wider measure than 4 thin columns */
+.grid.skills{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+      transition:border-color .16s,transform .16s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h4{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+         color:var(--dim);margin:0 0 10px;font-weight:500}
+.card p{font-size:14.3px;margin:0;max-width:none;line-height:1.6}
+.card .big{font-family:var(--serif);font-size:20px;line-height:1.28;display:block;margin-bottom:7px}
+.lead{border-left:3px solid var(--accent2);background:var(--panel);padding:18px 22px;
+      margin:28px 0;border-radius:0 10px 10px 0}
+.lead .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;
+           color:var(--accent2);display:block;margin-bottom:8px}
+.lead p{margin:0;font-family:var(--serif);font-size:18px;font-style:italic;max-width:64ch;line-height:1.55}
+.row{display:grid;grid-template-columns:132px 1fr;gap:22px;padding:18px 0;
+     border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:none}
+.row .when{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.04em;padding-top:4px}
+.row .what strong{font-size:15.8px;display:block;margin-bottom:4px}
+.row .what span{font-size:14.4px;color:var(--dim)}
+ul.clean{list-style:none;padding:0;margin:11px 0 0}
+ul.clean li{font-size:14.4px;padding:5px 0 5px 18px;position:relative;color:var(--dim);line-height:1.58}
+ul.clean li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:1.5px;background:var(--accent)}
+ul.clean li b{color:var(--ink);font-weight:600}
+.alist{list-style:none;padding:0;margin:10px 0 0;display:grid;
+       grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0 30px}
+.alist li{display:flex;justify-content:space-between;gap:18px;align-items:baseline;
+          padding:9px 0;border-bottom:1px solid var(--line);font-size:14.6px;color:var(--dim)}
+.alist li b{font-weight:600;color:var(--ink)}
+.alist li em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dim);
+             white-space:nowrap;flex-shrink:0}
+.grid.pair{grid-template-columns:repeat(2,1fr)}
+@media (max-width:620px){.grid.pair{grid-template-columns:1fr}}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}
+.pill{font-family:var(--mono);font-size:11px;padding:5px 11px;border-radius:20px;
+      border:1px solid var(--line);color:var(--dim);background:var(--panel)}
+.pill.hot{color:var(--accent);border-color:var(--accent)}
+figure{margin:26px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+       padding:22px;overflow-x:auto;max-width:100%}
+figure svg{display:block;min-width:620px;width:100%;height:auto}
+figcaption{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:15px;line-height:1.65;
+           max-width:78ch}
+
+/* ---- disclaimers ---- */
+.disc{margin-top:64px;padding-top:26px;border-top:1px solid var(--line)}
+.disc h4{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+         color:var(--dim);margin:0 0 14px;font-weight:500}
+.disc dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:14px 26px}
+.disc dt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+         color:var(--accent);margin-bottom:4px}
+.disc dd{margin:0 0 4px;font-size:12.8px;color:var(--dim);line-height:1.62}
+footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);
+       font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9}
+
+/* ---- capability map (var() must live in CSS, not SVG attributes) ---- */
+.cap .box{fill:var(--panel2);stroke:var(--line);stroke-width:1}
+.cap .hdr{font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-anchor:start}
+.cap .h1c{fill:var(--accent)} .cap .h2c{fill:var(--purple)} .cap .h3c{fill:var(--orange)}
+.cap .rule1{stroke:var(--accent)} .cap .rule2{stroke:var(--purple)} .cap .rule3{stroke:var(--orange)}
+.cap .rule1,.cap .rule2,.cap .rule3{stroke-width:2;stroke-linecap:round}
+.cap .t{font-family:var(--sans);font-size:12px;fill:var(--ink)}
+.cap .arrow{stroke:var(--dim);stroke-width:1.3;fill:none;opacity:.75}
+.cap .goal{fill:var(--panel);stroke:var(--accent);stroke-width:1.6}
+.cap .q{font-family:var(--serif);font-size:14.5px;fill:var(--ink);text-anchor:middle}
+.cap .qs{font-family:var(--mono);font-size:10px;fill:var(--dim);text-anchor:middle}
+.cap .ah{fill:var(--dim)}
+
+/* ---- narrow screens ---- */
+@media (max-width:900px){
+  .grid.awards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .grid,.grid.awards,.grid.skills{grid-template-columns:1fr}
+  .grid.awards .wide{grid-column:span 1}
+}
+@media (max-width:820px){
+  .wrap{padding:38px 18px 80px}
+  .row{grid-template-columns:1fr;gap:6px}
+  .row .when{padding-top:0}
+  nav{display:none}
+}
+@media print{
+  .bar{display:none} .wrap{padding:0;max-width:none} html{scroll-behavior:auto}
+  body{background:#fff;color:#000}
+  h2{break-after:avoid} .card,.row,figure{break-inside:avoid}
+  .card:hover{transform:none}
+  .cap .box,.cap .goal{fill:none;stroke:#000} .cap .t,.cap .q{fill:#000}
+  figure svg{min-width:0}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <span class="brand">Tarun Sathya</span>
+  <nav>
+    <a href="#research">Research</a>
+    <a href="#coursework">Coursework</a>
+    <a href="#programmes">Programmes</a>
+    <a href="#awards">Awards</a>
+    <a href="#skills">Skills</a>
+    <a href="#background">Background</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <select id="theme" aria-label="Visual theme">
+    <option value="slate">Slate</option>
+    <option value="midnight">Midnight</option>
+    <option value="forest">Forest</option>
+    <option value="paper">Paper</option>
+    <option value="sepia">Sepia</option>
+    <option value="ink">Ink (print)</option>
+  </select>
+</div></div>
+
+<div class="wrap">
+
+<p class="kicker">Computational genomics · Regulatory variants · Trustworthy AI</p>
+<h1>Tarun Sathya</h1>
+<p class="sub">High-school researcher in computational genomics and AI, working on whether the
+models now used to judge disease-causing genetic variants can be trusted — and on making their
+answers checkable by people who did not run them.</p>
+<div class="meta">
+  <span>Newington High School</span><span class="dot">·</span>
+  <span>Class of 2028</span><span class="dot">·</span>
+  <span>Newington, Connecticut</span><span class="dot">·</span>
+  <a href="mailto:tsat2026@gmail.com">tsat2026@gmail.com</a>
+</div>
+
+<div class="lead">
+  <span class="lbl">The through-line</span>
+  <p>One question, asked twice with different instruments. In a clinical genetics laboratory it was:
+  which variants change how a patient metabolises a drug? In computation it is: when an AI model
+  decides which variants matter, how do we know it is right — and how does anyone else check?</p>
+</div>
+
+<h2 id="research">Current research</h2>
+<h3>Connecticut Science &amp; Engineering Fair 2027</h3>
+<p><strong>Trustworthy Genomic AI: Deterministic Correction of Distance-Dependent Error in AI
+Prediction of Disease-Causing Regulatory Variants, with Independent Validation and
+Provenance.</strong></p>
+<p>Most disease-associated genetic variation sits outside genes, in regulatory elements that can act
+on a gene from hundreds of thousands of DNA letters away. Deep-learning models now predict those
+effects from sequence alone — and they rank enhancers roughly correctly while systematically
+<em>shrinking</em> how large the effects are, with the shortfall widening the further an element
+sits from the gene it controls.</p>
+<p>Measuring that gap is established work. Correcting it is not. This project asks whether the error
+can be corrected by a rule that <em>transfers</em>: fitted on one laboratory's published dataset,
+then applied unchanged to a dataset from a different laboratory using a different assay — with every
+number emitted alongside a signed manifest, so a third party can reproduce and verify it.</p>
+<p>The work is entirely computational. It uses measurements and sequence already published by other
+laboratories; no biological material is handled.</p>
+<div class="grid">
+  <div class="card"><h4>Why it matters</h4><p>Large budgets now follow a handful of groups' AI models
+    in deciding which genetic variants matter, and those verdicts are rarely checked independently.
+    A confidently wrong magnitude misdirects patients and research alike.</p></div>
+  <div class="card"><h4>Method</h4><p>A fit-and-transfer test. Distance-dependent bias estimated by
+    isotonic regression on a CRISPR-interference screen, inverted into a correction, then frozen and
+    applied to a held-out screen never examined during fitting.</p></div>
+  <div class="card"><h4>Pays off either way</h4><p>Whether the shortfall proves to be systematic bias
+    or irreducible variance is itself the result — so the project reports a finding even if the
+    correction does not transfer.</p></div>
+</div>
+
+<h3>Stanford RNA 3D Folding &#183; participant</h3>
+<p>A second, concurrent problem in the same family: predicting the three-dimensional structure an
+RNA molecule folds into, given only its sequence. Work so far covers extracting C1&#8242; backbone
+coordinates from PDB structure files, resolving gaps in the test set where ligand identifiers and
+SMILES strings are absent, and sizing a hosted GPU notebook workspace against the size of the
+training structures.</p>
+<p>It asks the fair project's question in a different register — there, how far a model can be
+trusted to predict regulatory consequence from sequence; here, physical structure from sequence.
+Both are sequence-to-consequence prediction, and both turn on knowing where the model stops being
+reliable.</p>
+
+<h2 id="map">Capability map</h2>
+<figure>
+<svg class="cap" viewBox="0 0 860 264" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Regulatory genomics, machine learning and verifiable science converging on one question">
+  <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7.6" refY="3.2" orient="auto">
+    <path class="ah" d="M0,0 L7.6,3.2 L0,6.4 z"/></marker></defs>
+
+  <line class="rule1" x1="34"  y1="13" x2="68"  y2="13"/>
+  <line class="rule2" x1="346" y1="13" x2="380" y2="13"/>
+  <line class="rule3" x1="658" y1="13" x2="692" y2="13"/>
+  <text class="hdr h1c" x="34"  y="33">REGULATORY GENOMICS</text>
+  <text class="hdr h2c" x="346" y="33">MACHINE LEARNING</text>
+  <text class="hdr h3c" x="658" y="33">VERIFIABLE SCIENCE</text>
+
+  <rect class="box" x="18"  y="46" width="200" height="108" rx="9"/>
+  <rect class="box" x="330" y="46" width="200" height="108" rx="9"/>
+  <rect class="box" x="642" y="46" width="200" height="108" rx="9"/>
+
+  <g class="t">
+    <text x="34" y="73">Enhancer&#8211;gene regulation</text>
+    <text x="34" y="94">Variant effect prediction</text>
+    <text x="34" y="115">CRISPRi screens</text>
+    <text x="34" y="136">GWAS &#183; genotype&#8211;phenotype</text>
+    <text x="346" y="73">Sequence-to-function models</text>
+    <text x="346" y="94">Calibration &#183; bias vs variance</text>
+    <text x="346" y="115">Isotonic regression &#183; PCA</text>
+    <text x="346" y="136">Probability &#183; optimisation</text>
+    <text x="658" y="73">Signed provenance</text>
+    <text x="658" y="94">Reproducible pipelines</text>
+    <text x="658" y="115">Independent validation</text>
+    <text x="658" y="136">Zero-knowledge proofs</text>
+  </g>
+
+  <g class="arrow" marker-end="url(#ah)">
+    <path d="M118,156 C118,186 392,178 414,196"/>
+    <path d="M430,156 L430,194"/>
+    <path d="M742,156 C742,186 468,178 446,196"/>
+  </g>
+
+  <rect class="goal" x="236" y="200" width="388" height="48" rx="10"/>
+  <text class="q"  x="430" y="222">Can we trust what AI says about a variant?</text>
+  <text class="qs" x="430" y="239">measure the error &#183; correct it &#183; prove the run</text>
+</svg>
+<figcaption>These are the project's own three parts. The genomics column decides which predictions
+are worth checking; the machine-learning column is where the error is measured and corrected; the
+verifiability column is what lets someone who does not trust the researcher confirm the result
+anyway.</figcaption>
+</figure>
+
+<h2 id="axes">Three axes the work sits on</h2>
+<div class="grid">
+  <div class="card"><h4>Computational biology &amp; genomics</h4>
+    <p>Regulatory variation is where most disease-associated genetics lives and where prediction is
+    hardest. The project works on the part that is measurable: effect magnitude, and how it decays
+    with distance from the gene.</p></div>
+  <div class="card"><h4>AI and AI safety</h4>
+    <p>This is model calibration and independent validation in a scientific domain — establishing
+    where a model's outputs can be relied on and where they cannot, and attaching provenance so the
+    claim survives scrutiny. Safety as accountability, not as sentiment.</p></div>
+  <div class="card"><h4>Medicine</h4>
+    <p>Variant interpretation is already clinical. Pharmacogenetics decides drug dosing today; the
+    same reasoning decides which noncoding variants in a patient's genome deserve attention. The aim
+    is an MD-PhD-shaped path through computation into care.</p></div>
+</div>
+
+<h2 id="coursework">University-level coursework</h2>
+<div class="row">
+  <div class="when">Jul – Dec 2025</div>
+  <div class="what"><strong>Introduction to Proteogenomics — IIT Bombay (NPTEL)</strong>
+    <span>Third-year B.Tech Biotechnology course, taken while in high school.
+    <b>Finished in the top 2% of the class.</b></span>
+    <ul class="clean">
+      <li>Next-generation sequencing; <b>genome-wide association studies and genotype–phenotype
+        correlation</b> — directly upstream of the current project.</li>
+      <li>RNA-seq and transcriptomics; epigenomics via ChIP-seq and methylation.</li>
+      <li>Machine learning and statistical methods applied to multi-omic data.</li>
+      <li>Pathway enrichment, network analysis, gene set enrichment analysis.</li>
+      <li>Proteomics technologies, gel-based and mass-spectrometry-based.</li>
+    </ul>
+  </div>
+</div>
+<div class="row">
+  <div class="when">Completed</div>
+  <div class="what"><strong>Mathematical Foundations for Machine Learning — Indian Institute of
+    Science (NPTEL)</strong>
+    <span>The mathematics the current project actually runs on.</span>
+    <ul class="clean">
+      <li><b>Linear algebra</b> — eigenvalues and eigenvectors, symmetric matrices,
+        diagonalisability, principal component analysis, singular value decomposition, least squares.</li>
+      <li><b>Probability and statistics</b> — Bayes' theorem, measure theory, random variables,
+        expectation and variance, covariance matrices, the central limit theorem.</li>
+      <li><b>Multivariable calculus</b> — Taylor approximation, partial derivatives, gradients,
+        matrix derivatives, gradient descent.</li>
+      <li><b>Neural networks</b> — the perceptron, weights and biases, activation functions, linear
+        and logistic regression, supervised and unsupervised methods.</li>
+    </ul>
+  </div>
+</div>
+<div class="row">
+  <div class="when">High school</div>
+  <div class="what"><strong>Newington High School</strong>
+    <span>Personalized Medicine and Genomics · AP Computer Science A (Java: data structures,
+    algorithms, object-oriented programming) · AP Chemistry · AP Biology ·
+    AP Calculus BC (University Calculus 1 and 2)</span></div>
+</div>
+
+<h2 id="programmes">Programmes and training</h2>
+<div class="row">
+  <div class="when">Summer 2026<br>continuing</div>
+  <div class="what"><strong>miRcore Computational Biology Camp</strong>
+    <span>Selective research camp, small-group format with teaching-assistant support and University
+    of Michigan faculty. The two miRcore weeks ran back to back, one attended in person and one
+    online.</span>
+    <ul class="clean">
+      <li><b>RNA-biomarker discovery from patient RNA-expression data</b> for a group-selected
+        disease, with the differential-expression statistics and pathway analysis that carry the
+        result.</li>
+      <li>A complete project arc inside a week: disease selection, laboratory DNA extraction,
+        statistical testing and expression analysis, then a final research presentation.</li>
+      <li>Continuing through autumn 2026 in the <b>miRcore Volunteer Program</b>, which the camp
+        qualifies for, working toward a <b>GIDAS</b> (Genes In Diseases And Symptoms) chapter at
+        Newington High School.</li>
+    </ul>
+  </div>
+</div>
+<div class="row">
+  <div class="when">Summer 2026</div>
+  <div class="what"><strong>miRcore Biotechnology Sequencing Camp</strong>
+    <span>The sequencing counterpart, which the computational biology camp is the prerequisite for.</span>
+    <ul class="clean">
+      <li><b>Next-generation sequencing and variant calling</b> — detecting respiratory viral
+        infection from sequence data and calling the variants that distinguish samples.</li>
+      <li>Unix and the command line, nucleotide-hybridisation thermodynamics, and job submission on
+        the <b>University of Michigan Great Lakes HPC cluster</b>.</li>
+    </ul>
+  </div>
+</div>
+<div class="row">
+  <div class="when">Summer 2026<br>residential</div>
+  <div class="what"><strong>Biotech Engineering and Innovations in Genetics — The Lawrence Hall of
+    Science, UC Berkeley</strong>
+    <span>Five-day intensive on the UC Berkeley campus, developed with the Innovative Genomics
+    Institute founded by Nobel laureate Jennifer Doudna. Attended as a resident, with on-campus
+    housing and evening programming.</span>
+    <ul class="clean">
+      <li><b>CRISPR gene editing in bacteria</b> — plasmid transformation, restriction-enzyme
+        mapping, PCR and gel electrophoresis, under sterile technique.</li>
+      <li>Structured debate on the <b>ethics of gene-editing applications</b>, closing with a
+        project presentation.</li>
+      <li>Toured the <b>Innovative Genomics Institute</b> and other biotech research laboratories
+        on campus.</li>
+      <li>Certificate of Completion from The Lawrence and UC Berkeley.</li>
+    </ul>
+  </div>
+</div>
+<div class="row">
+  <div class="when">Grade 7 – Grade 8<br>2022 – 2024</div>
+  <div class="what"><strong>Academy of Biomedical Sciences — Martin Kellogg Middle School, Newington</strong>
+    <span>Newington's biomedical track, entered in Grade 7 and carried forward into the high-school
+    programme — a multi-year sequence, not an elective.</span>
+    <ul class="clean">
+      <li>Where the biomedical path began, and the setting for seven of the academic awards below.</li>
+      <li>A Grade 7 field trip to the <b>UConn Storrs genomics campus</b> — sequencers ranging from
+        half-million-dollar instruments to units that plug into a laptop, and how disease-causing
+        variants are read out of patient genomes — is what pointed the track at genomics.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="awards">Awards and recognition</h2>
+
+<h3>Research and competition</h3>
+<div class="grid pair">
+  <div class="card"><h4>ZK Hack Montreal 2024</h4>
+    <span class="big">IGV Genomics</span>
+    <p>Top project in the Risc-Zero bounty, $200 prize. A zero-knowledge proof system that verifies
+    a nucleotide substring is present inside a larger sequence without revealing the sequence. Built
+    in 24&#8211;48 hours &#8212; and the origin of the provenance strand in the current project.</p></div>
+  <div class="card"><h4>IIT Bombay &#183; NPTEL &#183; 2025</h4>
+    <span class="big">Top 2% of class</span>
+    <p>Introduction to Proteogenomics, a third-year undergraduate biotechnology course, taken and
+    topped while in high school.</p></div>
+</div>
+
+<h3>Newington High School</h3>
+<ul class="alist">
+  <li><span><b>Portrait of a Graduate</b> &#183; Student of the Month</span><em>Feb 2025</em></li>
+  <li><span><b>High Honors</b> &#183; Quarter 1</span><em>Nov 2024</em></li>
+  <li><span><b>Physical Sciences Honors Award</b></span><em>&#8212;</em></li>
+  <li><span><b>Outstanding Student Award</b></span><em>sophomore year</em></li>
+</ul>
+
+<h3>Martin Kellogg Middle School &#183; Academy of Biomedical Sciences</h3>
+<ul class="alist">
+  <li><span><b>Overall Academic Excellence</b></span><em>Jun 2024</em></li>
+  <li><span><b>Academic Excellence in Science</b></span><em>Jun 2024</em></li>
+  <li><span><b>Henry Rothauser Mathematics Award</b></span><em>Jun 2024</em></li>
+  <li><span><b>Robert Rosen Memorial Science Award</b></span><em>Jun 2023</em></li>
+  <li><span><b>Academic Achievement</b> &#183; Core 1</span><em>Jun 2023</em></li>
+  <li><span><b>Consistent Excellence in Social Studies</b> &#183; Core 3</span><em>Jun 2023</em></li>
+  <li><span><b>Certificate of Excellence</b> &#183; English Language Arts</span><em>Jun 2023</em></li>
+</ul>
+
+<h3>Outside school</h3>
+<ul class="alist">
+  <li><span><b>Certificate of Excellence</b> &#183; RSM Rocky Hill &#8212; good conduct and
+    outstanding academic excellence</span><em>2022&#8211;23</em></li>
+</ul>
+
+<h2 id="skills">Technical skills</h2>
+<div class="grid skills">
+  <div class="card"><h4>Computational</h4><p>Java at advanced AP level — class design, data
+    structures, recursion, algorithms. Python for bioinformatics and R for statistical computing,
+    both in active development for this project.</p></div>
+  <div class="card"><h4>Statistics &amp; ML</h4><p>Principal component analysis, singular value
+    decomposition, regression and model calibration, probability and inference, optimisation and
+    gradient descent, supervised and unsupervised methods.</p></div>
+  <div class="card"><h4>Genomic data</h4><p>NGS analysis pipelines, multi-omics integration, public
+    repository data (ENCODE, GENCODE, Zenodo), pathway enrichment, network analysis, gene set
+    enrichment analysis.</p></div>
+  <div class="card"><h4>Verifiability</h4><p>Cryptographic hashing and signed run manifests,
+    reproducible analysis pipelines, and zero-knowledge proof systems via the Risc-Zero
+    protocol.</p></div>
+</div>
+
+<h2 id="background">Prior laboratory grounding</h2>
+<p class="sub" style="margin-bottom:4px">Earlier experience, not part of the current project — but
+the reason its questions are the ones being asked.</p>
+<div class="row">
+  <div class="when">2023 – 2025</div>
+  <div class="what"><strong>Center for DNA Guided Medicine — Research Shadow</strong>
+    <span>Hartford, Connecticut · CLIA-certified high-complexity medical research laboratory</span>
+    <ul class="clean">
+      <li>Case studies in <b>pharmacogenetics</b> across psychiatry and cardiology: how variants in
+        <b>CYP2C19</b> and <b>CYP2D6</b> alter drug metabolism, and therefore dosing. Variant
+        interpretation with a clinical consequence — the same question the current project asks of
+        AI models.</li>
+      <li>Molecular genetics technique: nucleic acid extraction, PCR amplification and optimisation,
+        gel electrophoresis, parallel genotyping and SNP assays, infectious disease testing.</li>
+      <li>Instrumentation: high-complexity PCR, qPCR and RT-PCR systems, liquid-handling robotics,
+        BD Max molecular diagnostics, high-precision micropipetting, CLIA laboratory standards.</li>
+      <li>What it leaves behind: a working sense of how the measurements that computational models
+        are trained and judged against are physically produced, and where they are noisy.</li>
+    </ul>
+  </div>
+</div>
+<div class="row">
+  <div class="when">2025 – 2026</div>
+  <div class="what"><strong>Midstate Medical Center — Patient Services Volunteer</strong>
+    <span>Meriden, Connecticut. Assisted patients navigating the Medical Office Building to their
+    appointments; direct exposure to a working clinical environment.</span></div>
+</div>
+
+<h2 id="interests">Research interests</h2>
+<h3>Core</h3>
+<div class="pills">
+  <span class="pill hot">Gene regulation &amp; epigenomics</span>
+  <span class="pill hot">Genomic variant interpretation</span>
+  <span class="pill hot">Model calibration &amp; trustworthy AI</span>
+  <span class="pill hot">Reproducible computational science</span>
+</div>
+<h3>Expression, sequencing and biomarkers</h3>
+<div class="pills">
+  <span class="pill">RNA-biomarker discovery</span><span class="pill">Patient RNA-expression analysis</span>
+  <span class="pill">Differential expression &amp; pathway analysis</span>
+  <span class="pill">NGS and variant calling</span>
+  <span class="pill">High-performance computing for genomics</span>
+  <span class="pill">Multi-omics integration</span><span class="pill">Single-cell genomics</span>
+  <span class="pill">Spatial biology</span>
+</div>
+<h3>Protein design and structure</h3>
+<div class="pills">
+  <span class="pill">Protein binder design</span><span class="pill">Protein&#8211;protein interaction</span>
+  <span class="pill">RNA and protein structure prediction</span>
+  <span class="pill">Design&#8211;build&#8211;test loops with experimental validation</span>
+  <span class="pill">Neoantigen and pMHC targeting</span>
+  <span class="pill">Generative protein design</span>
+</div>
+<h3>Genome editing and therapy</h3>
+<div class="pills">
+  <span class="pill">CRISPR-Cas genome editing</span><span class="pill">Base editing</span>
+  <span class="pill">In-vivo delivery &amp; lipid nanoparticles</span>
+  <span class="pill">Ethics of genome editing</span>
+  <span class="pill">Cancer systems biology</span><span class="pill">Computational immunotherapy</span>
+  <span class="pill">Tumour heterogeneity &amp; immunotherapy resistance</span>
+  <span class="pill">Pharmacogenetics</span>
+</div>
+<h2 id="contact">Looking for</h2>
+<p>Research mentorship and long-term internships in computational genomics, gene regulation,
+<strong>deep learning</strong> for biological sequence data, <strong>AI safety</strong> and
+trustworthy machine learning, and computational biomedical data science — contributing literature
+review and data analysis, and competing through the Connecticut Science &amp; Engineering Fair,
+Regeneron ISEF and Regeneron STS, AACR high-school symposia, Davidson Fellows and
+computational-biology hackathons.</p>
+
+<section class="disc" aria-labelledby="disc-h">
+  <h4 id="disc-h">Notices</h4>
+  <dl>
+    <div><dt>Personal page</dt><dd>Written and maintained by Tarun Sathya. Newington High School,
+      the Center for DNA Guided Medicine, IIT Bombay, the Indian Institute of Science and Midstate
+      Medical Center are named only to describe coursework, experience and service. None of them
+      endorses this page, reviewed it, or is responsible for its contents.</dd></div>
+    <div><dt>Research in progress</dt><dd>The Connecticut Science &amp; Engineering Fair 2027 project
+      is ongoing. No results, findings or conclusions are claimed here — what is described is the
+      question, the method and the planned validation. Any figures published later will carry their
+      data source and the date they were produced.</dd></div>
+    <div><dt>Not medical advice</dt><dd>Material on genetic variants, drug metabolism and disease is
+      educational. It is not medical, diagnostic, pharmacogenetic or treatment advice, and must not
+      be used to make decisions about anyone's care. Speak to a qualified clinician.</dd></div>
+    <div><dt>No data collected</dt><dd>This is a static page. It sets no cookies, runs no analytics
+      and contains no trackers, and it transmits nothing about visitors. The theme you choose is
+      saved only in your own browser's local storage and can be cleared at any time.</dd></div>
+    <div><dt>Contact</dt><dd>The author is a secondary-school student and a minor resident in
+      Connecticut. Email is the only contact channel published; no postal address or telephone
+      number appears on this page. Correspondence may be reviewed by a parent or guardian, and
+      enquiries about research placements should expect their involvement.</dd></div>
+    <div><dt>Accuracy and reuse</dt><dd>Details are updated periodically and may change without
+      notice; coursework, awards and affiliations are as recorded at the time of writing. Text and
+      diagrams are the author's own work, &#169; Tarun Sathya. Please ask before reproducing them.</dd></div>
+  </dl>
+</section>
+
+<footer>
+  Tarun Sathya · Newington High School, Connecticut · <a href="mailto:tsat2026@gmail.com"
+  style="color:var(--accent)">tsat2026@gmail.com</a><br>
+  References available on request.
+</footer>
+</div>
+
+<script>
+(function(){
+  var sel = document.getElementById('theme'), root = document.documentElement;
+  try { var saved = localStorage.getItem('tarun-portfolio-theme');
+        if (saved) { root.setAttribute('data-theme', saved); sel.value = saved; } } catch(e){}
+  sel.addEventListener('change', function(){
+    root.setAttribute('data-theme', sel.value);
+    try { localStorage.setItem('tarun-portfolio-theme', sel.value); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

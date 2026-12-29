@@ -1,0 +1,37 @@
+================================================================================
+GASPERINI BENCHMARK SUMMARY -- AlphaGenome
+================================================================================
+
+MODEL INFORMATION
+--------------------------------------------------------------------------------
+Model: AlphaGenome 2 (DeepMind AlphaGenome API)
+Client:     alphagenome 2.1.0 | model version ALL_FOLDS | condition EFO:0002824
+Tracks:     AlphaGenome 2 API | condition EFO:0002824 | 12 tracks (3 measured, 9 imputed) | measured only | strand-aware (+/.: 2, -/.: 2)
+API calls:  1021 (0 retries) | run date 2026-12-27
+
+EVALUATION PARAMETERS
+--------------------------------------------------------------------------------
+Context window:    1,048,576 bp
+Genome build:      hg38
+N shuffles:        50
+Shuffle seed:      0
+Enhancer window:   2000 bp
+Modality (1 bp head): rna_seq
+TTA shifts:        [0] bp
+TTA reverse-comp:  False
+TTA passes/seq:    1
+Target cell line:  K562
+Metadata file:     ./metadata/track_metadata.parquet
+Tracks:            AlphaGenome 2 API | condition EFO:0002824 | 12 tracks (3 measured, 9 imputed) | measured only | strand-aware (+/.: 2, -/.: 2)
+Aggregation:       mean over GENCODE exon positions (AlphaGenome paper approach)
+Scoring:           fractional drop (pred_WT - pred_CRISPRi) / (pred_WT + eps)
+Resolution:        1 bp (full AlphaGenome forward)
+
+RESULTS
+--------------------------------------------------------------------------------
+Pairs evaluated: 20
+Pearson r  (linear):  0.4566  (p=4.30e-02)
+Spearman r (linear):  0.5113  (p=2.12e-02)
+Pearson r  (log2):    0.3959  (p=8.40e-02)
+Spearman r (log2):    0.5113  (p=2.12e-02)
+================================================================================

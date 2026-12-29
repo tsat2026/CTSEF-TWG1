@@ -96,14 +96,15 @@ PTGER4 was dropped from an earlier 125-pair version: `chromStart` equals `chromE
 > | Distinct elements | 116 | **103** |
 > | Low-power pairs | 22 | **22** |
 > | Pairs beyond 70 kb | 34 | **33** |
-> | Design effect | 1.350 | **1.374** |
-> | Effective n | 91.9 | **80.0** |
+> | Design effect | 1.359 | **1.386** |
+> | Effective n | 91.2 | **79.3** |
 >
 > The 14 WTC11 pairs are almost all well-powered and close-range: the low-power count is
 > unchanged at 22 and the beyond-70 kb count falls only from 34 to 33. The arm therefore loses
 > easy pairs and keeps every hard one, which makes the transfer test harder, not easier.
 >
-> Effective n falls from 91.9 to 80.0, about 13%. Read together with D4, which already recorded
+> Effective n falls from 91.2 to 79.3, about 13%. Power at full transfer falls from
+> 0.238 to **0.221**. Read together with D4, which already recorded
 > a rejection rate of 0.250 at full transfer, the AlphaGenome arm is a descriptive estimate with
 > an interval, not a test with a fair chance of rejecting. Stated here rather than discovered
 > afterwards.

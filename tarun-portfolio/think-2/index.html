@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarun Sathya — Research Portfolio (THINK 2)</title>
+<style>
+:root[data-theme="whiteblue"]{--bg:#ffffff;--surface:#f6f9fd;--ink:#0f1821;--muted:#54616f;--rule:#ccd8e6;--accent:#15539e;--soft:#e6eff9}
+:root[data-theme="paper"]{--bg:#f7f3ea;--surface:#fffdf8;--ink:#23201b;--muted:#6b6358;--rule:#ddd4c3;--accent:#8a5a2b;--soft:#f0e4d2}
+:root[data-theme="linen"]{--bg:#f2f1ec;--surface:#fbfaf7;--ink:#242423;--muted:#6a6a66;--rule:#dcdad2;--accent:#4a6b52;--soft:#e3ebe4}
+:root[data-theme="slate"]{--bg:#eef0f3;--surface:#fbfcfd;--ink:#1f252c;--muted:#5f6b78;--rule:#d3d9e0;--accent:#2f5d8a;--soft:#e0e8f1}
+:root[data-theme="archive"]{--bg:#f4f1f4;--surface:#fdfbfd;--ink:#272227;--muted:#6d646d;--rule:#ddd4dd;--accent:#6b3f63;--soft:#ece0ea}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.62 Georgia,'Iowan Old Style',serif;transition:background .25s,color .25s}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4,.ui,nav,select{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+
+/* top bar: nav + theme dropdown */
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;padding:10px 28px;flex-wrap:wrap}
+.brand{font:600 15px/1 -apple-system,sans-serif;letter-spacing:-.01em;margin-right:2px;white-space:nowrap}
+nav{display:flex;gap:3px;flex-wrap:wrap;flex:1}
+nav a{font:500 13px/1 -apple-system,sans-serif;color:var(--muted);text-decoration:none;
+  padding:7px 9px;border-radius:3px;white-space:nowrap}
+nav a:hover{color:var(--accent);background:var(--soft)}
+.themepick{display:flex;align-items:center;gap:7px;margin-left:auto}
+.themepick label{font:600 10px/1 -apple-system,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+select{font-size:13px;padding:5px 8px;border:1px solid var(--rule);border-radius:3px;
+  background:var(--surface);color:var(--ink);cursor:pointer}
+
+header.hero{padding:50px 0 4px}
+.eyebrow{font:600 11px/1 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-size:40px;line-height:1.12;margin:0 0 9px;font-weight:600;letter-spacing:-.015em}
+.sub{font-size:17.5px;color:var(--muted);margin:0}
+.lede{font-size:19px;line-height:1.55;margin:24px 0 0;max-width:68ch}
+
+.figures{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:34px 0 0}
+.fig{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:17px 15px;min-height:124px}
+.fig .n{font:600 27px/1 -apple-system,sans-serif;color:var(--accent);letter-spacing:-.02em}
+.fig .k{font:600 10px/1.3 -apple-system,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:10px 0 5px}
+.fig .d{font-size:13px;line-height:1.45;color:var(--muted)}
+
+section{padding:44px 0;border-top:1px solid var(--rule);scroll-margin-top:62px}
+h2{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 22px}
+h3{font-size:18px;font-weight:600;margin:0 0 7px}
+p{margin:0 0 15px;max-width:70ch}
+.muted{color:var(--muted)}
+
+.mediasec{padding:26px 0}
+.media{display:flex;align-items:center;gap:16px;background:var(--surface);
+  border:1.5px dashed color-mix(in srgb,var(--accent) 30%, var(--rule));
+  border-radius:4px;padding:15px 18px;text-align:left}
+.media .icon{width:42px;height:42px;flex:none;border-radius:50%;background:var(--soft);
+  display:flex;align-items:center;justify-content:center}
+.media .icon svg{width:17px;height:17px;fill:var(--accent);margin-left:3px}
+.media .mtext{flex:1}
+.media h3{font-size:15.5px;margin:0 0 3px}
+.media p{margin:0;max-width:72ch;font-size:13.2px;line-height:1.5;color:var(--muted)}
+.mbadge{flex:none;font:600 10px/1 -apple-system,sans-serif;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--accent);background:var(--soft);padding:6px 11px;border-radius:20px;white-space:nowrap}
+.media code{background:var(--soft);padding:1px 6px;border-radius:3px;font:12.5px ui-monospace,Menlo,monospace;color:var(--accent)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:20px;display:flex;flex-direction:column}
+.card h3{font-size:15.5px}
+.card .tag{font:600 10px/1 -apple-system,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.card p{font-size:14.5px;margin-bottom:0;flex:1}
+.card .meta{font:500 12.5px/1.4 -apple-system,sans-serif;color:var(--accent);margin-top:11px}
+
+/* record rows: label left, detail right, dates aligned */
+.rows{display:flex;flex-direction:column;gap:0}
+.row{display:grid;grid-template-columns:1fr auto;gap:18px;padding:13px 0;border-top:1px solid var(--rule);align-items:baseline}
+.row:first-child{border-top:none}
+.row .t{font-size:15.5px;line-height:1.5}
+.row .t b{font-weight:600}
+.row .t span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.row .w{font:500 12.5px/1.5 -apple-system,sans-serif;color:var(--accent);white-space:nowrap;text-align:right}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px}
+.chip{background:var(--surface);border:1px solid var(--rule);border-radius:20px;padding:5px 13px;
+  font:500 13px/1 -apple-system,sans-serif;color:var(--muted)}
+.skillgrp{margin-bottom:20px}
+.skillgrp h4{font:600 11px/1 -apple-system,sans-serif;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 9px}
+
+figure{margin:0} figure img{width:100%;border:1px solid var(--rule);border-radius:3px;background:var(--surface);display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
+.note{background:var(--soft);border-left:3px solid var(--accent);padding:13px 17px;font-size:14.5px;border-radius:0 3px 3px 0;margin:0 0 16px}
+.note p{margin:0;max-width:none}
+footer{padding:32px 0 56px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+footer a{color:var(--accent)}
+.fine{font-size:12.5px;line-height:1.6;margin-top:16px;color:var(--muted);max-width:76ch}
+
+.feature{display:block;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);
+  border-radius:3px;padding:26px 28px;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
+.feature:hover{box-shadow:0 2px 14px rgba(0,0,0,.07);transform:translateY(-1px)}
+.ftag{font:600 10px/1 -apple-system,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.feature h3{font-size:23px;line-height:1.25;margin:0 0 7px;letter-spacing:-.01em}
+.fsub{font-size:15.5px;color:var(--muted);margin:0 0 20px;max-width:64ch}
+.fstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 0 4px;border-top:1px solid var(--rule)}
+.fstats div{display:flex;flex-direction:column}
+.fstats b{font:600 22px/1.1 -apple-system,sans-serif;color:var(--accent);letter-spacing:-.02em}
+.fstats span{font:500 11.5px/1.35 -apple-system,sans-serif;color:var(--muted);margin-top:5px}
+.more{display:inline-block;font:600 12.5px/1 -apple-system,sans-serif;color:var(--accent);margin-top:16px}
+.bcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+.landhead{font:600 11px/1 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 13px}
+.bc{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:3px;
+  padding:18px 19px;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
+.bc:hover{box-shadow:0 2px 12px rgba(0,0,0,.06);transform:translateY(-1px)}
+.bc h4{font:600 14px/1 -apple-system,sans-serif;margin:0 0 11px}
+.bc ul{list-style:none;margin:0;padding:0;flex:1}
+.bc li{font-size:13.5px;line-height:1.5;color:var(--muted);padding-left:12px;position:relative;margin-bottom:5px}
+.bc li:before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.55}
+.bc .more{margin-top:12px;font-size:11.5px}
+.dek{font-size:16px;color:var(--muted);margin:0 0 16px;max-width:66ch}
+
+:root[data-theme='whiteblue'] body{background:#fff!important}
+body{background:
+  radial-gradient(1200px 420px at 18% -8%, color-mix(in srgb,var(--accent) 7%, transparent), transparent 70%),
+  var(--bg);}
+header.hero{padding:30px 0 2px}
+.herorow{display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr;gap:34px;align-items:end}
+h1{font-size:34px;line-height:1.08;margin:0 0 6px;font-weight:600;letter-spacing:-.02em}
+.eyebrow{margin-bottom:10px}
+.sub{font-size:15px;margin:0 0 5px;white-space:nowrap}
+.field{font:600 12px/1 -apple-system,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+.lede{font-size:16.5px;line-height:1.55;margin:0;padding-left:22px;
+  border-left:2px solid color-mix(in srgb,var(--accent) 35%, transparent);max-width:none}
+
+.landhead{display:flex;align-items:center;gap:12px;margin:26px 0 12px}
+.landhead span{font:600 10.5px/1 -apple-system,sans-serif;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.landhead:after{content:"";flex:1;height:1px;background:var(--rule)}
+
+.bcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:0}
+.bc{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
+  border-radius:4px;padding:0 16px 13px;text-decoration:none;color:inherit;position:relative;
+  overflow:hidden;transition:box-shadow .16s,transform .16s,border-color .16s}
+.bc:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);opacity:.5}
+.bc:nth-child(2):before{opacity:.38}.bc:nth-child(3):before{opacity:.62}
+.bc:nth-child(4):before{opacity:.3}.bc:nth-child(5):before{opacity:.52}.bc:nth-child(6):before{opacity:.42}
+.bc:hover{box-shadow:0 4px 18px rgba(0,0,0,.08);transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 35%, var(--rule))}
+.bc h4{font:600 13.5px/1 -apple-system,sans-serif;margin:16px 0 9px;letter-spacing:.01em}
+.bc ul{list-style:none;margin:0;padding:0;flex:1}
+.bc li{font-size:12.6px;line-height:1.45;color:var(--muted);padding-left:11px;position:relative;margin-bottom:4px}
+.bc li:before{content:"";position:absolute;left:0;top:7px;width:3px;height:3px;border-radius:50%;background:var(--accent);opacity:.6}
+.bc .more{margin-top:10px;font-size:11px}
+
+.feature{display:block;background:linear-gradient(180deg,var(--soft),var(--surface) 70%);
+  border:1px solid color-mix(in srgb,var(--accent) 25%, var(--rule));
+  border-left:4px solid var(--accent);border-radius:4px;padding:20px 24px 18px;
+  text-decoration:none;color:inherit;transition:box-shadow .16s,transform .16s}
+.feature:hover{box-shadow:0 4px 20px rgba(0,0,0,.09);transform:translateY(-2px)}
+.ftag{font:600 10px/1 -apple-system,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+.feature h3{font-size:20.5px;line-height:1.25;margin:0 0 5px;letter-spacing:-.012em}
+.fsub{font-size:14.5px;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.fstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:13px 0 0;
+  border-top:1px solid color-mix(in srgb,var(--accent) 22%, var(--rule))}
+.fstats b{font:600 20px/1.1 -apple-system,sans-serif;color:var(--accent);letter-spacing:-.02em}
+.fstats span{font:500 11px/1.3 -apple-system,sans-serif;color:var(--muted);margin-top:4px}
+.more{display:inline-block;font:600 11.5px/1 -apple-system,sans-serif;color:var(--accent);margin-top:12px}
+
+.landing2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:stretch;margin-top:20px}
+.feature{display:flex;flex-direction:column;height:100%}
+.feature .fstats{margin-top:auto}
+.fpoints{list-style:none;margin:0 0 4px;padding:0}
+.fpoints li{font-size:13.6px;line-height:1.5;color:var(--muted);padding-left:15px;position:relative;margin-bottom:8px}
+.fpoints li b{color:var(--ink);font-weight:600}
+.fpoints li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.55}
+.rcol{display:flex;flex-direction:column}
+.railhead{font:600 10px/1 -apple-system,sans-serif;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 8px}
+.rail{display:block;background:var(--surface);border:1px solid var(--rule);
+  border-left:3px solid color-mix(in srgb,var(--accent) 42%, transparent);border-radius:4px;
+  padding:8px 12px;margin-bottom:6px;text-decoration:none;color:inherit;flex:1;
+  transition:border-left-color .14s,transform .14s,box-shadow .14s}
+.rail:last-child{margin-bottom:0}
+.rail:hover{border-left-color:var(--accent);transform:translateX(2px);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.rail b{display:block;font:600 12px/1 -apple-system,sans-serif;margin-bottom:3px}
+.rail span{display:block;font-size:11.3px;line-height:1.4;color:var(--muted)}
+.feature h3{font-size:24px;line-height:1.22}
+.fsub{font-size:15px}
+
+.lstack{display:flex;flex-direction:column;gap:12px;height:100%}
+.lstack .feature:first-child{flex:1}
+.feature.sec{background:var(--surface);border-left-width:3px;padding:15px 20px 14px}
+.feature.sec h3{font-size:16px;line-height:1.3;margin-bottom:4px}
+.feature.sec .fsub{font-size:13px;margin-bottom:8px}
+.feature.sec .more{margin-top:2px}
+
+/* --- think-2 landing fits one frame with the CSEF card --- */
+header.hero{padding:18px 0 2px}
+h1{font-size:30px}
+.lede{font-size:15.5px}
+.landing2{margin-top:12px;gap:14px}
+.feature{padding:15px 20px 13px}
+.feature h3{font-size:20px;line-height:1.24}
+.fsub{font-size:13.6px;margin-bottom:10px}
+.fpoints li{font-size:12.8px;line-height:1.45;margin-bottom:6px}
+.fstats{padding-top:10px}
+.fstats b{font-size:18px}
+.fstats span{font-size:10.3px}
+.feature.sec{padding:12px 18px 11px}
+.feature.sec h3{font-size:15px}
+.feature.sec .fsub{font-size:12.3px;margin-bottom:6px}
+.rail{padding:6px 11px;margin-bottom:5px}
+.rail b{font-size:11.6px;margin-bottom:2px}
+.rail span{font-size:10.9px;line-height:1.35}
+.mediasec{padding:12px 0 0;border-top:none}
+.media{padding:12px 16px}
+.media h3{font-size:14.5px}
+.media p{font-size:12.4px}
+@media(max-width:900px){.lstack{height:auto}.landing2{grid-template-columns:1fr}.rail{flex:none}}
+
+.labfeature{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+.labmain{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);
+  border-radius:4px;padding:20px 24px}
+.labmain h3{font-size:19px;margin:0 0 10px}
+.labmain p{font-size:14.8px;line-height:1.6;margin-bottom:12px}
+.labmain p:last-child{margin-bottom:0}
+.labnote{font-size:13.5px!important;color:var(--muted);padding-top:10px;border-top:1px solid var(--rule)}
+.labside{display:flex;flex-direction:column;gap:8px}
+.labstat{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:11px 14px}
+.labstat b{display:block;font:600 15px/1.1 -apple-system,sans-serif;color:var(--accent);margin-bottom:4px}
+.labstat span{display:block;font-size:12.2px;line-height:1.4;color:var(--muted)}
+@media(max-width:860px){.labfeature{grid-template-columns:1fr}}
+@media(max-width:860px){.herorow{grid-template-columns:1fr;gap:16px}.lede{padding-left:0;border-left:none}.fstats{grid-template-columns:repeat(2,1fr)}.bcgrid{grid-template-columns:1fr}}
+@media(max-width:860px){.figures{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}
+  h1{font-size:30px}.row{grid-template-columns:1fr;gap:3px}.row .w{text-align:left}nav{order:3;width:100%}}
+</style></head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span class="brand">Tarun Sathya</span>
+  <nav>
+    <a href="#research">THINK</a><a href="#csef">CSEF</a><a href="#coursework">Coursework</a><a href="#programs">Programs</a>
+    <a href="#awards">Awards</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a>
+  </nav>
+  <span class="themepick">
+    <label for="theme">Theme</label>
+    <select id="theme">
+      <option value="paper">Paper</option>
+      <option value="whiteblue">White &amp; Blue</option><option value="linen">Linen</option><option value="slate">Slate</option><option value="archive">Archive</option>
+    </select>
+  </span>
+</div></div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="herorow">
+    <div>
+      <div class="eyebrow">Research Portfolio</div>
+      <h1>Tarun Sathya</h1>
+      <p class="sub">Newington High School &middot; Class of 2028</p>
+      <p class="field">Computational genomics</p>
+    </div>
+    <p class="lede">When an AI model predicts how much a stretch of regulatory DNA controls a
+    gene, <em>how far can that number be trusted?</em> I sealed a prediction, opened a blind
+    set, and found out.</p>
+  </div>
+</header>
+
+<section class="landing" style="border-top:none;padding-top:30px">
+  <div class="landing2">
+    <div class="lstack">
+      <a class="feature" href="#research">
+        <div class="ftag">Current research &middot; MIT THINK Scholars proposal</div>
+        <h3>How much of an AI's prediction about disease DNA can a laboratory act on?</h3>
+        <p class="fsub">Per-pair calibrated intervals for enhancer&ndash;gene effect size, and a
+        registered transfer test across seven CRISPRi screens</p>
+        <ul class="fpoints">
+          <li>AI models are now proposed to decide <b>which disease leads get tested</b> &mdash; but
+          they compress effect sizes, so real ones are read as negligible.</li>
+          <li>I sealed my correction with a cryptographic hash and a git tag <b>before</b> opening
+          the blind set &mdash; discipline this field rarely applies to itself.</li>
+          <li>That evidence located the real question: <b>what carries the error between
+          screens</b>. Answering it is what the method is built to do.</li>
+        </ul>
+        <div class="fstats">
+          <div><b>101</b><span>blind pairs scored</span></div>
+          <div><b>30 / 85</b><span>real effects missed</span></div>
+          <div><b>50% &rarr; 6%</b><span>at an ARID5B enhancer</span></div>
+          <div><b>26 Dec</b><span>sealed before opening</span></div>
+        </div>
+        <span class="more">Read the full project &rarr;</span>
+      </a>
+      <a class="feature sec" href="#csef">
+        <div class="ftag">Connecticut Science &amp; Engineering Fair 2027 &middot; since late November 2026</div>
+        <h3>Trustworthy genomic AI: correcting distance-dependent error, with provenance</h3>
+        <p class="fsub">Where the question started &mdash; three registered hypotheses, a
+        fit-and-transfer design, and every number signed and reproducible. Running to its February
+        submission alongside the THINK work.</p>
+        <span class="more">See the hypotheses &rarr;</span>
+      </a>
+    </div>
+    <aside class="rcol">
+      <div class="railhead">At a glance</div>
+      <a class="rail" href="#coursework"><b>Coursework</b>
+        <span>Proteogenomics, IIT Bombay &mdash; top 2%<br>Maths for ML, Indian Institute of Science</span></a>
+      <a class="rail" href="#programs"><b>Programs</b>
+        <span>miRcore, U Michigan &times;2 &middot; UC Berkeley CRISPR<br>Academy of Biomedical Sciences</span></a>
+      <a class="rail" href="#awards"><b>Awards</b>
+        <span>ZK Hack Montreal &mdash; top Risc-Zero project<br>NPTEL top 2% &middot; 11 school awards</span></a>
+      <a class="rail" href="#skills"><b>Skills</b>
+        <span>Python, R, Java &middot; conformal prediction<br>CRISPRi analysis &middot; ZK proofs</span></a>
+      <a class="rail" href="#background"><b>Background</b>
+        <span>Center for DNA Guided Medicine, Hartford<br>CLIA-certified lab &middot; 2023&ndash;2025</span></a>
+      <a class="rail" href="#contact"><b>Contact</b>
+        <span>Mentorship and internships<br>CSEF &middot; ISEF &middot; Regeneron STS</span></a>
+    </aside>
+  </div>
+
+<section class="mediasec">
+  <div class="media">
+    <div class="icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="mtext">
+      <h3>The project, explained on camera</h3>
+      <p>A two-minute spoken briefing: the problem, what the blind test showed, and what a funded
+      semester would produce. Set <code>VIDEO_URL</code> at the foot of this file, or drop in
+      <code>media/walkthrough.mp4</code>.</p>
+    </div>
+    <span class="mbadge">Coming shortly</span>
+  </div>
+</section>
+</section>
+
+
+<section id="research">
+  <h2>Research</h2>
+  <h3>How much of an AI's prediction about disease DNA can a laboratory act on?</h3>
+  <p class="dek">Per-pair calibrated intervals for enhancer&ndash;gene effect size, and a registered
+  transfer test across seven CRISPRi screens. <em>Working title &mdash; final title still to be chosen.</em></p>
+  <p>Most genetic variation linked to common disease sits outside genes, in regulatory elements
+  that can lie hundreds of kilobases from the gene they control. Deciding which of those variants
+  matters means predicting <em>how much</em> an element contributes to a gene's output, not merely
+  whether it does anything. A two per cent shift rarely explains a phenotype. A fifty per cent
+  shift can.</p>
+  <p>Sequence-to-function models now make that prediction from DNA alone, and are proposed for
+  deciding which enhancer&ndash;gene pairs are worth perturbing at the bench. Independent
+  benchmarking finds all six current models underpredict knockdown magnitude, the shortfall
+  widening with distance. The models rank enhancers roughly correctly while shrinking the size of
+  their effects. So I registered a correction, sealed it, and tested it on screens it had never
+  seen.</p>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card"><div class="tag">What I registered</div><h3>A distance-based correction</h3>
+      <p>Constants frozen with a SHA-256 hash, the study's power computed in advance, the whole
+      thing git-tagged &mdash; all before a single blind pair was scored.</p>
+      <div class="meta">Sealed 26 December 2026</div></div>
+    <div class="card"><div class="tag">What the blind test showed</div><h3>The error does not travel by distance</h3>
+      <p>Mean absolute calibration error moved by +0.022, 95% interval &minus;0.131 to +0.165; the
+      fitted slope went from &minus;0.699 to &minus;0.338 on unseen screens. A clean, citable result
+      about the limits of post-hoc correction &mdash; and the reason the method measures the bias
+      rather than assuming its shape.</p>
+      <div class="meta">A finding, because the answer was sealed first</div></div>
+  </div>
+  <div class="note" style="margin-top:15px"><p><b>Why this is the strongest part of the project.</b> Because the answer
+  was sealed before it could be seen, the result stands whichever way it fell. Most published
+  corrections in this area are never tested on a screen they were not fitted to &mdash; this one
+  was, and that is what makes the next step worth funding.</p></div>
+
+  <figure style="margin-top:24px">
+    <img src="../assets/blind-results.png" alt="Predicted against measured effect for all 101 scored enhancer-gene pairs">
+    <figcaption>All 101 scored enhancer&ndash;gene pairs from my blind test across seven published
+    CRISPRi screens, sealed and hashed before scoring. Points below the identity line are
+    under-predictions. The error runs both ways: at one gene in one screen, a 50 per cent effect
+    was read as 6 per cent and a 46 per cent effect as 84 per cent.</figcaption>
+  </figure>
+
+  <div class="grid2" style="margin-top:24px">
+    <div class="card"><div class="tag">Concurrent</div><h3>Stanford RNA 3D Folding</h3>
+      <p>RNA structure prediction. Work so far on coordinate extraction, gaps in the test set, and
+      GPU workspace sizing.</p><div class="meta">Participant</div></div>
+    <div class="card"><div class="tag">Axes</div><h3>Where this sits</h3>
+      <p>Regulatory genomics, machine learning and verifiable science &mdash; and across those,
+      computational biology, AI safety and medicine.</p></div>
+  </div>
+</section>
+
+<section id="csef">
+  <h2>Connecticut Science &amp; Engineering Fair 2027</h2>
+  <h3>Trustworthy genomic AI: deterministic correction of distance-dependent error</h3>
+  <p class="dek">Begun late November 2026. The same body of research, at the stage before the
+  blind set was opened &mdash; and the project the registered test was built inside.</p>
+  <p>Deep-learning models predict regulatory effect from DNA sequence alone, and the newest read a
+  megabase of context. They share a documented failure: they rank enhancers approximately correctly
+  while systematically shrinking the size of their effects. Measuring that bias is established;
+  correcting it is not &mdash; the benchmarks quantify the gap and stop there. This project asks
+  whether a correction can transfer between laboratories and assays, and whether every number can
+  be made reproducible and independently checkable.</p>
+  <div class="grid3" style="margin-top:20px">
+    <div class="card"><div class="tag">Hypothesis 1</div><h3>The shortfall is structured</h3>
+      <p>The gap between predicted and measured magnitude varies systematically with
+      enhancer-to-TSS distance, and can be estimated as a monotone function from a single dataset.
+      Fails if no reliable distance dependence survives measurement error.</p></div>
+    <div class="card"><div class="tag">Hypothesis 2</div><h3>The correction transfers</h3>
+      <p>A distance-aware correction fitted on one dataset and applied unchanged to another
+      laboratory's, using a different assay, reduces magnitude error. Fails if it improves only the
+      dataset it was fitted on &mdash; and a clean failure with controls intact is itself a
+      result.</p></div>
+    <div class="card"><div class="tag">Hypothesis 3</div><h3>Ranking is not the price</h3>
+      <p>Correcting magnitudes does not materially degrade the rank correlation between predicted
+      and measured effects. Fails if it does, which would make the correction a bad trade.</p></div>
+  </div>
+  <div class="note" style="margin-top:16px"><p><b>Why it was designed this way.</b> All work is
+  computational &mdash; published measurements, public sequence data, a personal computer. No
+  chemicals, no human participants. That constraint is also the method's selling point: a
+  laboratory with no spare bench capacity can run it.</p></div>
+</section>
+
+<section id="coursework">
+  <h2>University-level coursework</h2>
+  <div class="rows">
+    <div class="row"><div class="t"><b>Introduction to Proteogenomics</b> &mdash; IIT Bombay (NPTEL)
+      <span>Finished in the top 2% of the class, while in high school.</span></div>
+      <div class="w">Jul&ndash;Dec 2025</div></div>
+    <div class="row"><div class="t"><b>Mathematical Foundations for Machine Learning</b> &mdash; Indian Institute of Science (NPTEL)
+      <span>Linear algebra, probability and statistics, multivariable calculus, neural networks.</span></div>
+      <div class="w">Completed</div></div>
+  </div>
+  <h2 style="margin-top:34px">High school</h2>
+  <div class="chips">
+    <span class="chip">Personalized Medicine and Genomics</span><span class="chip">AP Computer Science A</span>
+    <span class="chip">AP Chemistry</span><span class="chip">AP Biology</span><span class="chip">AP Calculus BC</span>
+  </div>
+  <p class="muted" style="font-size:14.5px;margin-top:12px">Newington High School, class of 2028.</p>
+</section>
+
+<section id="programs">
+  <h2>Programs and training</h2>
+  <div class="rows">
+    <div class="row"><div class="t"><b>miRcore Computational Biology Camp</b>
+      <span>RNA-biomarker discovery from patient expression data. Continues in the miRcore
+      Volunteer Program, working toward a GIDAS chapter.</span></div><div class="w">Summer 2026</div></div>
+    <div class="row"><div class="t"><b>miRcore Biotechnology Sequencing Camp</b>
+      <span>Sequencing and variant calling on the University of Michigan Great Lakes HPC cluster.</span></div>
+      <div class="w">Summer 2026</div></div>
+    <div class="row"><div class="t"><b>Biotech Engineering and Innovations in Genetics</b> &mdash; Lawrence Hall of Science, UC Berkeley
+      <span>Residential five-day CRISPR and ethics intensive, with certificate of completion.</span></div>
+      <div class="w">Summer 2026</div></div>
+    <div class="row"><div class="t"><b>Academy of Biomedical Sciences</b> &mdash; Martin Kellogg Middle School
+      <span>A multi-year biomedical track, including the field trip to UConn's Storrs genomics campus
+      that started all of this.</span></div><div class="w">2022&ndash;2024</div></div>
+  </div>
+</section>
+
+<section id="awards">
+  <h2>Awards and recognition</h2>
+  <div class="grid2" style="margin-bottom:20px">
+    <div class="card"><div class="tag">Competition</div><h3>ZK Hack Montreal 2024</h3>
+      <p>Top project in the Risc-Zero bounty. A system to prove a patient carries a
+      trial-qualifying variant without revealing their genome.</p>
+      <div class="meta">$200 prize &middot; 2024</div></div>
+    <div class="card"><div class="tag">Academic</div><h3>NPTEL Proteogenomics</h3>
+      <p>Top 2% of the class in a university-level course, taken while in high school.</p>
+      <div class="meta">2025</div></div>
+  </div>
+  <h2 style="margin-top:30px">Newington High School</h2>
+  <div class="rows">
+    <div class="row"><div class="t">Portrait of a Graduate &mdash; Student of the Month</div><div class="w">Feb 2025</div></div>
+    <div class="row"><div class="t">High Honors, Quarter 1</div><div class="w">Nov 2024</div></div>
+    <div class="row"><div class="t">Physical Sciences Honors Award</div><div class="w">&mdash;</div></div>
+    <div class="row"><div class="t">Outstanding Student Award</div><div class="w">&mdash;</div></div>
+  </div>
+  <h2 style="margin-top:30px">Martin Kellogg Middle School</h2>
+  <div class="rows">
+    <div class="row"><div class="t">Overall Academic Excellence</div><div class="w">Jun 2024</div></div>
+    <div class="row"><div class="t">Academic Excellence in Science</div><div class="w">Jun 2024</div></div>
+    <div class="row"><div class="t">Henry Rothauser Mathematics Award</div><div class="w">Jun 2024</div></div>
+    <div class="row"><div class="t">Robert Rosen Memorial Science Award</div><div class="w">&mdash;</div></div>
+    <div class="row"><div class="t">Academic Achievement, Core 1</div><div class="w">Jun 2023</div></div>
+    <div class="row"><div class="t">Consistent Excellence in Social Studies, Core 3</div><div class="w">Jun 2023</div></div>
+    <div class="row"><div class="t">Certificate of Excellence in English Language Arts</div><div class="w">Jun 2023</div></div>
+  </div>
+  <h2 style="margin-top:30px">Outside school</h2>
+  <div class="rows">
+    <div class="row"><div class="t">RSM Rocky Hill &mdash; Certificate of Excellence</div><div class="w">2022&ndash;23</div></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Technical skills</h2>
+  <div class="skillgrp"><h4>Computational</h4>
+    <div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">R</span></div></div>
+  <div class="skillgrp"><h4>Statistics and machine learning</h4>
+    <div class="chips"><span class="chip">Conformal prediction</span><span class="chip">Prediction-powered inference</span>
+    <span class="chip">Neural networks</span><span class="chip">Specification curve analysis</span></div></div>
+  <div class="skillgrp"><h4>Genomic data analysis</h4>
+    <div class="chips"><span class="chip">CRISPRi screens</span><span class="chip">Variant calling</span>
+    <span class="chip">IGV</span><span class="chip">Linux / HPC clusters</span></div></div>
+  <div class="skillgrp"><h4>Verifiability</h4>
+    <div class="chips"><span class="chip">Hashing</span><span class="chip">Signed manifests</span>
+    <span class="chip">Reproducible pipelines</span><span class="chip">Zero-knowledge proofs</span></div></div>
+</section>
+
+<section id="background">
+  <h2>Laboratory grounding</h2>
+  <div class="labfeature">
+    <div class="labmain">
+      <div class="ftag">Center for DNA Guided Medicine &middot; Hartford, Connecticut</div>
+      <h3>Four years in a CLIA-certified clinical laboratory</h3>
+      <p>I started going in as a middle schooler and kept going through high school. I learned
+      the fundamental techniques first, then genotyping assays, genomic analysis and genomic
+      quantification, working through pharmacogenetics case studies &mdash; real patients, real
+      variants, and the question of what a result actually licenses you to say.</p>
+      <p>This is why the project I am proposing is about uncertainty rather than accuracy. A bench
+      teaches something a dataset does not: <b>a measurement is a thing a person made, and it
+      carries error.</b> I do not treat the CRISPRi effect sizes in my research as truth. They are
+      the best estimate available, and they have uncertainty of their own &mdash; which is exactly
+      what my method is built to quantify.</p>
+      <p class="labnote">The Center's head has been a teacher and mentor to me throughout, not
+      simply a lab contact.</p>
+    </div>
+    <div class="labside">
+      <div class="labstat"><b>2023&ndash;2025</b><span>Research shadow, continuing from middle school</span></div>
+      <div class="labstat"><b>CLIA</b><span>Certified clinical laboratory, not a teaching bench</span></div>
+      <div class="labstat"><b>Pharmacogenetics</b><span>Case studies and molecular genetics technique</span></div>
+      <div class="labstat"><b>Midstate</b><span>Medical Center, Meriden CT &mdash; patient services volunteer, 2025&ndash;2026</span></div>
+    </div>
+  </div>
+  <h2 style="margin-top:34px">Research interests</h2>
+  <div class="chips">
+    <span class="chip">Gene regulation and epigenomics</span><span class="chip">Variant interpretation</span>
+    <span class="chip">Trustworthy AI</span><span class="chip">Expression and sequencing</span>
+    <span class="chip">Protein design</span><span class="chip">Genome editing and therapy</span></div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>I am looking for mentorship and internships in computational genomics, deep learning for
+  sequence data, AI safety and biomedical data science &mdash; and for competition routes through
+  CSEF, ISEF and Regeneron STS.</p>
+  <p><a href="mailto:" style="color:var(--accent)">email</a></p>
+  <p class="fine">This is a personal site and is not endorsed by any institution named on it. The
+  research described is in progress and no findings are claimed. Nothing here is medical advice.
+  The site collects no data. The author is a minor; correspondence may involve a parent or
+  guardian.</p>
+</section>
+
+</div>
+<footer><div class="wrap">Tarun Sathya &middot; Newington High School &middot; class of 2028</div></footer>
+
+<script>
+(function(){
+  var KEY='tarun-portfolio-theme', root=document.documentElement,
+      sel=document.getElementById('theme'),
+      ok=['paper','whiteblue','linen','slate','archive'];
+  function set(t){ root.setAttribute('data-theme',t); sel.value=t;
+    try{localStorage.setItem(KEY,t);}catch(e){} }
+  var saved=null; try{saved=localStorage.getItem(KEY);}catch(e){}
+  set(ok.indexOf(saved)>-1 ? saved : 'paper');
+  sel.addEventListener('change', function(){ set(sel.value); });
+})();
+</script>
+
+<script>
+/* ---- Two-minute walkthrough -------------------------------------------------
+   Paste a link here when the recording is ready. Works with YouTube, Vimeo,
+   Google Drive (use the /preview share link), or a local file in media/.
+   Leave as "" and the band keeps showing "Coming shortly".                   */
+var VIDEO_URL = "";
+/* --------------------------------------------------------------------------- */
+(function(){
+  if(!VIDEO_URL) return;
+  var box=document.querySelector('.media'); if(!box) return;
+  var u=VIDEO_URL, embed=u, local=/\.(mp4|m4v|webm|m4a|mp3)$/i.test(u);
+  var yt=u.match(/(?:youtu\.be\/|v=)([\w-]{11})/); if(yt) embed='https://www.youtube.com/embed/'+yt[1];
+  var vm=u.match(/vimeo\.com\/(\d+)/);            if(vm) embed='https://player.vimeo.com/video/'+vm[1];
+  var el;
+  if(local){ el=document.createElement(/\.(m4a|mp3)$/i.test(u)?'audio':'video');
+             el.src=u; el.controls=true; el.style.width='100%'; }
+  else     { el=document.createElement('iframe'); el.src=embed; el.allowFullscreen=true;
+             el.setAttribute('allow','accelerometer; encrypted-media; picture-in-picture');
+             el.style.cssText='width:100%;aspect-ratio:16/9;border:0'; }
+  box.replaceChildren(el);
+  box.style.cssText='display:block;padding:0;border:1px solid var(--rule);overflow:hidden';
+})();
+</script>
+</body></html>

@@ -1,0 +1,154 @@
+==================================================================
+COUNT RECONCILIATION
+==================================================================
+rows on disk                     : 111
+after PTGER4 removed (registered): 110
+wrong-sign rows dropped          : 9
+scored                           : 101
+
+per-screen scored pairs:
+   Xie             35
+   HCT116          17
+   Klann           15
+   GM12878         13
+   K562_DC_TAP      9
+   Jurkat           6
+   Reilly           6
+
+==================================================================
+ADMISSIBILITY — is the prediction informative at all?
+==================================================================
+Pearson r (y_delta vs pred_delta) : 0.3591
+PPI++ threshold 1/sqrt(n-2)       : 0.1005
+second layer admissible           : YES
+
+==================================================================
+STEP 1 — SPLIT CONFORMAL, WITHIN-SET (the control)
+==================================================================
+calibration n = 50  (quantile level 0.9200)
+qhat                 : 0.4972
+interval width       : 0.9944
+coverage on held-out : 0.9020   (target 0.90)
+   46 of 51 inside
+
+--- stability over 200 random splits ---
+coverage mean : 0.9236
+coverage 95%  : [0.8039, 1.0000]
+width    mean : 1.0320
+
+==================================================================
+CROSS-SET — calibrate on Gasperini, test on the blind screens
+==================================================================
+fitting rows on disk : 438
+fitting scored       : 386
+qhat from Gasperini  : 0.3939   (within-blind qhat was 0.4972)
+coverage on all 101  : 0.8515   <-- TRANSFER
+   86 of 101 inside
+
+per-screen transfer coverage (Gasperini-calibrated):
+   screen           n     cov   median kb
+   GM12878         13   0.923        30.8   (underpowered)
+   HCT116          17   0.941        94.3
+   Jurkat           6   0.833        25.4   (underpowered)
+   K562_DC_TAP      9   0.889        50.2   (underpowered)
+   Klann           15   0.867        53.9
+   Reilly           6   0.167        22.6   (underpowered)
+   Xie             35   0.886        24.8
+
+distance ranges:
+   fitting  median    26.7 kb   p95   218.2 kb
+   blind    median    32.9 kb   p95   197.8 kb
+==================================================================
+IS IT COVARIATE SHIFT? (reweight Gasperini -> blind)
+==================================================================
+shift classifier AUC (5-fold, distance only) : 0.3287
+   0.50 = no detectable shift, 1.0 = fully separable
+effective sample size after weighting        : 385.9 of 386
+
+qhat unweighted (Gasperini)   : 0.3939  -> coverage 0.8515
+qhat reweighted to blind      : 0.3861  -> coverage 0.8317
+qhat fitted on blind itself   : 0.4972  (the honest width)
+
+==================================================================
+DISTANCE-STRATIFIED COVERAGE (Gasperini-calibrated)
+==================================================================
+   within 70 kb : n= 72   coverage 0.8194
+   beyond 70 kb : n= 29   coverage 0.9310
+
+==================================================================
+WELL-POWERED SCREENS ONLY (n >= 15)
+==================================================================
+   n = 67   transfer coverage = 0.8955
+   n = 34   (small screens)  = 0.7647
+
+==================================================================
+THE REILLY OUTLIER
+==================================================================
+gene_name  enh_dist   y_delta  pred_delta   abs_err  inside
+     HBG2      5834    0.6077      0.0060    0.6017   False
+    ERP29     18022    0.6677      0.1948    0.4729   False
+    ERP29     18922    0.7614      0.1926    0.5688   False
+     HBG1     26190    0.6908      0.0209    0.6700   False
+    FADS3     49345    0.5904      0.0556    0.5348   False
+    MEF2C    231287    0.4740      0.3711    0.1029    True
+==================================================================
+COVERAGE BY SIZE OF THE MEASURED EFFECT
+==================================================================
+         n      cov  med_ratio
+bin                           
+0-10%   16    0.938      0.437
+10-20%  25    0.920      0.229
+20-40%  41    0.951      0.739
+40-60%  13    0.615      0.783
+>60%     6    0.167      0.232
+
+median pred/measured ratio overall : 0.557
+   (1.0 = calibrated, <1 = model under-predicts)
+
+==================================================================
+THE MISSES — every pair outside the Gasperini interval
+==================================================================
+     screen gene_name  enh_dist   y_delta  pred_delta   abs_err
+     Reilly     ERP29     18922    0.7614      0.1926    0.5688
+     Reilly      HBG1     26190    0.6908      0.0209    0.6700
+     Jurkat    PFKFB3     57980    0.6902      0.1463    0.5439
+     Reilly     ERP29     18022    0.6677      0.1948    0.4729
+     Reilly      HBG2      5834    0.6077      0.0060    0.6017
+     Reilly     FADS3     49345    0.5904      0.0556    0.5348
+        Xie      GALM     22159    0.5858      0.0886    0.4972
+      Klann     GPR68     10721    0.5459      0.9492    0.4033
+        Xie    ARID5B    119074    0.4969      0.0565    0.4404
+        Xie    LAPTM5     10904    0.4746      0.9607    0.4861
+    GM12878       BLK      1636    0.3598      0.9076    0.5478
+      Klann     EPCAM     32334    0.2361      0.6825    0.4463
+     HCT116     SSFA2    100168    0.1624      0.7514    0.5890
+        Xie    STAT5A     24761    0.1592      0.6375    0.4784
+K562_DC_TAP     EIF3K     18035    0.0565      0.5665    0.5101
+
+15 misses of 101
+misses by screen:
+screen
+GM12878        1
+HCT116         1
+Jurkat         1
+K562_DC_TAP    1
+Klann          2
+Reilly         5
+Xie            4
+
+==================================================================
+IS IT REILLY, OR IS IT BIG EFFECTS?
+==================================================================
+excluding Reilly      : n= 95  transfer coverage 0.8947
+measured effect >40%  : n= 19  transfer coverage 0.4737
+  same, minus Reilly  : n= 13  transfer coverage 0.6154
+measured effect <=40% : n= 82  transfer coverage 0.9390
+
+==================================================================
+GLOBIN PAIRS ANYWHERE IN THE BLIND SET
+==================================================================
+     screen gene_name  enh_dist   y_delta  pred_delta  inside
+K562_DC_TAP       HBD     50164    0.3465      0.6274    True
+K562_DC_TAP       HBD     53661    0.3154      0.3177    True
+     Reilly      HBG2      5834    0.6077      0.0060   False
+     Reilly      HBG1     26190    0.6908      0.0209   False

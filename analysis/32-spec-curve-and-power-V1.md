@@ -204,3 +204,51 @@ as two frozen constants — it has to be refit on the fitting set each run.
 - "Transfer fidelity" is a single scalar multiplying the frozen tilt. Real failure modes
   could be shaped differently, for instance transferring near the TSS and failing distally.
 - Only the primary comparison was simulated. Design A against the global mean was not.
+
+---
+
+## Addendum, 2026-12-27 — power recomputed for the actual AlphaGenome arm
+
+Everything above was computed on the registered 124 pairs across eight screens. D7
+established that AlphaGenome 2 has no WTC11 condition, so that family's arm is 110 pairs
+across seven screens. `spec_curve.py` gained `--exclude-screen`, which for
+`--model AlphaGenome2` defaults to WTC11 by reading `cell_type_conditions` from
+`frozen_fit.json`. The figures below replace the 124-pair ones for this arm; the 124-pair
+figures remain correct for any family that supports all eight screens.
+
+| Quantity | 124 pairs, 8 screens | **110 pairs, 7 screens (AlphaGenome arm)** |
+|---|---|---|
+| Gene clusters | 71 | **61** |
+| Largest cluster | 10 | 10 |
+| Median cluster | 1 | 1 |
+| Intraclass correlation | 0.4810 | 0.4810 |
+| Design effect | 1.359 | **1.386** |
+| Effective n | 91.2 of 124 | **79.3 of 110** |
+
+Power at alpha = 0.05, 2,000 simulations, gene-level cluster bootstrap:
+
+| Transfer fidelity | true dMACE | power (124) | **power (110)** |
+|---|---|---|---|
+| 0.00 (null) | +0.0611 | 0.001 | **0.002** |
+| 0.25 | +0.0317 | 0.009 | **0.011** |
+| 0.50 | −0.0009 | 0.032 | **0.033** |
+| 0.75 | −0.0320 | 0.104 | **0.103** |
+| 1.00 (full transfer) | −0.0620 | 0.238 | **0.221** |
+
+Fidelity 0 is the null, so its column is the false-positive rate: 0.002, comfortably under
+alpha. Fidelity 0.5 is the size check at a true dMACE of essentially zero: 0.033 against a
+nominal one-sided 0.025.
+
+**What this means, plainly.** Even if the frozen correction transfers perfectly to these
+seven screens, there is roughly a 22% chance the test returns a significant result. An
+interval that crosses zero is therefore the expected outcome of a correct correction, not
+evidence against one. The study measures the size of the transfer effect with a confidence
+interval; it is not powered to reject a null. This was established before any blind pair was
+scored, and the earlier figures of 0.238 and 0.250 (D4) were computed on a larger set than
+this arm actually has.
+
+**Per-family caveat.** For Borzoi, Cerberus, Enformer and NTv3, whether each screen is
+supported is declaration section 7 item 9 and is unresolved. `spec_curve.py` assumes nothing
+on their behalf: running `--power --model Borzoi` prints a warning and analyses all eight
+screens, which overstates the arm if that family cannot in fact run them all. Each arm must
+resolve its own screen support and pass `--exclude-screen` before its power figure is quoted.

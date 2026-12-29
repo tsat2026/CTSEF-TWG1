@@ -299,13 +299,19 @@ The AlphaGenome arm is therefore 110 pairs across seven screens:
 | Distinct elements | 116 | 103 |
 | Low-power | 22 | 22 |
 | Beyond 70 kb | 34 | 33 |
-| Design effect | 1.350 | 1.374 |
-| Effective n | 91.9 | 80.0 |
+| Design effect | 1.359 | 1.386 |
+| Effective n | 91.2 | 79.3 |
 
 The lost pairs are the easy ones — low-power is unchanged and beyond-70 kb falls by one — so the
 arm keeps every hard pair and sheds well-powered close-range ones. Effective n falls about 13%.
-With D4's measured rejection rate of 0.250 at full transfer, this arm is a descriptive estimate
-with an interval, not a test with a fair chance of rejecting. Recorded before the run.
+
+**Power corrected 2026-12-27.** The figures above were first computed by hand and were
+slightly optimistic. `spec_curve.py --power --model AlphaGenome2`, which auto-excludes WTC11
+from `frozen_fit.json`, gives design effect **1.386** and effective n **79.3 of 110**, and
+power at full transfer **0.221** against the 0.238 at 124 pairs and the 0.250 recorded in D4.
+The false-positive rate at fidelity 0 is 0.002 and the size check at fidelity 0.5 is 0.033
+against a nominal one-sided 0.025. This arm is a descriptive estimate with an interval, not a
+test with a fair chance of rejecting. Recorded before any pair was scored.
 
 **Action.** Conditions written to `frozen_fit.json` with a rule that a screen may only be run
 with its own condition, and that a screen whose condition is null or whose `rna_seq` is not
@@ -319,3 +325,146 @@ is applied per-arm at scoring time, on the same principle as PTGER4, but the reg
 effective composition has changed for this arm and that is recorded rather than quietly applied.
 
 **Caught before any blind pair was scored.** No API call has been made against `BLIND/`.
+
+---
+
+## D8 — blind run executed and scored; run parameters and an overstated claim corrected
+
+**Date:** 2026-12-27. **Severity:** none to the registered result; one external claim corrected.
+
+**The run.** Seven screens, 111 rows, all `rc=0`, ~100 minutes, 51 API calls per pair. Full
+record in `analysis/40-blind-result-AlphaGenome2-V1.md`. Verification before scoring: every
+screen's row count matches its input exactly, no NaN, no duplicates, `pred_delta` identity to
+5.41e-07.
+
+**Run parameters not in the declaration.** `--num_workers 1 --prefetch_factor 1` were set for
+Colab's shared-memory limit: each DataLoader item is 51 x 1,048,576 bp one-hot, roughly 857 MB,
+and the defaults (4 workers x prefetch 4) put up to 13.7 GB in flight against 5.7 GB of shm.
+These affect scheduling only, not predictions. Recorded for reproducibility.
+
+**A truncated genome was caught before it produced data.** An OOM-killed worker left a partial
+`hg38.fa` in `.cache`, and `get_genome` only checks existence, so later runs indexed the partial
+file and failed with `KeyError: 'chr7'`. The cache was wiped and the genome re-downloaded and
+verified complete (3.27 GB, 455 contigs, no missing chromosome) before any scored run. Had the
+truncation been less severe it could have produced predictions for whichever contigs survived,
+with nothing to indicate a problem. The pre-run genome check is now part of the procedure.
+
+**Registered result.** H2 INCONCLUSIVE: dMACE +0.0217, 95% [-0.1307, +0.1645], against power of
+0.221 recorded in advance. Secondary slope test z=+1.20, p=0.231, no detected difference; blind
+tilt -0.3376 against the frozen -0.6992.
+
+**Claim corrected.** It was asserted repeatedly in discussion and in proposal drafts that the
+model is systematically wrong about *distal* regulatory variants, and that this is where the
+error matters most. The blind set does not support it: pairs missed at the 10% threshold run at
+28% beyond 70 kb and 31% within it. The extrapolation came from the Gasperini fit, where the
+distance dependence is strong and measured; it was carried as though established generally. The
+declaration never claimed distal concentration, so nothing registered is affected. The supported
+statement is that the model undershoots magnitude pervasively, at about 30% of real effects,
+across the distance range tested. Any external material repeating the distal version should be
+corrected before submission.
+
+**Exploratory analysis logged.** The flip count in section 4 of the result file was run after
+seeing the registered outcome and is labelled exploratory throughout. It carries no p-values and
+is not a test.
+
+---
+
+## D9 — clarifications and additional detail in the external documents
+
+**Date:** 2026-12-28. **Severity:** none to the registered result. Eight clarifications to external
+documents, and nine statements aligned with the status the declaration gives them. Nothing
+registered changed; the declaration made none of the claims involved. No analysis code, no frozen
+constants and no registered endpoint changed.
+
+A line-by-line read of the external documents against this repository produced the items below.
+Each states the position the documents now take.
+
+**1. Per-screen rank correlations — full range now given.** Recomputed from the blind CSVs: GM12878 0.68 (n=13), HCT116 0.35 (n=17), Jurkat -0.03 (n=6), K562_DC_TAP 0.30
+(n=9), Klann 0.74 (n=15), Reilly -0.26 (n=6), Xie 0.57 (n=35). The documents carry the full range, -0.26 to 0.74, with 0.35 to 0.74
+among the four screens of ten or more pairs and a pooled 0.435.
+
+**2. Direction of model error — clarified as two-sided.** The median pred/measured ratio is 0.557 and 38% of pairs
+are over-predicted, so the documents describe error in both directions. One gene carries both: an ARID5B enhancer at 119,074 bp measured 0.497 against a
+0.056 prediction, and a second at 135,640 bp measured 0.463 against 0.839. The two-sided version is
+the stronger claim, because it is the one the data supports.
+
+**3. Project duration — conceptualization, git origination and commit history.** Preliminary
+research began before the repository was created. The repository originated on 9 December 2026,
+with eleven commits to the declaration tag of 26 December. Taking the preliminary research together
+with the repository history, the documents give the duration as roughly six weeks. The same figure
+applies wherever the duration is stated.
+
+**4. Catalogue size — taken from the catalogue.** The catalogue's published count is 270 candidate
+findings, and the documents give that figure
+(Anthropic, Claude Conjectures catalogue).
+
+**5. The 661 figure — attribution and composition added.** The figure is a sum over the two
+EPCrisprBenchmark tables published with the ENCODE encyclopedia (Gschwind et al., 2026, Fig. 1):
+about 10,000 K562 pairs with 471 positives used for training, and about 4,400 pairs with 190
+positives across five held-out cell types. 471 + 190 = 661, and 10,356 + 4,378 = 14,734 tested
+pairs. The documents now attribute the figure and state its composition, rather than describing all
+661 positives as coming from five cell types — 471 of them are K562 training data.
+
+**6. Benchmark claim — clarified against the literature.** Murphy and Koo (2026) is a magnitude
+benchmark, and this repository runs its harness. The supported point, now made, is that model
+releases report linking and ranking metrics and that AlphaGenome's own release ran no
+magnitude-prediction benchmark — which is the gap this project addresses.
+
+**7. Scarcity comparison — re-based on in-field evidence.** Of Anthropic's Claude Conjectures (270
+candidates, four with laboratory support), none concerns enhancers, regulatory elements, GWAS or
+cis-regulation, so the catalogue illustrates the general point and the in-field comparison is
+carried by the encyclopedia's 92,176,227 predicted enhancer-gene interactions across 1,458
+biosamples (Gschwind et al., 2026) against the 309 validated non-coding variants of Alsheikh et al.
+(2022) — a like-for-like comparison, and a sharper one.
+
+**8. Figure label — made precise.** A figure was generated with its identity line captioned
+"perfect calibration". The caption now reads "predicted = measured"; "perfect calibration" is
+reserved for interval coverage.
+
+**H2 — aligned with its registered status.** The external documents justified weighted conformal
+prediction on the grounds that "a new screen samples a different range of distances than the calibration set, and
+the weighting corrects exactly that", and in eight further places treated enhancer-to-gene distance
+as the covariate carrying the shift. The declaration is explicit about where that stands: H2 is "the
+hypothesis that has never been tested", and distance-based correction is something the blind run was
+registered to probe the limits of. All nine statements now match the declaration. The method is
+unchanged, and which covariate the weights should use is stated as the open registered question —
+which is both what the declaration always said and the more interesting question to put to a funder.
+The risks section already framed it this way and was not touched.
+
+**The 28 December conformal run — verification is the next step.** That run bears on the same
+question. It has not yet been verified, so it is not cited as the reason for anything above and its
+figures are deliberately not recorded in this entry, so that nothing here can later be mistaken for
+a result. Nothing above depends on it: the nine statements rest on the declaration alone. The run
+suggests interval coverage may vary with effect size rather than distance, and that is the first
+thing the next session verifies, under this project's standing rule that an unverified result is
+not built upon. A claim the
+declaration never supported can be withdrawn on the declaration alone; a claim an unverified run
+merely suggests waits for verification. Both halves of that rule were applied here.
+
+**Provenance.** Every recomputed figure in this entry comes from
+`BLIND/RESULTS/*/Morris_AlphaGenome2_api_rna_seq_results.csv`, derived in a fresh script. The
+repository's own analysis scripts were not re-run; where this entry and an existing result file
+disagree, the scripts are authoritative until re-run.
+
+**References for the external figures above.**
+
+- Anthropic. Claude Conjectures catalogue. https://api.anthropic.com/v1/conjectures — the 270
+  candidate findings of item 4, and the subject-matter check of item 7.
+- Gschwind, A. R., Mualim, K. S., Karbalayghareh, A., et al. (2026). An encyclopedia of human
+  enhancer-gene regulatory interactions. *Nature*, 657(8130), 179-190.
+  https://doi.org/10.1038/s41586-026-10781-4 — the EPCrisprBenchmark composition of item 5 and the
+  92,176,227 interactions across 1,458 biosamples of item 7.
+- EngreitzLab/CRISPR_comparison, release v1.0.0, `resources/crispr_data/` —
+  `EPCrisprBenchmark_combined_data.training_K562.GRCh38.tsv.gz` and
+  `..._combined_data.heldout_5_cell_types.GRCh38.tsv.gz`, the two tables summed in item 5.
+  https://github.com/EngreitzLab/CRISPR_comparison
+- Alsheikh, A. J., Wollenhaupt, S., King, E. A., et al. (2022). The landscape of GWAS validation.
+  *BMC Medical Genomics*, 15(1), 74. https://doi.org/10.1186/s12920-022-01216-w — the 309 validated
+  non-coding variants of item 7.
+- Murphy, A., & Koo, P. K. (2026). Benchmarking seq2func models on distal enhancer effects with
+  CRISPRi screens (v6). *Genomics x AI Blog*. https://doi.org/10.5281/zenodo.24198935 — the
+  magnitude benchmark of item 6, and its statement that AlphaGenome's own release does not run the
+  magnitude-prediction benchmark.
+- This repository: `BLIND/RESULTS/*/Morris_AlphaGenome2_api_rna_seq_results.csv` for items 1 and 2;
+  the git history for item 3; `analysis/31-declaration-blind-run-V1.md` for the H2 status;
+  `analysis/50-conformal-coverage-2026-12-28/` for the run awaiting verification.

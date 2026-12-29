@@ -85,6 +85,12 @@ def build_parser():
                    help="gene is the declared primary unit")
     s.add_argument("--screens", default=None,
                    help="comma-separated subset of screens; default is all eight")
+    s.add_argument("--exclude-screen", action="append", default=None, metavar="SCREEN",
+                   help="drop a whole screen from this arm (repeatable). With "
+                        "--model AlphaGenome2 this defaults to WTC11, which that family "
+                        "does not support (DEVIATIONS.md D7). For any other family, "
+                        "per-family screen support is declaration section 7 item 9 and is "
+                        "UNRESOLVED: pass this explicitly or accept the printed warning.")
 
     b = p.add_argument_group("numerics")
     b.add_argument("--n-boot", type=int, default=4000, help="bootstrap resamples")
@@ -145,6 +151,27 @@ def load_frozen(path, model=None):
     fz["fit"] = fit
     fz["_constants_source"] = source
     return fz
+
+
+def resolve_excluded_screens(fz, model, explicit):
+    """Which whole screens this arm must drop, and why.
+
+    D7: AlphaGenome 2 has no WTC11 condition, so that screen is not runnable for it.
+    frozen_fit.json records support per screen for AlphaGenome only; for the other
+    four families this is declaration s7 item 9 and is unresolved, so nothing is
+    assumed on their behalf.
+    """
+    if explicit:
+        return set(explicit), "given on the command line"
+
+    cond = fz.get("cell_type_conditions") or {}
+    if model == "AlphaGenome2" and cond:
+        out = {s for s, v in cond.items()
+               if not s.startswith("_")
+               and (v.get("condition") is None or v.get("rna_seq") != "observed")}
+        if out:
+            return out, "frozen_fit.json cell_type_conditions (D7)"
+    return set(), "none"
 
 
 def load_blind_pairs(blind_dir, screens=None):
@@ -295,6 +322,20 @@ def run_power(args):
 
     screens = args.screens.split(",") if args.screens else None
     blind = load_blind_pairs(args.blind, screens)
+
+    drop, why = resolve_excluded_screens(fz, getattr(args, "model", None),
+                                         getattr(args, "exclude_screen", None))
+    if drop:
+        n_before = len(blind)
+        blind = blind[~blind.screen.isin(drop)].reset_index(drop=True)
+        print(f"  screens excluded: {sorted(drop)} ({why}) "
+              f"-- {n_before - len(blind)} pairs dropped")
+    elif getattr(args, "model", None) not in (None, "AlphaGenome2"):
+        print(f"  WARNING: no screen exclusions for {args.model}. Per-family screen "
+              "support is declaration s7 item 9 and is UNRESOLVED. If this family does "
+              "not support every screen, this arm is overstated. Pass --exclude-screen.")
+    print(f"  screens analysed: {sorted(blind.screen.unique())}")
+
     blind, n_key = apply_key_exclusions(blind, args.exclude_key, args.no_key_exclusions)
     blind, rep = apply_inclusion(blind, args)
     print(f"  blind set: {rep}")
@@ -403,6 +444,22 @@ def prepare_scoring_frame(args):
     if args.pairs_from == "blind":
         screens = args.screens.split(",") if args.screens else None
         pairs = load_blind_pairs(args.blind, screens)
+
+        _fz = load_frozen(args.frozen, getattr(args, "model", None))
+        drop, why = resolve_excluded_screens(_fz, getattr(args, "model", None),
+                                             getattr(args, "exclude_screen", None))
+        if drop:
+            n_before = len(pairs)
+            pairs = pairs[~pairs.screen.isin(drop)].reset_index(drop=True)
+            print(f"  screens excluded: {sorted(drop)} ({why}) "
+                  f"-- {n_before - len(pairs)} pairs dropped")
+        elif getattr(args, "model", None) != "AlphaGenome2":
+            print(f"  WARNING: no screen exclusions for {args.model}. Per-family screen "
+                  "support is declaration s7 item 9 and is UNRESOLVED. Pass "
+                  "--exclude-screen if this family cannot run every screen.")
+        print(f"  screens analysed: {sorted(pairs.screen.unique())}")
+        report["screens_excluded"] = sorted(drop)
+
         pairs, _ = apply_key_exclusions(pairs, args.exclude_key, args.no_key_exclusions)
         pairs, rep = apply_inclusion(pairs, args)
         report.update(rep)
