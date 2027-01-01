@@ -1,4 +1,4 @@
-# CTSEF-TWG1: Trustworthy Genomic AI
+## CTSEF-TWG1: Trustworthy Genomic AI
 
 **Project:** distance-dependent correction of the shrinkage in AI predictions of enhancer effects.
 - H1: the shrinkage exists.
