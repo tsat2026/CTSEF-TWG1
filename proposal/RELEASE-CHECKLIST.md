@@ -7,16 +7,29 @@ least once. Work top to bottom; do not skip the verification block.
 
 1. Edit the markdown source: `proposal/v6.NN_short.md`
 2. `cd proposal; node build.js v6.NN_short.md V6.NN-short.docx`
-3. Convert to PDF (LibreOffice, lossless compression, so the figure stays sharp)
+3. Convert to PDF. LibreOffice downsamples images on export unless told not to, so pass
+   BOTH flags or the figure silently drops from 564 ppi to 300:
+   `UseLosslessCompression: true` **and** `ReduceImageResolution: false`.
+   V6.17 shipped at 300 ppi because only the first flag was passed.
 
 ## B. Verify the build before going any further
 
-4. **The title renders on page 1.** V6.12 and V6.13 both shipped without it —
+4. **Fonts and spacing.** Prose must be 12-pt Times New Roman, double spaced, with
+   1-inch margins: THINK says failure to follow the format may result in disqualification.
+   Markdown backticks render as Courier New 10-pt, so no code spans in body prose —
+   V6.18 shipped with one. Table cells at 10-pt single spacing are conventional and fine.
+5. **The title renders on page 1.** V6.12 and V6.13 both shipped without it —
    a `build.js` bug wrote an empty run. Look at page 1 itself; do not assume.
-5. **`REFERENCES` begins on page 11**, so the body is within the ten-page limit.
-   Locate the page; do not estimate from word count.
-6. **The figure is sharp** and its caption sits outside the chart image.
-7. **Diff the source against the previous version** and confirm the only changes
+6. **The body really ends on page 10.** Finding `REFERENCES` on page 11 is NOT enough:
+   check that *nothing else* sits above it on that page. V6.17 through V6.19 each put the
+   AI statement on page 11, which the guidelines reserve for references alone ("Additional
+   pages can only contain references") — and the weaker check passed every time. Anything
+   that is not a reference belongs before page 11, or after the reference list.
+7. **The abstract is 250 words or fewer.** Count it between the `## ABSTRACT` heading and
+   the next heading — not by a line range, which is how V6.18 to V6.22 shipped at 251 and
+   passed a faulty check. Any word added to the abstract needs one taken out.
+8. **The figure is sharp** and its caption sits outside the chart image.
+9. **Diff the source against the previous version** and confirm the only changes
    are the ones you intended.
 
 ## C. Repo files

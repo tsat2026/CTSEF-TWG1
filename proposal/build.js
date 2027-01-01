@@ -103,9 +103,9 @@ while (i < lines.length) {
                                 transformation: { width: 545, height: 276 } })]
     }));
     if (im[1]) children.push(new Paragraph({
-      spacing: { line: 240, lineRule: 'auto', before: 0, after: 160 },
+      spacing: { line: 480, lineRule: 'auto', before: 0, after: 160 },
       alignment: AlignmentType.CENTER,
-      children: [new TextRun({ text: im[1], font: FONT, size: 20, italics: true })]
+      children: [new TextRun({ text: im[1], font: FONT, size: 24, italics: true })]
     }));
     i++; continue;
   }
