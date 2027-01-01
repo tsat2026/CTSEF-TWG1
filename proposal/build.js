@@ -38,20 +38,20 @@ function mk(t, opt) {
 }
 
 // --- table ------------------------------------------------------------------
-const COLS = [3900, 1150, 1250, 1050, 2010];   // sums to 9360 twips = 6.5in
+const COLS = [3457, 1520, 1538, 960, 1885];   // sums to 9360 twips = 6.5in
 function cell(text, isHeader, width) {
   const wasBold = /^\*\*.*\*\*$/.test(text.trim());
   const clean = text.replace(/\*\*/g, '').trim();
   return new TableCell({
     width: { size: width, type: WidthType.DXA },
     shading: isHeader ? { type: ShadingType.CLEAR, fill: 'EEEEEE' } : undefined,
-    margins: { top: 40, bottom: 40, left: 80, right: 80 },
+    margins: { top: 20, bottom: 20, left: 80, right: 80 },
     children: [new Paragraph({
-      spacing: TIGHT,
+      spacing: DOUBLE,
       children: [new TextRun({
         text: clean,
         font: FONT,
-        size: 20,                       // 10pt inside the table
+        size: 24,                       // 12pt inside the table
         bold: isHeader || wasBold
       })]
     })]
@@ -88,7 +88,7 @@ while (i < lines.length) {
       i++;
     }
     children.push(buildTable(rows));
-    children.push(new Paragraph({ spacing: { before: 120, after: 0 }, children: [mk('', {})] }));
+    children.push(new Paragraph({ spacing: { line: 20, lineRule: 'exact', before: 0, after: 0 }, children: [mk('', {})] }));
     continue;
   }
 

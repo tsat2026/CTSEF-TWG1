@@ -27,7 +27,7 @@ cent, 30 were reported below it. The proposal is for per-pair intervals with fin
 coverage via weighted conformal prediction, with prediction-powered inference for
 screen-level claims, scored across five model families.
 
-The proposal as filed is [`proposal/V6.23-short.pdf`](proposal/V6.23-short.pdf) — a 10-page body
+The proposal as filed is [`proposal/V6.24-short.pdf`](proposal/V6.24-short.pdf) — a 10-page body
 with references from page 11. Its source and build script are alongside it in
 [`proposal/`](proposal/).
 
@@ -102,7 +102,7 @@ the THINK page; `build-root.py` generates `index.html` from it, so never edit th
 6. Morris power check (CPU):
    `python MORRIS\analysis\power_h2_slope.py --pred DATA\seq2func_crispri_eval\results\test_Gasperini_borzoi\Gasperini_Borzoi_base_flashzoi_rna_results.csv --bench DATA\CRISPR_comparison\resources\crispr_data\EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz`
 7. Rebuild the proposal:
-   `cd proposal; node build.js v6.23_short.md V6.23-short.docx`
+   `cd proposal; node build.js v6.24_short.md V6.24-short.docx`
 
 Script order and what each one is for:
 

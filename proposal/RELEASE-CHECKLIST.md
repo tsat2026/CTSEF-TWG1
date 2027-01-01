@@ -28,9 +28,18 @@ least once. Work top to bottom; do not skip the verification block.
 7. **The abstract is 250 words or fewer.** Count it between the `## ABSTRACT` heading and
    the next heading — not by a line range, which is how V6.18 to V6.22 shipped at 251 and
    passed a faulty check. Any word added to the abstract needs one taken out.
+
 8. **The figure is sharp** and its caption sits outside the chart image.
 9. **Diff the source against the previous version** and confirm the only changes
    are the ones you intended.
+
+10. **The table is 12-point and double-spaced, like everything else.** The guidelines' own
+    example proposal (THINK_Program_Guidelines_2026.pdf, pp. 10-22, budget table p19) is
+    12-point throughout with double-spaced cells — measured, every character. A 10-point or
+    single-spaced table is a deviation, not a convention. V6.17 to V6.23 all shipped with a
+    10-point single-spaced budget table. If 12-point pushes the table past page 10, shorten
+    the CELL TEXT and rebalance COLS before cutting body prose, and check no cell wraps:
+    a wrapped cell costs a whole row.
 
 ## C. Repo files
 
