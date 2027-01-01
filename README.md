@@ -1,4 +1,4 @@
-# CTSEF-TWG1: Trustworthy Genomic AI (CSEF 2027)
+# CTSEF-TWG1: Trustworthy Genomic AI
 
 **Project:** distance-dependent correction of the shrinkage in AI predictions of enhancer effects.
 - H1: the shrinkage exists.
@@ -7,16 +7,84 @@
 
 This folder is the single, de-duplicated home for the project's design documents, analysis code, data and results.
 
+It began as the Connecticut Science & Engineering Fair 2027 entry and now also carries the MIT THINK Scholars proposal, which builds directly on the blind run recorded here.
+
+| | |
+|---|---|
+| CSEF 2027 — project page | https://tarun-sathya.vercel.app |
+| MIT THINK — project page | https://tarun-sathya-think.vercel.app |
+
+## MIT THINK Scholars proposal (2027)
+
+**Per-Pair Conformal Intervals for Enhancer–Gene Effect Magnitude Under Covariate Shift: A Pre-Registered Test Across CRISPRi Screens for Triaging Disease-Linked Regulatory Variants**
+
+Tarun Sathya, Newington High School, Newington, Connecticut
+
+Machine learning proposes far more biological claims than labs can test, and in regulatory
+genomics each test is scarce. Sequence-to-function models stand in for that test, but their
+magnitudes are compressed. On 101 blind AlphaGenome 2 pairs, of 85 effects above ten per
+cent, 30 were reported below it. The proposal is for per-pair intervals with finite-sample
+coverage via weighted conformal prediction, with prediction-powered inference for
+screen-level claims, scored across five model families.
+
+The full abstract and proposal are in [`proposal/`](proposal/).
+
+| File | |
+|---|---|
+| [`proposal/V6.16-short.pdf`](proposal/V6.16-short.pdf) | The proposal as filed — 10-page body, references from page 11 |
+| [`proposal/V6.16-short.docx`](proposal/V6.16-short.docx) | Editable source |
+| [`proposal/v6.16_short.md`](proposal/v6.16_short.md) | Markdown the build runs on |
+| [`proposal/build.js`](proposal/build.js) | Markdown → .docx, sets the font, spacing and margins the guidelines require |
+
+## What the runs established
+
+**The seal.** The correction, the inclusion rules and the endpoint were fixed in
+`analysis/31-declaration-blind-run-V1.md`, hashed with SHA-256 and tagged `1.4.0` on
+26 December 2026 — before the blind set was opened. Power was computed in advance:
+0.221 at full transfer on 110 pairs, recorded in `analysis/32` before the run, not after it.
+
+**The blind run, 27 December 2026.** Seven sealed screens scored against AlphaGenome 2
+through the hosted API, 51 calls per pair, about 100 minutes. 111 rows returned, matching
+the input pairs exactly on all seven screens. Nine pairs were dropped at scoring because the
+log ratio is undefined, leaving **101 scored pairs across 59 genes and 94 elements**.
+
+**The registered result.** Design B against level-only: dMACE +0.0217, 95% interval
+[−0.1307, +0.1645] — **inconclusive**, as the pre-run power calculation predicted. The
+secondary comparison put the slope here at −0.3376 against a frozen −0.6992.
+
+**What each hypothesis now rests on.** H1 stands on Gasperini (slope −0.699) and Morris;
+it was not tested in this arm. H2 is inconclusive at 0.221 power — the sample measures the
+transfer effect with an interval rather than settling it. That is what the THINK proposal is
+built to resolve: five model families by June, at a size powered to detect a
+decision-relevant change.
+
+Full detail in `analysis/40-blind-result-AlphaGenome2-V1.md`, with every departure from the
+declaration logged in `analysis/DEVIATIONS.md`.
+
+**Exploratory work, 28 December 2026.** `analysis/50-conformal-coverage-2026-12-28/`
+holds a post-hoc coverage analysis of the already-spent blind set. Its own README marks it
+**EXPLORATORY, NOT VERIFIED, DO NOT CITE AS A FINDING**, and that label governs: the seal
+was already broken and the registered result already recorded before any of it was run.
+
 ## Layout
 
 ```
 CTSEF-TWG1\
 ├── README.md  requirements.txt  .gitignore  .gitattributes
 ├── DATA\        only the input files the code reads, byte-identical to upstream (see DATA\SOURCE.md)
-├── analysis\    H1 / H2 scripts, committed run logs, VERIFY-REPORT.md, RECOVERY-NOTES.md
-├── MORRIS\      held-out Morris 2023 inputs + GPU run code (NOT yet run; needs approval + GPU)
+├── analysis\    H1 / H2 scripts, committed run logs, the declaration, the blind result,
+│                DEVIATIONS.md, VERIFY-REPORT.md, RECOVERY-NOTES.md
+├── BLIND\       sealed blind-set inputs and the AlphaGenome 2 results
+├── MORRIS\      held-out Morris 2023 inputs + GPU run code (run 27 Dec 2026)
+├── proposal\    MIT THINK proposal, its markdown source and the build script
+├── figure\      figure sources
+├── tarun-portfolio\  the two project pages (see below)
 └── DESIGN\      plan, forms, letters (source .md/.txt), submitted\ PDFs, artifacts\ (open DESIGN\INDEX.html)
 ```
+
+`tarun-portfolio\` holds both published pages. `think-2\index.html` is the source of truth for
+the THINK page; `build-root.py` generates `index.html` from it, so never edit that file directly.
+`ctsef\index.html` is the CSEF page.
 
 ## Run it (Windows PowerShell)
 
@@ -36,6 +104,8 @@ CTSEF-TWG1\
    Open it in Excel so the formulas calculate.
 6. Morris power check (CPU):
    `python MORRIS\analysis\power_h2_slope.py --pred DATA\seq2func_crispri_eval\results\test_Gasperini_borzoi\Gasperini_Borzoi_base_flashzoi_rna_results.csv --bench DATA\CRISPR_comparison\resources\crispr_data\EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz`
+7. Rebuild the proposal:
+   `cd proposal; node build.js v6.14_short.md V6.16-short.docx`
 
 Script order and what each one is for:
 
@@ -51,7 +121,7 @@ Script order and what each one is for:
 
 ## Provenance and disclosure
 
-- All model predictions are Alan Murphy's published outputs (MIT). No model was run for H1 or the first H2 test.
+- All model predictions for H1 and the first H2 test are Alan Murphy's published outputs (MIT). The blind arm scored AlphaGenome 2 through its hosted API using that same open-source harness, pinned at a recorded commit.
 - The scripts were written with an AI assistant (Claude) on 6 Dec 2026, recovered and rerun on 8 Dec 2026, and every recorded number reproduced. See `analysis\VERIFY-REPORT.md` and `analysis\RECOVERY-NOTES.md`.
 - Personal and admin files (credentials, resumes, school registration, voice recordings, portfolio) are **not** in this repo. They stay in `TARUN\RESEARCH\CTSEFProject`.
 

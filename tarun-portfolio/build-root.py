@@ -17,6 +17,7 @@ t = src.read_text(encoding='utf-8')
 t = t.replace('src="../assets/', 'src="assets/')
 t = t.replace('href="../assets/', 'href="assets/')
 t = t.replace('../media/walkthrough', 'media/walkthrough')
+t = t.replace('href="../docs/', 'href="docs/')
 t = t.replace('<title>Tarun Sathya — Research Portfolio (THINK 2)</title>',
               '<title>Tarun Sathya — Research Portfolio</title>')
 t = t.replace('<head>', '<head>\n<!-- GENERATED from think-2/index.html by build-root.py — do not edit directly -->', 1)

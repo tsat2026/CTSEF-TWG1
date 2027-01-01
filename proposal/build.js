@@ -100,7 +100,7 @@ while (i < lines.length) {
       spacing: { line: 240, lineRule: 'auto', before: 120, after: 60 },
       alignment: AlignmentType.CENTER,
       children: [new ImageRun({ type: 'png', data: buf,
-                                transformation: { width: 545, height: 277 } })]
+                                transformation: { width: 545, height: 276 } })]
     }));
     if (im[1]) children.push(new Paragraph({
       spacing: { line: 240, lineRule: 'auto', before: 0, after: 160 },
@@ -113,8 +113,7 @@ while (i < lines.length) {
   if (line.startsWith('# ')) {
     children.push(new Paragraph({
       spacing: DOUBLE, alignment: AlignmentType.CENTER,
-      children: runs(line.slice(2)).map(r => new TextRun(
-        Object.assign({}, r.options, { bold: true, font: FONT, size: SIZE })))
+      children: [new TextRun({ text: line.slice(2), bold: true, font: FONT, size: SIZE })]
     }));
   } else if (line.startsWith('### ')) {
     children.push(new Paragraph({
