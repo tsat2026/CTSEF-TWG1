@@ -30,3 +30,6 @@ desktop.ini
 DESIGN/REFERENCE/
 # Stray Word exports of the proposal; the versioned copies live in proposal/
 figure/*.docx
+
+# Internal working notes, drafts and session logs - not for publication
+DESIGN/
