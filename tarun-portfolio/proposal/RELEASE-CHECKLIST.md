@@ -5,8 +5,8 @@ least once. Work top to bottom; do not skip the verification block.
 
 ## A. Build
 
-1. Edit the markdown source: `proposal/v6.NN_short.md`
-2. `cd proposal; node build.js v6.NN_short.md V6.NN-short.docx`
+1. Edit the markdown source: `tarun-portfolio/proposal/v6.NN_short.md`
+2. `cd tarun-portfolio/proposal; node build.js v6.NN_short.md V6.NN-short.docx`
 3. Convert to PDF. LibreOffice downsamples images on export unless told not to, so pass
    BOTH flags or the figure silently drops from 564 ppi to 300:
    `UseLosslessCompression: true` **and** `ReduceImageResolution: false`.
@@ -45,13 +45,13 @@ least once. Work top to bottom; do not skip the verification block.
 
 8. Add the three new files: `.pdf`, `.docx`, `.md`
 9. Untrack the three superseded ones (`git rm --cached`, not `rm`)
-10. **Overwrite `tarun-portfolio/docs/THINK-proposal.pdf`** with the new build.
-    This is the fixed path the site serves. Miss it and the repo says one version
-    while the site hands out another.
+10. Nothing to copy. `proposal/` sits inside the Vercel deploy root, so the site serves
+    the build itself. There is no second copy to keep in step — which is what this step
+    used to be for, and what it once got wrong.
 
 ## D. Text that names the version
 
-11. `proposal/README.md` — file table, build command, page and budget figures
+11. `tarun-portfolio/proposal/README.md` — file table, build command, page and budget figures
 12. Root `README.md` — the filing-copy link and the step 7 rebuild command.
     This has been wrong before: it once named a file that never existed.
 

@@ -27,9 +27,11 @@ cent, 30 were reported below it. The proposal is for per-pair intervals with fin
 coverage via weighted conformal prediction, with prediction-powered inference for
 screen-level claims, scored across five model families.
 
-The proposal as filed is [`proposal/V6.24-short.pdf`](proposal/V6.24-short.pdf) — a 10-page body
-with references from page 11. Its source and build script are alongside it in
-[`proposal/`](proposal/).
+The proposal as filed is
+[`tarun-portfolio/proposal/THINK-Proposal-TarunSathya.pdf`](tarun-portfolio/proposal/THINK-Proposal-TarunSathya.pdf) — a 10-page
+body with references from page 11. It is byte-identical to the versioned build
+`V6.24-short.pdf` beside it; both are the same document under two names. Its source and build
+script are in [`tarun-portfolio/proposal/`](tarun-portfolio/proposal/).
 
 ## What the runs established
 
@@ -102,7 +104,7 @@ the THINK page; `build-root.py` generates `index.html` from it, so never edit th
 6. Morris power check (CPU):
    `python MORRIS\analysis\power_h2_slope.py --pred DATA\seq2func_crispri_eval\results\test_Gasperini_borzoi\Gasperini_Borzoi_base_flashzoi_rna_results.csv --bench DATA\CRISPR_comparison\resources\crispr_data\EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz`
 7. Rebuild the proposal:
-   `cd proposal; node build.js v6.24_short.md V6.24-short.docx`
+   `cd tarun-portfolio/proposal; node build.js v6.24_short.md V6.24-short.docx`
 
 Script order and what each one is for:
 
