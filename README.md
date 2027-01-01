@@ -27,26 +27,22 @@ cent, 30 were reported below it. The proposal is for per-pair intervals with fin
 coverage via weighted conformal prediction, with prediction-powered inference for
 screen-level claims, scored across five model families.
 
-The full abstract and proposal are in [`proposal/`](proposal/).
-
-| File | |
-|---|---|
-| [`proposal/V6.16-short.pdf`](proposal/V6.16-short.pdf) | The proposal as filed — 10-page body, references from page 11 |
-| [`proposal/V6.16-short.docx`](proposal/V6.16-short.docx) | Editable source |
-| [`proposal/v6.16_short.md`](proposal/v6.16_short.md) | Markdown the build runs on |
-| [`proposal/build.js`](proposal/build.js) | Markdown → .docx, sets the font, spacing and margins the guidelines require |
+The proposal as filed is [`proposal/V6.16-short.pdf`](proposal/V6.16-short.pdf) — a 10-page body
+with references from page 11. Its source and build script are alongside it in
+[`proposal/`](proposal/).
 
 ## What the runs established
 
 **The seal.** The correction, the inclusion rules and the endpoint were fixed in
 `analysis/31-declaration-blind-run-V1.md`, hashed with SHA-256 and tagged `1.4.0` on
 26 December 2026 — before the blind set was opened. Power was computed in advance:
-0.221 at full transfer on 110 pairs, recorded in `analysis/32` before the run, not after it.
+0.221 at full transfer on 110 pairs, recorded in `analysis/32-spec-curve-and-power-V1.md` before the run, not after it.
 
 **The blind run, 27 December 2026.** Seven sealed screens scored against AlphaGenome 2
 through the hosted API, 51 calls per pair, about 100 minutes. 111 rows returned, matching
-the input pairs exactly on all seven screens. Nine pairs were dropped at scoring because the
-log ratio is undefined, leaving **101 scored pairs across 59 genes and 94 elements**.
+the input pairs exactly on all seven screens: 110 analysed, plus PTGER4. Nine of those were
+wrong-sign, dropped at scoring because the log ratio is undefined, leaving **101 scored pairs
+across 59 genes and 94 elements**.
 
 **The registered result.** Design B against level-only: dMACE +0.0217, 95% interval
 [−0.1307, +0.1645] — **inconclusive**, as the pre-run power calculation predicted. The
@@ -70,12 +66,13 @@ was already broken and the registered result already recorded before any of it w
 
 ```
 CTSEF-TWG1\
-├── README.md  requirements.txt  .gitignore  .gitattributes
+├── README.md  CLAUDE.md  requirements.txt  LEGALLY_BINDING_TERMS_OF_USE.txt
 ├── DATA\        only the input files the code reads, byte-identical to upstream (see DATA\SOURCE.md)
 ├── analysis\    H1 / H2 scripts, committed run logs, the declaration, the blind result,
 │                DEVIATIONS.md, VERIFY-REPORT.md, RECOVERY-NOTES.md
 ├── BLIND\       sealed blind-set inputs and the AlphaGenome 2 results
-├── MORRIS\      held-out Morris 2023 inputs + GPU run code (run 27 Dec 2026)
+├── MORRIS\      held-out Morris 2023 inputs, their AlphaGenome 2 results,
+│                and the Borzoi GPU code (not yet run; needs a GPU)
 ├── proposal\    MIT THINK proposal, its markdown source and the build script
 ├── figure\      figure sources
 ├── tarun-portfolio\  the two project pages (see below)
@@ -105,7 +102,7 @@ the THINK page; `build-root.py` generates `index.html` from it, so never edit th
 6. Morris power check (CPU):
    `python MORRIS\analysis\power_h2_slope.py --pred DATA\seq2func_crispri_eval\results\test_Gasperini_borzoi\Gasperini_Borzoi_base_flashzoi_rna_results.csv --bench DATA\CRISPR_comparison\resources\crispr_data\EPCrisprBenchmark_combined_data.heldout_5_cell_types.GRCh38.tsv.gz`
 7. Rebuild the proposal:
-   `cd proposal; node build.js v6.14_short.md V6.16-short.docx`
+   `cd proposal; node build.js v6.16_short.md V6.16-short.docx`
 
 Script order and what each one is for:
 

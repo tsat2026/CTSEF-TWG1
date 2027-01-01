@@ -26,3 +26,7 @@ desktop.ini
 .DS_Store
 .vscode/
 ~$*
+# Third-party documents kept locally for reference, not ours to republish
+DESIGN/REFERENCE/
+# Stray Word exports of the proposal; the versioned copies live in proposal/
+figure/*.docx
